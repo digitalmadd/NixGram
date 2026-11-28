@@ -12,7 +12,7 @@
 -->
 
 <resources>
-    <string name="exteraAppName" translatable="false">exteraGram</string>
+    <string name="exteraAppName" translatable="false">SnowGram</string>
     <string name="Preferences">Настройки exteraGram</string>
 
     <!-- Главное меню -->
@@ -339,6 +339,40 @@
     <string name="HeaderBlurFade">Градиент</string>
     <string name="ForceSnow">Принудительный снег</string>
     <string name="ForceSnowInfo">Падающий снег появится в верхней панели, боковом меню и на фоне чатов.</string>
+
+    <!-- SnowGram: настраиваемый снег -->
+    <string name="SnowSettings">Настройки снега</string>
+    <string name="SnowCustomize">Настроить снег</string>
+    <string name="SnowCustomizeInfo">Вид частиц, цвета, зоны и движение.</string>
+    <string name="SnowParticleType">Вид частиц</string>
+    <string name="SnowParticleSnowflakes">Снежинки</string>
+    <string name="SnowParticleSakura">Сакура</string>
+    <string name="SnowParticleLeaves">Осенний листопад</string>
+    <string name="SnowParticleOriginal">Обычный снег</string>
+    <string name="SnowColor">Цвет частиц</string>
+    <string name="SnowColorMode">Режим цвета</string>
+    <string name="SnowColorDefault">По умолчанию</string>
+    <string name="SnowColorCustom">Свой цвет</string>
+    <string name="SnowColorCycling">Переливание</string>
+    <string name="SnowColorHeader">Цвет в шапке</string>
+    <string name="SnowColorChat">Цвет в чатах</string>
+    <string name="SnowColorCall">Цвет в звонках</string>
+    <string name="SnowColorCycleSpeed">Скорость переливания</string>
+    <string name="SnowZones">Зоны</string>
+    <string name="SnowZoneHeader">Шапка</string>
+    <string name="SnowZoneChat">Фон чата</string>
+    <string name="SnowZoneCall">Экран звонка</string>
+    <string name="SnowParticles">Настройка частиц</string>
+    <string name="SnowDepth">Глубина</string>
+    <string name="SnowDepthInfo">Далёкие частицы мельче, тусклее и падают медленнее.</string>
+    <string name="SnowWind">Ветер</string>
+    <string name="SnowSize">Размер частиц</string>
+    <string name="SnowCount">Количество частиц</string>
+    <string name="SnowOpacity">Прозрачность частиц</string>
+    <string name="SnowFallSpeed">Скорость падения</string>
+    <string name="SnowRotationSpeed">Скорость вращения</string>
+    <string name="SnowReset">Сбросить настройки снега</string>
+    <string name="SnowResetInfo">Вернёт стандартный вид частиц, цвета и движение.</string>
 
     <!-- Общий внешний вид -->
     <string name="Sections">Секции</string>
