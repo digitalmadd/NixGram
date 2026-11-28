@@ -21,6 +21,7 @@ import com.exteragram.messenger.preferences.components.AltSeekbar
 import com.exteragram.messenger.snow.SnowPreviewView
 import com.exteragram.messenger.snow.SnowSettings
 import org.telegram.messenger.AndroidUtilities.dp
+import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.ui.Components.Paint.ColorPickerBottomSheet
 import org.telegram.ui.Components.UItem
