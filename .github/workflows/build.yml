@@ -29,8 +29,9 @@ jobs:
           android: true
           dotnet: true
           haskell: true
-          large-packages: false
-          swap-storage: true
+          large-packages: true
+          docker-images: true
+          swap-storage: false
 
       - name: Checkout
         uses: actions/checkout@v4
@@ -73,6 +74,15 @@ jobs:
           ls "$SDK_ROOT/platforms"
           df -h /
 
+      - name: Add swap (runner has only 8 GB RAM)
+        run: |
+          sudo fallocate -l 8G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+          df -h /
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -81,7 +91,10 @@ jobs:
       - name: Build
         run: >
           ./gradlew ${{ github.event.inputs.task || ':TMessagesProj:assembleLiteArm64Debug' }}
-          --stacktrace --no-daemon
+          --stacktrace --no-daemon --max-workers=2
+          -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
+          -Dkotlin.daemon.jvmargs="-Xmx1536m"
+          -Dorg.gradle.parallel=false
 
       - name: Collect APK
         run: |
