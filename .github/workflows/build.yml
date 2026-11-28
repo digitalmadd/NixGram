@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
       - name: Free disk space
@@ -31,6 +31,11 @@ jobs:
           haskell: true
           large-packages: false
           swap-storage: true
+
+      - name: Prepare Android SDK directory
+        run: |
+          sudo mkdir -p /usr/local/lib/android
+          sudo chown -R "$USER":"$USER" /usr/local/lib/android
 
       - name: Checkout
         uses: actions/checkout@v4
