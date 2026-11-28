@@ -74,13 +74,10 @@ jobs:
           ls "$SDK_ROOT/platforms"
           df -h /
 
-      - name: Add swap (runner has only 8 GB RAM)
+      - name: System info
         run: |
-          sudo fallocate -l 8G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
           free -h
+          swapon --show || true
           df -h /
 
       - name: Set up Gradle
