@@ -1,31 +1,32 @@
 package com.exteragram.messenger.snow;
 
-import static org.telegram.messenger.AndroidUtilities.dp;
-
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Path;
 import android.view.View;
+
+import com.exteragram.messenger.preferences.components.PreviewBackgroundDrawable;
+
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.ui.ActionBar.Theme;
 
 /**
  * Live preview of the current snow settings.
  *
- * It runs the same engine as the real surfaces, on a fixed dark backdrop so that
- * every particle color stays visible in both light and dark themes.
+ * The backdrop is the same rounded card that other previews in the settings use
+ * (see {@link PreviewBackgroundDrawable}), so the panel blends with the screen
+ * exactly like the preview in the old plugin did.
  */
 public class SnowPreviewView extends View {
 
-    private static final int BACKDROP_COLOR = 0xFF1B2733;
-
     private final SnowEngine engine = new SnowEngine(1, SnowSettings.ZONE_CHAT, true);
-    private final Paint backdropPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final RectF backdropRect = new RectF();
-    private final int radius = dp(14f);
+    private final Path clipPath = new Path();
+    /** Same corner radius as the other preview cards in the settings. */
+    private final float cornerRadius = AndroidUtilities.dp(12f);
 
     public SnowPreviewView(Context context) {
         super(context);
-        backdropPaint.setColor(BACKDROP_COLOR);
+        setBackground(new PreviewBackgroundDrawable(12f));
         setWillNotDraw(false);
     }
 
@@ -38,14 +39,17 @@ public class SnowPreviewView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        backdropRect.set(0f, 0f, getWidth(), getHeight());
-        canvas.drawRoundRect(backdropRect, radius, radius, backdropPaint);
 
         final int save = canvas.save();
-        canvas.clipRect(backdropRect);
-        engine.draw(canvas, getWidth(), getHeight(), 0xFFFFFFFF);
-        canvas.restoreToCount(save);
+        clipPath.rewind();
+        clipPath.addRoundRect(0f, 0f, getWidth(), getHeight(),
+                cornerRadius, cornerRadius, Path.Direction.CW);
+        canvas.clipPath(clipPath);
 
+        final int color = Theme.getColor(Theme.key_actionBarDefaultTitle) & 0xffe6e6e6;
+        engine.draw(canvas, getWidth(), getHeight(), color);
+
+        canvas.restoreToCount(save);
         postInvalidateOnAnimation();
     }
 }

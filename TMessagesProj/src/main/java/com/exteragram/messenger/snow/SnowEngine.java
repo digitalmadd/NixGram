@@ -119,8 +119,9 @@ public final class SnowEngine {
         }
         float count = SnowSettings.count() * areaScale;
         if (viewType == 0) {
-            // The action bar is much smaller than the screen; keep the density similar.
-            count *= 0.45f;
+            // The action bar is much smaller than the screen, but the stock client uses
+            // the whole count there too, so keep it dense.
+            count *= 0.9f;
         }
         return Math.max(1, Math.min(MAX_PARTICLES, Math.round(count)));
     }
@@ -129,7 +130,7 @@ public final class SnowEngine {
         if (particles.size() >= target) {
             return;
         }
-        final float perFrame = preview ? 2f : (viewType == 0 ? 1.5f : 10f) * areaScale;
+        final float perFrame = preview ? 2.5f : (viewType == 0 ? 2.5f : 10f) * areaScale;
         final int budget = Math.max(1, (int) perFrame);
         for (int i = 0; i < budget && particles.size() < target; i++) {
             if (!preview && Utilities.random.nextFloat() > 0.7f) {

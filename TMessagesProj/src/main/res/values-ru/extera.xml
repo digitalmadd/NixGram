@@ -371,8 +371,6 @@
     <string name="SnowOpacity">Прозрачность частиц</string>
     <string name="SnowFallSpeed">Скорость падения</string>
     <string name="SnowRotationSpeed">Скорость вращения</string>
-    <string name="SnowReset">Сбросить настройки снега</string>
-    <string name="SnowResetInfo">Вернёт стандартный вид частиц, цвета и движение.</string>
 
     <!-- Общий внешний вид -->
     <string name="Sections">Секции</string>

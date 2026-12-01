@@ -15,6 +15,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import com.exteragram.messenger.*
 import com.exteragram.messenger.preferences.BasePreferencesActivity
 import com.exteragram.messenger.preferences.components.AltSeekbar
@@ -23,6 +24,7 @@ import com.exteragram.messenger.snow.SnowSettings
 import org.telegram.messenger.AndroidUtilities.dp
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
+import org.telegram.ui.ActionBar.ActionBar
 import org.telegram.ui.Components.Paint.ColorPickerBottomSheet
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
@@ -31,6 +33,8 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 private const val SNOW_ITEM_BASE = 500
+/** Toolbar action ids live outside the list item range above. */
+private const val ITEM_RESET = 1
 
 class SnowPreferencesActivity : BasePreferencesActivity() {
 
@@ -51,13 +55,13 @@ class SnowPreferencesActivity : BasePreferencesActivity() {
         COUNT,
         OPACITY,
         FALL_SPEED,
-        ROTATION_SPEED,
-        RESET;
+        ROTATION_SPEED;
 
         val id: Int get() = SNOW_ITEM_BASE + ordinal
     }
 
     private var previewView: SnowPreviewView? = null
+    private var previewContainer: FrameLayout? = null
 
     private var cycleSpeedSeekbar: AltSeekbar? = null
     private var windSeekbar: AltSeekbar? = null
@@ -85,11 +89,20 @@ class SnowPreferencesActivity : BasePreferencesActivity() {
     }
 
     override fun createView(context: Context): View {
-        previewView = SnowPreviewView(context)
+        // Same side margins as the other previews in the settings (21dp).
+        val preview = SnowPreviewView(context)
+        previewView = preview
+        previewContainer = FrameLayout(context).apply {
+            setPadding(dp(21f), dp(8f), dp(21f), dp(8f))
+            addView(preview, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            ))
+        }
 
         cycleSpeedSeekbar = createSeekbar(
-            context, getString(R.string.SnowColorCycleSpeed), "20%", "300%",
-            20, 300, snowCycleSpeed
+            context, getString(R.string.SnowColorCycleSpeed), "0.2x", "3.0x",
+            20, 300, snowCycleSpeed, ::formatMultiplier
         ) { snowCycleSpeed = it }
 
         windSeekbar = createSeekbar(
@@ -98,8 +111,8 @@ class SnowPreferencesActivity : BasePreferencesActivity() {
         ) { snowWind = it }
 
         sizeSeekbar = createSeekbar(
-            context, getString(R.string.SnowSize), "70%", "200%",
-            70, 200, snowSize
+            context, getString(R.string.SnowSize), "0.7x", "2.0x",
+            70, 200, snowSize, ::formatMultiplier
         ) { snowSize = it }
 
         countSeekbar = createSeekbar(
@@ -113,16 +126,32 @@ class SnowPreferencesActivity : BasePreferencesActivity() {
         ) { snowAlpha = it }
 
         fallSpeedSeekbar = createSeekbar(
-            context, getString(R.string.SnowFallSpeed), "20%", "300%",
-            20, 300, snowFallSpeed
+            context, getString(R.string.SnowFallSpeed), "0.2x", "3.0x",
+            20, 300, snowFallSpeed, ::formatMultiplier
         ) { snowFallSpeed = it }
 
         rotationSpeedSeekbar = createSeekbar(
-            context, getString(R.string.SnowRotationSpeed), "20%", "300%",
-            20, 300, snowRotationSpeed
+            context, getString(R.string.SnowRotationSpeed), "0.2x", "3.0x",
+            20, 300, snowRotationSpeed, ::formatMultiplier
         ) { snowRotationSpeed = it }
 
-        return super.createView(context)
+        val view = super.createView(context)
+        setupActionBar()
+        return view
+    }
+
+    /** Circular reset button in the toolbar, like the one in the old plugin. */
+    private fun setupActionBar() {
+        val bar = actionBar ?: return
+        bar.menu?.addItem(ITEM_RESET, R.drawable.msg_reset)
+        bar.setActionBarMenuOnItemClick(object : ActionBar.ActionBarMenuOnItemClick() {
+            override fun onItemClick(id: Int) {
+                when (id) {
+                    -1 -> finishFragment()
+                    ITEM_RESET -> resetSettings()
+                }
+            }
+        })
     }
 
     override fun getTitle(): String = getString(R.string.SnowSettings)
@@ -132,10 +161,10 @@ class SnowPreferencesActivity : BasePreferencesActivity() {
         val colorMode = snowColorMode
         val colorSupported = SnowSettings.supportsCustomColor()
 
-        val preview = previewView
-        if (preview != null) {
-            items.add(UItem.asCustom(Item.PREVIEW.id, preview).apply {
-                intValue = dp(170f)
+        previewContainer?.let { container ->
+            items.add(UItem.asCustom(Item.PREVIEW.id, container).apply {
+                // 150dp card plus the vertical padding of the container.
+                intValue = dp(166f)
             })
         }
 
@@ -181,13 +210,6 @@ class SnowPreferencesActivity : BasePreferencesActivity() {
         opacitySeekbar?.let { items.add(UItem.asCustom(Item.OPACITY.id, it)) }
         fallSpeedSeekbar?.let { items.add(UItem.asCustom(Item.FALL_SPEED.id, it)) }
         rotationSpeedSeekbar?.let { items.add(UItem.asCustom(Item.ROTATION_SPEED.id, it)) }
-
-        items.add(uButton(
-            Item.RESET.id,
-            getString(R.string.SnowReset),
-            subtext = getString(R.string.SnowResetInfo),
-            red = true
-        ))
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
@@ -217,14 +239,14 @@ class SnowPreferencesActivity : BasePreferencesActivity() {
                 toggleBooleanSettingAndRefresh(item) { snowDepth = it }
                 previewView?.restart()
             }
-
-            Item.RESET.id -> {
-                SnowSettings.resetToDefaults()
-                reloadSeekbars()
-                previewView?.restart()
-                listView.adapter?.update(true)
-            }
         }
+    }
+
+    private fun resetSettings() {
+        SnowSettings.resetToDefaults()
+        reloadSeekbars()
+        previewView?.restart()
+        listView.adapter?.update(true)
     }
 
     private fun reloadSeekbars() {
@@ -244,6 +266,9 @@ class SnowPreferencesActivity : BasePreferencesActivity() {
         String.format(Locale.US, "#%06X", color and 0xFFFFFF)
 
     private fun formatPercent(value: Int): CharSequence = "$value%"
+
+    private fun formatMultiplier(value: Int): CharSequence =
+        String.format(Locale.US, "%.1fx", value / 100f)
 
     private fun formatSigned(value: Int): CharSequence =
         String.format(Locale.US, "%+.1f", value / 100f)

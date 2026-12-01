@@ -477,8 +477,6 @@
     <string name="SnowOpacity">Particle opacity</string>
     <string name="SnowFallSpeed">Fall speed</string>
     <string name="SnowRotationSpeed">Rotation speed</string>
-    <string name="SnowReset">Reset snow settings</string>
-    <string name="SnowResetInfo">Restores the default particle type, colors and motion.</string>
 
     <!-- Chats -->
     <!-- Chat Media & Appearance -->
