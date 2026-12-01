@@ -22,16 +22,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
+      # The preinstalled images carry a lot of tooling we never use. Deleting the
+      # directories directly takes seconds, while the free-disk-space action spends
+      # minutes on apt and docker housekeeping for the same result.
       - name: Free disk space
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: true
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          docker-images: true
-          swap-storage: false
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          sudo docker system prune -af >/dev/null 2>&1 || true
+          df -h /
 
       - name: Checkout
         uses: actions/checkout@v4
@@ -85,13 +84,33 @@ jobs:
         with:
           validate-wrappers: false
 
+      # The native part (ffmpeg, dav1d, boringssl, tgcalls, ...) is what makes a cold
+      # build long. ccache keeps the object files between runs, so only the sources
+      # that actually changed are compiled again.
+      - name: Set up ccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: ${{ runner.os }}-ndk-29.0.14206865
+          max-size: 3G
+          verbose: 0
+
       - name: Build
+        env:
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_NOHASHDIR: "true"
+          CCACHE_SLOPPINESS: "time_macros,include_file_mtime,include_file_ctime"
+          CCACHE_COMPRESS: "true"
         run: >
           ./gradlew ${{ github.event.inputs.task || ':TMessagesProj:assembleLiteArm64Debug' }}
           --stacktrace --no-daemon --max-workers=2
           -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
           -Dkotlin.daemon.jvmargs="-Xmx1536m"
           -Dorg.gradle.parallel=false
+          -Pccache
+
+      - name: ccache stats
+        if: always()
+        run: ccache -s
 
       - name: Collect APK
         run: |

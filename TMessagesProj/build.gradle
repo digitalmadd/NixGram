@@ -120,7 +120,12 @@ android {
         externalNativeBuild {
             cmake {
                 version = '4.0.0+'
-                arguments '-DANDROID_PLATFORM=android-23' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+                def cmakeArgs = ['-DANDROID_PLATFORM=android-23'] //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+                if (project.hasProperty('ccache')) {
+                    // CI passes -Pccache so the NDK objects are reused between runs.
+                    cmakeArgs += ['-DCMAKE_C_COMPILER_LAUNCHER=ccache', '-DCMAKE_CXX_COMPILER_LAUNCHER=ccache']
+                }
+                arguments(*cmakeArgs)
             }
         }
     }
@@ -213,7 +218,11 @@ android {
             buildConfigField "boolean", "EXTERA_HOOK_EMBEDDED", "false"
             externalNativeBuild {
                 cmake {
-                    arguments "-DANDROID_STL=c++_static", "-DEXTERA_HOOK_EMBEDDED=OFF"
+                    def cmakeArgs = ['-DANDROID_STL=c++_static', '-DEXTERA_HOOK_EMBEDDED=OFF']
+                    if (project.hasProperty('ccache')) {
+                        cmakeArgs += ['-DCMAKE_C_COMPILER_LAUNCHER=ccache', '-DCMAKE_CXX_COMPILER_LAUNCHER=ccache']
+                    }
+                    arguments(*cmakeArgs)
                 }
             }
         }
@@ -225,7 +234,11 @@ android {
             buildConfigField "int", "EXTERA_ANALYZER_APP_VERSION_CODE", APP_VERSION_CODE
             externalNativeBuild {
                 cmake {
-                    arguments "-DANDROID_STL=c++_shared", "-DEXTERA_HOOK_EMBEDDED=ON"
+                    def cmakeArgs = ['-DANDROID_STL=c++_shared', '-DEXTERA_HOOK_EMBEDDED=ON']
+                    if (project.hasProperty('ccache')) {
+                        cmakeArgs += ['-DCMAKE_C_COMPILER_LAUNCHER=ccache', '-DCMAKE_CXX_COMPILER_LAUNCHER=ccache']
+                    }
+                    arguments(*cmakeArgs)
                 }
             }
         }
