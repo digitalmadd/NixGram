@@ -19,8 +19,7 @@ import android.view.View;
 
 import androidx.core.graphics.ColorUtils;
 
-import com.exteragram.messenger.snow.SnowEngine;
-import com.exteragram.messenger.snow.SnowSettings;
+import com.exteragram.messenger.ExteraConfig;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LiteMode;
@@ -30,15 +29,6 @@ import org.telegram.ui.ActionBar.Theme;
 import java.util.ArrayList;
 
 public class SnowflakesEffect {
-
-    /** SnowGram zones: which surface this effect is drawn on. */
-    public static final int ZONE_NONE = -1;
-    public static final int ZONE_HEADER = SnowSettings.ZONE_HEADER;
-    public static final int ZONE_CHAT = SnowSettings.ZONE_CHAT;
-    public static final int ZONE_CALL = SnowSettings.ZONE_CALL;
-
-    private final int zone;
-    private SnowEngine snowEngine;
     private final BatchParticlesDrawHelper.BatchParticlesBuffer batchParticlesBuffer;
     private final Paint batchParticlesPaint;
 
@@ -49,6 +39,9 @@ public class SnowflakesEffect {
     private int forcedColor;
     private final int viewType;
     private final int maxCount;
+
+    private SnowCustomEffect customSnowEffect;
+    private int snowZone;
 
     public boolean occupyStatusBar = true;
 
@@ -104,13 +97,9 @@ public class SnowflakesEffect {
     private int color;
 
     public SnowflakesEffect(int viewType) {
-        this(viewType, ZONE_NONE);
-    }
-
-    public SnowflakesEffect(int viewType, int zone) {
-        this.zone = zone;
         this.viewType = viewType;
         this.maxCount = viewType == 0 ? 100 : 300;
+        this.snowZone = viewType == 1 ? SnowCustomEffect.ZONE_CHAT : SnowCustomEffect.ZONE_HEADER;
         particlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         particlePaint.setStrokeWidth(dp(2.5f));
         particlePaint.setStrokeCap(Paint.Cap.ROUND);
@@ -134,6 +123,10 @@ public class SnowflakesEffect {
         for (int a = 0; a < 20; a++) {
             freeParticles.add(new Particle());
         }
+    }
+
+    public void setSnowZone(int zone) {
+        this.snowZone = zone;
     }
 
     public void setForcedColor(int forcedColor) {
@@ -193,19 +186,15 @@ public class SnowflakesEffect {
         }
         updateColors(); // cheap (cached), follows theme switches: owners never call it
 
-        if (zone != ZONE_NONE && SnowSettings.isActive()) {
-            if (!SnowSettings.isZoneEnabled(zone)) {
-                return;
+        if (ExteraConfig.getForceSnow()) {
+            if (customSnowEffect == null) {
+                customSnowEffect = new SnowCustomEffect(viewType);
             }
-            if (snowEngine == null) {
-                snowEngine = new SnowEngine(viewType, zone);
-            }
-            snowEngine.draw(canvas, parent.getMeasuredWidth(), parent.getMeasuredHeight(), color);
-            parent.invalidate();
+            customSnowEffect.setZone(snowZone);
+            customSnowEffect.setThemeColor(color);
+            customSnowEffect.setTopInset(snowZone == SnowCustomEffect.ZONE_HEADER && occupyStatusBar ? AndroidUtilities.statusBarHeight : 0);
+            customSnowEffect.onDraw(parent, canvas);
             return;
-        }
-        if (snowEngine != null) {
-            snowEngine = null;
         }
 
         final float parentArea = Math.max(1, parent.getMeasuredWidth() * parent.getMeasuredHeight());

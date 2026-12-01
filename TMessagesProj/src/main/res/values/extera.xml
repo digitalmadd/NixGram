@@ -444,39 +444,38 @@
     <string name="HeaderBlurProgressive">Progressive</string>
     <string name="HeaderBlurFade">Fade</string>
     <string name="ForceSnow">Force Snowflakes</string>
-    <string name="ForceSnowInfo">Falling snowflakes will appear in the action bar, side menu, and chat backgrounds.</string>
+    <string name="ForceSnowInfo">Falling particles will appear in the action bar, side menu, and chat backgrounds.</string>
 
     <!-- SnowGram: customizable snow -->
-    <string name="SnowSettings">Snow settings</string>
-    <string name="SnowCustomize">Customize snow</string>
-    <string name="SnowCustomizeInfo">Particle type, colors, zones and motion.</string>
-    <string name="SnowParticleType">Particle type</string>
-    <string name="SnowParticleSnowflakes">Snowflakes</string>
-    <string name="SnowParticleSakura">Sakura</string>
-    <string name="SnowParticleLeaves">Autumn leaves</string>
-    <string name="SnowParticleOriginal">Original snow</string>
-    <string name="SnowColor">Particle color</string>
-    <string name="SnowColorMode">Color mode</string>
+    <string name="CustomSnowSettings">Snow Settings</string>
+    <string name="SnowType">Particle Type</string>
+    <string name="SnowTypeSnowflakes">Snowflakes</string>
+    <string name="SnowTypeSakura">Sakura</string>
+    <string name="SnowTypeMatrix">Matrix</string>
+    <string name="SnowTypeLeaves">Autumn Leaves</string>
+    <string name="SnowTypeOriginal">Original Snow</string>
+    <string name="SnowColor">Particle Color</string>
+    <string name="SnowColorMode">Color Mode</string>
     <string name="SnowColorDefault">Default</string>
-    <string name="SnowColorCustom">Custom color</string>
-    <string name="SnowColorCycling">Cycling</string>
-    <string name="SnowColorHeader">Color in header</string>
-    <string name="SnowColorChat">Color in chats</string>
-    <string name="SnowColorCall">Color in calls</string>
-    <string name="SnowColorCycleSpeed">Color speed</string>
+    <string name="SnowColorCustom">Custom Color</string>
+    <string name="SnowColorCycle">Cycling</string>
+    <string name="SnowColorHeader">Header</string>
+    <string name="SnowColorChat">Chat Background</string>
+    <string name="SnowColorCall">Call Screen</string>
+    <string name="SnowColorCycleSpeed">Color Speed</string>
     <string name="SnowZones">Zones</string>
     <string name="SnowZoneHeader">Header</string>
-    <string name="SnowZoneChat">Chat background</string>
-    <string name="SnowZoneCall">Call screen</string>
-    <string name="SnowParticles">Particle settings</string>
+    <string name="SnowZoneChat">Chat Background</string>
+    <string name="SnowZoneCall">Call Screen</string>
+    <string name="SnowParticles">Particle Settings</string>
     <string name="SnowDepth">Depth</string>
-    <string name="SnowDepthInfo">Far particles are smaller, dimmer and fall slower.</string>
+    <string name="SnowDepthInfo">Far particles are smaller, dimmer and fall slower</string>
     <string name="SnowWind">Wind</string>
-    <string name="SnowSize">Particle size</string>
-    <string name="SnowCount">Particle count</string>
-    <string name="SnowOpacity">Particle opacity</string>
-    <string name="SnowFallSpeed">Fall speed</string>
-    <string name="SnowRotationSpeed">Rotation speed</string>
+    <string name="SnowSize">Particle Size</string>
+    <string name="SnowCount">Particle Count</string>
+    <string name="SnowOpacity">Particle Opacity</string>
+    <string name="SnowFallSpeed">Fall Speed</string>
+    <string name="SnowRotationSpeed">Rotation Speed</string>
 
     <!-- Chats -->
     <!-- Chat Media & Appearance -->

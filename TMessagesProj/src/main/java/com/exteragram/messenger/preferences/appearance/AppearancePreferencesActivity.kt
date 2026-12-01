@@ -60,7 +60,7 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
         SINGLE_CORNER_RADIUS,
         CHAT_LIST_PREVIEW,
         FORCE_SNOW,
-        SNOW_SETTINGS,
+        CUSTOM_SNOW_SETTINGS,
         HIDE_ACTION_BAR_STATUS,
         CENTER_TITLE,
         HIDE_STORIES,
@@ -183,9 +183,7 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asHeader(getString(R.string.ListOfChats)))
         items.add(UItem.asCustom(AppearanceItem.CHAT_LIST_PREVIEW.id, chatListPreviewCell))
         items.add(uCheck(AppearanceItem.FORCE_SNOW, getString(R.string.ForceSnow), forceSnow, subtext = getString(R.string.ForceSnowInfo), linkAlias = "forceSnow"))
-        if (forceSnow) {
-            items.add(uButton(AppearanceItem.SNOW_SETTINGS, getString(R.string.SnowCustomize), subtext = getString(R.string.SnowCustomizeInfo), linkAlias = "snowSettings"))
-        }
+        items.addIf(forceSnow, uButton(AppearanceItem.CUSTOM_SNOW_SETTINGS, getString(R.string.CustomSnowSettings), linkAlias = "customSnowSettings"))
         items.addIf(userConfig.isPremium, uCheck(AppearanceItem.HIDE_ACTION_BAR_STATUS, getString(R.string.HideActionBarStatus), hideActionBarStatus, linkAlias = "hideActionBarStatus"))
         items.add(uCheck(AppearanceItem.CENTER_TITLE, getString(R.string.CenterTitle), centerTitle, linkAlias = "centerTitle"))
         items.add(uCheck(AppearanceItem.HIDE_STORIES, getString(R.string.HideStories), hideStories, linkAlias = "hideStories"))
@@ -323,7 +321,7 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
                 toggleBooleanSettingAndRefresh(item) { forceSnow = it }
                 chatListPreviewCell?.invalidate()
             }
-            AppearanceItem.SNOW_SETTINGS -> presentFragment(SnowPreferencesActivity())
+            AppearanceItem.CUSTOM_SNOW_SETTINGS -> presentFragment(CustomSnowPreferencesActivity())
             AppearanceItem.GLASS_OUTLINE_STYLE ->
                 showListDialog(item, glassOutlineStyles, getString(R.string.GlassOutlineStyle), glassOutlineStyle.ordinal) { i ->
                     glassOutlineStyle = GlassOutlineStyle.entries[i]

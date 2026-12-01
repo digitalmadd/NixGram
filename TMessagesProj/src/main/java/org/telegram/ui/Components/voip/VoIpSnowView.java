@@ -4,8 +4,11 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
 
+import com.exteragram.messenger.ExteraConfig;
+
 import org.telegram.messenger.LiteMode;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Components.SnowCustomEffect;
 import org.telegram.ui.Components.SnowflakesEffect;
 
 public class VoIpSnowView extends View {
@@ -16,19 +19,20 @@ public class VoIpSnowView extends View {
         super(context);
     }
 
-    {
-        if (LiteMode.isEnabled(LiteMode.FLAG_CALLS_ANIMATIONS)
-                && (Theme.getEventType() == 0 || com.exteragram.messenger.snow.SnowSettings.isActive())) {
-            snowflakesEffect = new SnowflakesEffect(0, SnowflakesEffect.ZONE_CALL);
-        }
-    }
-
     @Override
     protected void onDraw(Canvas canvas) {
-        if (isPaused) {
+        if (isPaused || !LiteMode.isEnabled(LiteMode.FLAG_CALLS_ANIMATIONS)) {
             return;
         }
-        if (snowflakesEffect != null) {
+        final boolean winter = Theme.getEventType() == 0 || ExteraConfig.getForceSnow();
+        if (snowflakesEffect == null) {
+            if (!winter) {
+                return;
+            }
+            snowflakesEffect = new SnowflakesEffect(0);
+            snowflakesEffect.setSnowZone(SnowCustomEffect.ZONE_CALL);
+        }
+        if (winter) {
             snowflakesEffect.onDraw(this, canvas);
         }
     }

@@ -651,7 +651,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                 fireworks ^= true;
                 if (!fireworks || snowflakesEffect == null) {
                     fireworksEffect = null;
-                    snowflakesEffect = new SnowflakesEffect(0, SnowflakesEffect.ZONE_HEADER);
+                    snowflakesEffect = new SnowflakesEffect(0);
                     snowflakesEffect.occupyStatusBar = this.occupyStatusBar;
                 } else {
                     snowflakesEffect = null;
@@ -3142,7 +3142,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         }
         if (!fireworks && snowflakesEffect == null) {
             fireworksEffect = null;
-            snowflakesEffect = new SnowflakesEffect(0, SnowflakesEffect.ZONE_HEADER);
+            snowflakesEffect = new SnowflakesEffect(0);
             snowflakesEffect.occupyStatusBar = this.occupyStatusBar;
         } else if (fireworks && snowflakesEffect != null) {
             snowflakesEffect = null;

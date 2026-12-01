@@ -245,23 +245,23 @@ var singleCornerRadius by BooleanPref(false)
 var dividerStyle by EnumPref(DividerStyle.LINE)
 var forceSnow by BooleanPref(false)
 
-// SnowGram: customizable forced snow (engine: com.exteragram.messenger.snow)
-var snowMode by SanitizedIntegerPref(0) { it.coerceIn(0, 3) }
-var snowCount by SanitizedIntegerPref(100) { it.coerceIn(10, 300) }
-var snowSize by SanitizedIntegerPref(100) { it.coerceIn(70, 200) }
-var snowFallSpeed by SanitizedIntegerPref(100) { it.coerceIn(20, 300) }
-var snowRotationSpeed by SanitizedIntegerPref(100) { it.coerceIn(20, 300) }
-var snowAlpha by SanitizedIntegerPref(100) { it.coerceIn(10, 100) }
-var snowWind by SanitizedIntegerPref(0) { it.coerceIn(-100, 100) }
-var snowDepth by BooleanPref(true)
-var snowColorMode by SanitizedIntegerPref(0) { it.coerceIn(0, 2) }
-var snowColorHeader by IntegerPref(0)
-var snowColorChat by IntegerPref(0)
-var snowColorCall by IntegerPref(0)
-var snowCycleSpeed by SanitizedIntegerPref(100) { it.coerceIn(20, 300) }
+// SnowGram: customizable forced snow (engine: org.telegram.ui.Components.SnowCustomEffect)
+var snowMode by IntegerPref(0)
+var snowCount by IntegerPref(100)
+var snowSpeed by FloatPref(1.0f)
+var snowRotationSpeed by FloatPref(1.0f)
+var snowAlpha by IntegerPref(100)
+var snowSize by FloatPref(1.0f)
+var snowColorMode by IntegerPref(0)
+var snowColorHeader by IntegerPref(-1)
+var snowColorChat by IntegerPref(-1)
+var snowColorCall by IntegerPref(-1)
+var snowCycleSpeed by FloatPref(1.0f)
 var snowZoneHeader by BooleanPref(true)
 var snowZoneChat by BooleanPref(true)
 var snowZoneCall by BooleanPref(true)
+var snowDepth by BooleanPref(true)
+var snowWind by FloatPref(0.0f)
 
 var hideActionBarStatus by BooleanPref(false)
 var centerTitle by BooleanPref(false)
