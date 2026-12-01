@@ -94,6 +94,10 @@ android {
     if (project.rootProject.file('API_KEYS').exists()) {
         localProperties.load(project.rootProject.file('API_KEYS').newDataInputStream())
     }
+    // Machine-local values (signing credentials, maps key) override the tracked ones.
+    if (project.rootProject.file('local.properties').exists()) {
+        localProperties.load(project.rootProject.file('local.properties').newDataInputStream())
+    }
 
     defaultConfig {
         applicationId = APP_PACKAGE
@@ -163,7 +167,8 @@ android {
 
     signingConfigs {
         release {
-            storeFile file("config/exteraGram.jks")
+            // The key never lives in the repository: point SIGNING_KEY_STORE at it.
+            storeFile file(localProperties.getProperty("SIGNING_KEY_STORE", "config/exteraGram.jks"))
             storePassword localProperties.getProperty("SIGNING_KEY_STORE_PASSWORD")
             keyAlias localProperties.getProperty("SIGNING_KEY_ALIAS")
             keyPassword localProperties.getProperty("SIGNING_KEY_PASSWORD")

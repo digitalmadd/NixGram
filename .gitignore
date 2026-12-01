@@ -8,7 +8,6 @@ obj/
 
 output-metadata.json
 local.properties
-API_KEYS
 
 *.hprof
 *.jks
@@ -27,8 +26,8 @@ Tools/invisible.txt
 invisible.txt
 *.dm
 
-# All API key files
-API_KEYS*
+# Local API key overrides (the tracked API_KEYS holds the public values)
+API_KEYS.local
 
 # Kotlin compiler temp files
 .kotlin/
