@@ -41,6 +41,11 @@ public final class SnowEngine {
     private static final float ROTATION_DEG_PER_MS = 0.045f;
     private static final int MAX_PARTICLES = 400;
 
+    /** Below this radius a flake is drawn as three strokes instead of a bitmap. */
+    private static final float TINY_FLAKE_RADIUS = 4.6f;
+    /** Above this radius the detailed flake bitmap is used. */
+    private static final float DETAILED_FLAKE_RADIUS = 11.5f;
+
     private final int viewType;
     private final int zone;
     private final boolean preview;
@@ -105,7 +110,7 @@ public final class SnowEngine {
         final float screenArea = Math.max(1f,
                 AndroidUtilities.displaySize.x * (float) AndroidUtilities.displaySize.y);
         if (preview) {
-            return Math.max(10, Math.min(60, Math.round(SnowSettings.count() * 0.35f)));
+            return Math.max(10, Math.min(120, Math.round(SnowSettings.count() * 0.8f)));
         }
         if (viewType == 1) {
             areaScale = Math.max(0.12f, Math.min(1f, width * (float) height / screenArea));
@@ -159,7 +164,9 @@ public final class SnowEngine {
             particle.current = Utilities.random.nextFloat() * particle.life;
         }
 
-        particle.scale = 0.55f + Utilities.random.nextFloat() * 0.9f;
+        // Same distribution as the stock client (0 .. 1.2): most flakes are tiny,
+        // a few are big, which is what the old plugin looked like.
+        particle.scale = Utilities.random.nextFloat() * 1.2f;
         particle.depth = SnowSettings.depth() ? 0.35f + Utilities.random.nextFloat() * 0.65f : 1f;
         particle.spin = 0.35f + Utilities.random.nextFloat() * 0.9f;
         particle.swayPhase = Utilities.random.nextFloat() * 6.28f;
@@ -205,7 +212,7 @@ public final class SnowEngine {
             particle.current += dt;
 
             final float fadeIn = 220f;
-            final float fadeOut = 700f;
+            final float fadeOut = viewType == 0 ? 900f : 2200f;
             if (particle.current < fadeIn) {
                 particle.alpha = AndroidUtilities.accelerateInterpolator
                         .getInterpolation(particle.current / fadeIn);
@@ -234,7 +241,7 @@ public final class SnowEngine {
 
         for (int a = 0; a < count; a++) {
             final Particle particle = particles.get(a);
-            final float depthSize = 0.55f + 0.6f * particle.depth;
+            final float depthSize = 0.8f + 0.25f * particle.depth;
             final float depthAlpha = 0.45f + 0.55f * particle.depth;
             final float alpha = particle.alpha * alphaMultiplier * depthAlpha;
             if (alpha <= 0.004f) {
@@ -243,11 +250,6 @@ public final class SnowEngine {
 
             float x = particle.x;
             final float y = particle.y;
-            if (mode == SnowSettings.MODE_SAKURA || mode == SnowSettings.MODE_LEAVES) {
-                final float radius = baseRadius(mode) * size * depthSize * particle.scale;
-                final float t = particle.current * particle.swaySpeed + particle.swayPhase;
-                x += (float) (Math.sin(t) * radius * 0.55f);
-            }
 
             if (mode == SnowSettings.MODE_ORIGINAL) {
                 drawDot(canvas, particle, x, y, alpha, color, size * depthSize);
@@ -255,10 +257,20 @@ public final class SnowEngine {
             }
 
             final float radius = baseRadius(mode) * size * depthSize * particle.scale;
-            if (radius < 0.6f) {
+            if (radius <= 0.4f) {
                 continue;
             }
             final float angle = rotation(particle, rotationSpeed);
+
+            if (mode == SnowSettings.MODE_SAKURA || mode == SnowSettings.MODE_LEAVES) {
+                final float amplitude = mode == SnowSettings.MODE_SAKURA ? 0.62f : 0.48f;
+                x += swayOffset(particle, radius, amplitude);
+            } else if (radius < TINY_FLAKE_RADIUS) {
+                // Very small flakes: three strokes instead of a bitmap, exactly like the old engine.
+                drawTinyFlake(canvas, x, y, radius, angle, alpha, color);
+                continue;
+            }
+
             final int particleColor;
             if (mode == SnowSettings.MODE_SAKURA) {
                 particleColor = SnowShapes.SAKURA_COLORS[particle.colorIndex];
@@ -267,8 +279,34 @@ public final class SnowEngine {
             } else {
                 particleColor = color;
             }
-            SnowShapes.draw(canvas, particle.shape, x, y, radius, angle, alpha, particleColor);
+            final int shape = mode == SnowSettings.MODE_SNOWFLAKE
+                    ? (radius < DETAILED_FLAKE_RADIUS ? SnowShapes.SHAPE_FLAKE_SIMPLE
+                    : SnowShapes.SHAPE_FLAKE_DETAILED)
+                    : particle.shape;
+            SnowShapes.draw(canvas, shape, x, y, radius, angle, alpha, particleColor);
         }
+    }
+
+    private float swayOffset(Particle particle, float radius, float amplitude) {
+        final float t = particle.swayPhase + particle.current * particle.swaySpeed;
+        final float wave = (float) (Math.sin(t) * 0.88
+                + Math.sin(t * 1.45f + particle.swayPhase * 0.5f) * 0.12);
+        return wave * radius * amplitude;
+    }
+
+    private void drawTinyFlake(Canvas canvas, float x, float y, float radius,
+                               float angle, float alpha, int color) {
+        final int alphaByte = (int) (Utilities.clamp01(alpha) * 255f);
+        dotThin.setColor((alphaByte << 24) | (color & 0xFFFFFF));
+        dotThin.setStrokeWidth(1.45f);
+        final int save = canvas.save();
+        canvas.translate(x, y);
+        canvas.rotate(angle);
+        for (int i = 0; i < 3; i++) {
+            canvas.drawLine(-radius, 0f, radius, 0f, dotThin);
+            canvas.rotate(60f);
+        }
+        canvas.restoreToCount(save);
     }
 
     private void drawDot(Canvas canvas, Particle particle, float x, float y,
@@ -276,21 +314,21 @@ public final class SnowEngine {
         final Paint paint = particle.paintType == 0 ? dotThick : dotThin;
         final int alphaByte = (int) (Utilities.clamp01(alpha) * 255f);
         paint.setColor((alphaByte << 24) | (color & 0xFFFFFF));
-        if (size != 1f) {
-            paint.setStrokeWidth(dp(particle.paintType == 0 ? 2.5f : 1f) * size);
-        }
+        paint.setStrokeWidth(dp(particle.paintType == 0 ? 2.5f : 1f) * size);
         canvas.drawPoint(x, y, paint);
     }
 
     private float baseRadius(int mode) {
+        // Pixel values, matching the old plugin: at 100% a flake is roughly 4-7 px
+        // of radius on a typical phone, so most of them are tiny.
         switch (mode) {
             case SnowSettings.MODE_SAKURA:
-                return dp(6.5f);
+                return 8.0f;
             case SnowSettings.MODE_LEAVES:
-                return dp(7.5f);
+                return 10.5f;
             case SnowSettings.MODE_SNOWFLAKE:
             default:
-                return dp(4.5f);
+                return 6.0f;
         }
     }
 

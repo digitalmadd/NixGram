@@ -104,7 +104,7 @@ class SnowPreferencesActivity : BasePreferencesActivity() {
 
         countSeekbar = createSeekbar(
             context, getString(R.string.SnowCount), "10", "300",
-            10, 300, snowCount
+            10, 300, snowCount, { it.toString() }
         ) { snowCount = it }
 
         opacitySeekbar = createSeekbar(
@@ -260,12 +260,22 @@ class SnowPreferencesActivity : BasePreferencesActivity() {
         onChanged: (Int) -> Unit
     ): AltSeekbar {
         val seekbar = object : AltSeekbar(context, { progress ->
-            onChanged(progress.roundToInt())
+            onChanged(snap(progress, min, max))
         }, min, max, title, left, right) {
-            override fun getTextForHeader(): CharSequence = format(currentValue.toInt())
+            override fun getTextForHeader(): CharSequence = format(snap(currentValue, min, max))
         }
         seekbar.setProgress(value.toFloat())
         return seekbar
+    }
+
+    /**
+     * The slider thumb never reports the very end of its range (dragging all the way
+     * right gives ~199 of 200), so values a hair away from an edge are snapped to it.
+     */
+    private fun snap(value: Float, min: Int, max: Int): Int = when {
+        value >= max - 0.75f -> max
+        value <= min + 0.75f -> min
+        else -> value.roundToInt().coerceIn(min, max)
     }
 
     private fun pickColor(zone: Int) {
