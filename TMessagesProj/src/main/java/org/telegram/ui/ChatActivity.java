@@ -14158,6 +14158,9 @@ public class ChatActivity extends BaseFragment implements
         openScheduledMessages(0, false);
     }
     private void openScheduledMessages(int fromMessageId, boolean showConvertToast) {
+        if (com.exteragram.messenger.tos.TosSend.suppressScheduled()) {
+            return;
+        }
         if (parentLayout == null || parentLayout.getLastFragment() != this) {
             return;
         }

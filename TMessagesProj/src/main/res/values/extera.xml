@@ -1491,4 +1491,29 @@
     <string name="MessageExportStickerToSavedMessages">Sticker sent to **Saved Messages**.</string>
     <string name="MessageExportStickerToUser">Sticker sent to **%1$s**.</string>
     <string name="MessageExportStickerToChats">Sticker sent to **%1$s**.</string>
+
+    <!-- Ghost mode (ToS) -->
+    <string name="TosTitle">ToS</string>
+    <string name="TosAbout">Ghost mode and other features that change what other people see about you.</string>
+    <string name="TosOff">Off</string>
+    <string name="TosGhostMode">Ghost mode</string>
+    <string name="TosHideOnline">Do not send online</string>
+    <string name="TosImmediateOffline">Automatic offline</string>
+    <string name="TosHideTyping">Do not send typing</string>
+    <string name="TosHideReading">Do not read messages</string>
+    <string name="TosNoReadStories">Do not read stories</string>
+    <string name="TosReadOnInteract">Read on interaction</string>
+    <string name="TosReadOnInteractAbout">Marks the chat as read when you send a message or react to one.</string>
+    <string name="TosUseSchedule">Use scheduled send</string>
+    <string name="TosUseScheduleAbout">Sends messages through the scheduled queue with a ~12 second delay, so you do not appear online while sending. Not recommended on a weak connection.</string>
+    <string name="TosSendSilence">Send silently</string>
+    <string name="TosSilenceNever">Never</string>
+    <string name="TosSilenceAlways">Always</string>
+    <string name="TosSilenceOnlyGhost">Only in ghost mode</string>
+    <string name="TosMenuButton">Ghost button in the menu</string>
+    <string name="TosGhostEnabled">Ghost mode enabled</string>
+    <string name="TosGhostDisabled">Ghost mode disabled</string>
+    <string name="TosPinHint">Hold an option to pin its value: the master switch will not change it anymore.</string>
+    <string name="TosGhostEnable">Enable ghost mode</string>
+    <string name="TosGhostDisable">Disable ghost mode</string>
 </resources>

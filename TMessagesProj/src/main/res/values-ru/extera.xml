@@ -1445,4 +1445,29 @@
     <string name="MaximumReactionsGroupValue_many">%d реакций на сообщение</string>
     <string name="MaximumReactionsGroupValue_other">%d реакций на сообщение</string>
     <string name="MaximumReactionsGroupInfo">Ограничьте количество разных реакций, которые можно поставить на сообщение, включая уже отправленные.</string>
+
+    <!-- Ghost mode (ToS) -->
+    <string name="TosTitle">ToS</string>
+    <string name="TosAbout">Режим призрака и другое: то, что меняет видимость твоих действий для других.</string>
+    <string name="TosOff">Выкл</string>
+    <string name="TosGhostMode">Режим призрака</string>
+    <string name="TosHideOnline">Не отправлять «онлайн»</string>
+    <string name="TosImmediateOffline">Автоматический «офлайн»</string>
+    <string name="TosHideTyping">Не отправлять «печатает»</string>
+    <string name="TosHideReading">Не читать сообщения</string>
+    <string name="TosNoReadStories">Не читать истории</string>
+    <string name="TosReadOnInteract">Читать при действиях</string>
+    <string name="TosReadOnInteractAbout">Отмечает чат прочитанным, когда ты отправляешь сообщение или ставишь реакцию.</string>
+    <string name="TosUseSchedule">Использовать отложку</string>
+    <string name="TosUseScheduleAbout">Отправляет сообщения через отложенные с задержкой ~12 секунд, чтобы не появляться в сети при отправке. Не рекомендуется на слабом интернете.</string>
+    <string name="TosSendSilence">Отправлять без звука</string>
+    <string name="TosSilenceNever">Никогда</string>
+    <string name="TosSilenceAlways">Всегда</string>
+    <string name="TosSilenceOnlyGhost">Только с призраком</string>
+    <string name="TosMenuButton">Кнопка призрака в меню</string>
+    <string name="TosGhostEnabled">Режим призрака включён</string>
+    <string name="TosGhostDisabled">Режим призрака выключен</string>
+    <string name="TosPinHint">Зажми пункт, чтобы зафиксировать значение: мастер-переключатель больше не будет его менять.</string>
+    <string name="TosGhostEnable">Включить режим призрака</string>
+    <string name="TosGhostDisable">Выключить режим призрака</string>
 </resources>

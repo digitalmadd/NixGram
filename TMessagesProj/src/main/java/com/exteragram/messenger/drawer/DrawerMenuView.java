@@ -26,7 +26,13 @@ import android.widget.ScrollView;
 
 import com.exteragram.messenger.ExteraConfig;
 
+import com.exteragram.messenger.tos.TosConfig;
+import com.exteragram.messenger.tos.TosGhost;
+import com.exteragram.messenger.tos.TosGhostPreferencesActivity;
+
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LayoutHelper;
@@ -75,6 +81,32 @@ public class DrawerMenuView extends ScrollView {
         var menuContext = MainMenuHelper.createMenuContext(currentAccount, fragment);
         boolean hasVisibleItems = false;
         boolean pendingDivider = false;
+
+        if (TosConfig.ghostMenuButton(currentAccount)) {
+            final int account = currentAccount;
+            DrawerMenuItemView ghostItem = new DrawerMenuItemView(getContext());
+            ghostItem.setMenuItem(-1000, account, R.drawable.ic_tos_ghost, LocaleController.getString(
+                    TosConfig.ghostEnabled(account) ? R.string.TosGhostDisable : R.string.TosGhostEnable));
+            ghostItem.setOnClickListener(v -> {
+                if (onItemClick != null) {
+                    onItemClick.run();
+                }
+                TosGhost.toggle(account, fragment);
+                rebuildMenu(account, fragment);
+            });
+            ghostItem.setOnLongClickListener(v -> {
+                if (onItemClick != null) {
+                    onItemClick.run();
+                }
+                if (fragment != null) {
+                    fragment.presentFragment(new TosGhostPreferencesActivity());
+                }
+                return true;
+            });
+            container.addView(ghostItem);
+            hasVisibleItems = true;
+            pendingDivider = true;
+        }
 
         for (int i = 0; i < MainMenuLayout.getMainMenuLayout().size(); i++) {
             int id = MainMenuLayout.getMainMenuLayout().get(i);

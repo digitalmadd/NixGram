@@ -491,6 +491,22 @@ public class ConnectionsManager extends BaseController {
                 return;
             }
             object = modifiedRequest;
+            object = com.exteragram.messenger.tos.TosGhost.filter(currentAccount, object);
+            if (object == null) {
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.d("Request cancelled by the ghost mode: " + requestName);
+                }
+                Utilities.stageQueue.postRunnable(() -> {
+                    if (onComplete != null) {
+                        onComplete.run(null, null);
+                    } else if (onCompleteTimestamp != null) {
+                        onCompleteTimestamp.run(null, null, 0);
+                    }
+                });
+                return;
+            }
+            com.exteragram.messenger.tos.TosGhost.beforeSend(currentAccount, object);
+
             object = FeedRequestNormalizer.normalize(currentAccount, object);
 
             NativeByteBuffer buffer = new NativeByteBuffer(object.getObjectSize());
@@ -590,6 +606,7 @@ public class ConnectionsManager extends BaseController {
                 }
             }
             native_sendRequest(currentAccount, buffer.address, flags, datacenterId, connectionType, immediate, requestToken, downloadSize);
+            com.exteragram.messenger.tos.TosGhost.afterSent(currentAccount, object);
         } catch (Exception e) {
             FileLog.e(e);
         }
