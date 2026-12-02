@@ -124,13 +124,24 @@ jobs:
           CCACHE_NOHASHDIR: "true"
           CCACHE_SLOPPINESS: "time_macros,include_file_mtime,include_file_ctime"
           CCACHE_COMPRESS: "true"
-        run: >
-          ./gradlew ${{ github.event.inputs.task || ':TMessagesProj:assembleLiteArm64Debug' }}
-          --stacktrace --no-daemon --max-workers=2
-          -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
-          -Dkotlin.daemon.jvmargs="-Xmx1536m"
-          -Dorg.gradle.parallel=false
-          -Pccache
+        run: |
+          set -o pipefail
+          ./gradlew ${{ github.event.inputs.task || ':TMessagesProj:assembleLiteArm64Debug' }} \
+            --stacktrace --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g" \
+            -Dkotlin.daemon.jvmargs="-Xmx1536m" \
+            -Dorg.gradle.parallel=false \
+            -Pccache 2>&1 | tee build.log
+
+      - name: Build log
+        if: failure()
+        run: |
+          {
+            echo '### Build output (last 600 lines)'
+            echo '```'
+            grep -v -E '^\s*$' build.log | tail -n 600 || echo 'no build.log'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: ccache stats
         if: always()
