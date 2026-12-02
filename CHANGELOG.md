@@ -1,7 +1,7 @@
 # Changelog
 
-SnowGram follows the exteraGram version it is based on. Fork-only releases add a fourth number:
-`13.2.2` is the first SnowGram build on exteraGram 13.2.2, the next one is `13.2.2.1`.
+SnowGram follows the exteraGram version it is based on. Fork releases are tagged
+`v13.2.2-snowgram`, and a fork-only update adds a fourth number: `v13.2.2.1-snowgram`.
 
 ## 13.2.2
 
