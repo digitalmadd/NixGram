@@ -134,14 +134,21 @@ jobs:
             -Pccache 2>&1 | tee build.log
 
       - name: Build log
-        if: failure()
+        if: failure() || cancelled()
         run: |
           {
-            echo '### Build output (last 600 lines)'
+            echo '### Build output (last 400 lines)'
             echo '```'
-            grep -v -E '^\s*$' build.log | tail -n 600 || echo 'no build.log'
+            tail -n 400 build.log 2>/dev/null || echo 'no build.log'
             echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+          ERRORS=$(grep -E "^e: |error: |^Caused by|What went wrong|^> |^FAILURE:|Execution failed" build.log 2>/dev/null | tail -n 40 || true)
+          if [ -z "$ERRORS" ]; then
+            ERRORS=$(tail -n 40 build.log 2>/dev/null || echo "no build.log")
+          fi
+          MSG=$(printf '%s' "$ERRORS" | sed 's/%/%25/g' | sed 's/\r//g' | sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')
+          echo "::error title=Build output::$MSG"
 
       - name: ccache stats
         if: always()
