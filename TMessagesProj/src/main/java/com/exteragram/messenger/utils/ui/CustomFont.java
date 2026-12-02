@@ -14,6 +14,7 @@
 
 package com.exteragram.messenger.utils.ui;
 
+import android.content.res.AssetManager;
 import android.graphics.Typeface;
 import android.os.Build;
 
@@ -24,11 +25,13 @@ import com.exteragram.messenger.ExteraConfig;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R;
 
 import java.io.File;
 
 /**
- * User supplied font file.
+ * User supplied font file, or one of the fonts shipped with the app.
  *
  * <p>Loading happens from the UI thread and from background threads alike, so every entry
  * point is synchronized: without the lock a thread could read a half-loaded set of faces
@@ -39,6 +42,15 @@ public class CustomFont {
 
     private static final String FILE_NAME = "custom_font.ttf";
     private static final String LEGACY_FILE_NAME = "custom_font";
+
+    public static final String FONT_ID_SYSTEM = "system";
+    public static final String FONT_ID_CUSTOM = "custom";
+    public static final String FONT_ID_ROBOTO = "roboto";
+    public static final String FONT_ID_INTER = "inter";
+    public static final String FONT_ID_ONEST = "onest";
+    public static final String FONT_ID_MANROPE = "manrope";
+    public static final String FONT_ID_RUBIK = "rubik";
+    public static final String FONT_ID_NUNITO = "nunito";
 
     private static final Object lock = new Object();
 
@@ -53,9 +65,9 @@ public class CustomFont {
     private static volatile Typeface vBoldItalic;
     private static volatile boolean vRealBold;
     private static volatile boolean vRealItalic;
-    private static Boolean enabledCache;
-    private static Boolean boldSupported;
-    private static Boolean italicSupported;
+    private static volatile Boolean enabledCache;
+    private static volatile Boolean boldSupported;
+    private static volatile Boolean italicSupported;
 
     @Nullable
     public static File getFontFile() {
@@ -80,13 +92,40 @@ public class CustomFont {
         return file != null && file.exists() && file.length() > 0;
     }
 
+    /**
+     * Identifier of the font that should be applied, {@code system} when nothing is chosen.
+     */
+    public static String getFontId() {
+        String id = ExteraConfig.getCustomFontId();
+        if (id == null) {
+            return FONT_ID_SYSTEM;
+        }
+        if (FONT_ID_SYSTEM.equals(id) || FONT_ID_ROBOTO.equals(id) || FONT_ID_INTER.equals(id)
+                || FONT_ID_ONEST.equals(id) || FONT_ID_MANROPE.equals(id) || FONT_ID_RUBIK.equals(id)
+                || FONT_ID_NUNITO.equals(id) || FONT_ID_CUSTOM.equals(id)) {
+            return id;
+        }
+        return FONT_ID_SYSTEM;
+    }
+
+    /**
+     * Identifier that is actually applied: a saved custom font with no file left falls back to
+     * the system font.
+     */
+    public static String getEffectiveFontId() {
+        String id = getFontId();
+        if (FONT_ID_CUSTOM.equals(id) && !hasFont()) {
+            return FONT_ID_SYSTEM;
+        }
+        return id;
+    }
+
     public static boolean isEnabled() {
         synchronized (lock) {
             if (enabledCache == null) {
-                try {
-                    enabledCache = ExteraConfig.getCustomFontEnabled() && hasFont();
-                } catch (Throwable e) {
-                    enabledCache = Boolean.FALSE;
+                enabledCache = !FONT_ID_SYSTEM.equals(getEffectiveFontId());
+                if (enabledCache) {
+                    ensureLoadedLocked();
                 }
             }
             return enabledCache;
@@ -94,29 +133,146 @@ public class CustomFont {
     }
 
     public static String getFontName() {
-        try {
-            String name = ExteraConfig.getCustomFontName();
-            return name == null ? "" : name;
-        } catch (Throwable e) {
-            return "";
+        String id = getEffectiveFontId();
+        if (FONT_ID_CUSTOM.equals(id)) {
+            try {
+                String name = ExteraConfig.getCustomFontName();
+                if (name == null) {
+                    return "";
+                }
+                int dot = name.lastIndexOf('.');
+                return dot > 0 ? name.substring(0, dot) : name;
+            } catch (Throwable e) {
+                return "";
+            }
         }
+        return getFontNameForId(id);
+    }
+
+    /** Localized display name of a built-in font. */
+    public static String getFontNameForId(String id) {
+        String name;
+        if (FONT_ID_ROBOTO.equals(id)) {
+            name = LocaleController.getString(R.string.FontRoboto);
+        } else if (FONT_ID_INTER.equals(id)) {
+            name = LocaleController.getString(R.string.FontInter);
+        } else if (FONT_ID_ONEST.equals(id)) {
+            name = LocaleController.getString(R.string.FontOnest);
+        } else if (FONT_ID_MANROPE.equals(id)) {
+            name = LocaleController.getString(R.string.FontManrope);
+        } else if (FONT_ID_RUBIK.equals(id)) {
+            name = LocaleController.getString(R.string.FontRubik);
+        } else if (FONT_ID_NUNITO.equals(id)) {
+            name = LocaleController.getString(R.string.FontNunito);
+        } else {
+            name = LocaleController.getString(R.string.FontSystem);
+        }
+        return name;
     }
 
     private static void ensureLoadedLocked() {
         if (regular != null) {
             return;
         }
-        regular = load(0, false);
+        final String id = getEffectiveFontId();
+        if (FONT_ID_ROBOTO.equals(id)) {
+            regular = loadRobotoFace(false, false);
+            bold = loadRobotoFace(true, false);
+            italic = loadRobotoFace(false, true);
+            boldItalic = loadRobotoFace(true, true);
+        } else if (FONT_ID_INTER.equals(id)) {
+            regular = loadVariableFace("fonts/Inter.ttf", 400, false);
+            bold = loadVariableFace("fonts/Inter.ttf", 700, false);
+            italic = loadVariableFace("fonts/Inter-Italic.ttf", 400, true);
+            boldItalic = loadVariableFace("fonts/Inter-Italic.ttf", 700, true);
+        } else if (FONT_ID_ONEST.equals(id)) {
+            regular = loadVariableFace("fonts/Onest.ttf", 400, false);
+            bold = loadVariableFace("fonts/Onest.ttf", 700, false);
+            italic = loadVariableFace("fonts/Onest.ttf", 400, true);
+            boldItalic = loadVariableFace("fonts/Onest.ttf", 700, true);
+        } else if (FONT_ID_MANROPE.equals(id)) {
+            regular = loadVariableFace("fonts/Manrope.ttf", 400, false);
+            bold = loadVariableFace("fonts/Manrope.ttf", 700, false);
+            italic = loadVariableFace("fonts/Manrope.ttf", 400, true);
+            boldItalic = loadVariableFace("fonts/Manrope.ttf", 700, true);
+        } else if (FONT_ID_RUBIK.equals(id)) {
+            regular = loadVariableFace("fonts/Rubik.ttf", 400, false);
+            bold = loadVariableFace("fonts/Rubik.ttf", 700, false);
+            italic = loadVariableFace("fonts/Rubik-Italic.ttf", 400, true);
+            boldItalic = loadVariableFace("fonts/Rubik-Italic.ttf", 700, true);
+        } else if (FONT_ID_NUNITO.equals(id)) {
+            regular = loadVariableFace("fonts/Nunito.ttf", 400, false);
+            bold = loadVariableFace("fonts/Nunito.ttf", 700, false);
+            italic = loadVariableFace("fonts/Nunito-Italic.ttf", 400, true);
+            boldItalic = loadVariableFace("fonts/Nunito-Italic.ttf", 700, true);
+        } else if (FONT_ID_CUSTOM.equals(id)) {
+            File file = getFontFile();
+            if (file == null || !file.exists() || file.length() <= 0) {
+                enabledCache = Boolean.FALSE;
+                return;
+            }
+            regular = load(file, 0, false);
+            bold = load(file, 600, false);
+            italic = load(file, 0, true);
+            boldItalic = load(file, 600, true);
+        } else {
+            enabledCache = Boolean.FALSE;
+            return;
+        }
         if (regular == null) {
             enabledCache = Boolean.FALSE;
             return;
         }
-        bold = load(600, false);
-        italic = load(0, true);
-        boldItalic = load(600, true);
     }
 
-    @Nullable
+    private static Typeface loadRobotoFace(boolean bold, boolean useItalic) {
+        try {
+            AssetManager assets = ApplicationLoader.applicationContext.getAssets();
+            Typeface.Builder builder = new Typeface.Builder(assets, bold ? "fonts/rmedium.ttf" : "fonts/rregular.ttf");
+            builder.setWeight(bold ? 700 : 400);
+            if (useItalic) {
+                builder.setItalic(true);
+            }
+            Typeface result = builder.build();
+            if (useItalic) {
+                Typeface regularItalicBuilder = new Typeface.Builder(assets, "fonts/ritalic.ttf");
+                regularItalicBuilder.setWeight(400);
+                regularItalicBuilder.setItalic(true);
+                italic = regularItalicBuilder.build();
+                if (bold) {
+                    Typeface boldItalicBuilder = new Typeface.Builder(assets, "fonts/rmediumitalic.ttf");
+                    boldItalicBuilder.setWeight(700);
+                    boldItalicBuilder.setItalic(true);
+                    boldItalic = boldItalicBuilder.build();
+                }
+            }
+            return result;
+        } catch (Throwable e) {
+            FileLog.e(e);
+            return null;
+        }
+    }
+
+    private static Typeface loadVariableFace(String assetPath, int weight, boolean italic) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                AssetManager assets = ApplicationLoader.applicationContext.getAssets();
+                Typeface.Builder builder = new Typeface.Builder(assets, assetPath);
+                builder.setWeight(weight);
+                builder.setFontVariationSettings("'wght' " + weight);
+                if (italic) {
+                    builder.setItalic(true);
+                }
+                return builder.build();
+            }
+            Typeface base = Typeface.createFromAsset(ApplicationLoader.applicationContext.getAssets(), assetPath);
+            return Typeface.create(base, weight, italic);
+        } catch (Throwable e) {
+            FileLog.e(e);
+            return null;
+        }
+    }
+
     private static Typeface load(int weight, boolean isItalic) {
         File file = getFontFile();
         if (file == null || !file.exists() || file.length() <= 0) {

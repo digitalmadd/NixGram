@@ -46,6 +46,7 @@ import com.exteragram.messenger.utils.chats.DoubleTapUtils
 import com.exteragram.messenger.utils.network.RemoteUtils
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import java.io.File
 import org.telegram.messenger.AndroidUtilities.dp
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.BuildVars
@@ -335,6 +336,7 @@ var useSystemFonts by BooleanPref(true)
 // Custom font
 var customFontEnabled by BooleanPref(false)
 var customFontName by StringPref("")
+var customFontId by StringPref("system")
 var gooeyAvatarAnimation by BooleanPref(true)
 var customThemes by BooleanPref(true)
 var predictiveBackIntensity by FloatPref(1.0f)
@@ -545,6 +547,17 @@ private fun migrateTabCounterMode() {
     editor.remove("tabCounter").apply()
 }
 
+private fun migrateCustomFont() {
+    if (preferences.contains("customFontId")) return
+    val enabled = preferences.getBoolean("customFontEnabled", false)
+    val fontDir = ApplicationLoader.applicationContext?.filesDir
+    val hasUserFont = fontDir != null && (
+        File(fontDir, "custom_font.ttf").exists() ||
+        File(fontDir, "custom_font").exists()
+        )
+    customFontId = if (enabled && hasUserFont) "custom" else "system"
+}
+
 fun loadConfig() {
     synchronized(sync) {
         if (configLoaded) return
@@ -578,6 +591,7 @@ fun loadConfig() {
         migrateTabCounterMode()
         migrateInlineCurrencyRates()
         migrateInlineResults()
+        migrateCustomFont()
 
         TranslatorUtils.ensureTargetLanguageCompatibleWithProvider()
 

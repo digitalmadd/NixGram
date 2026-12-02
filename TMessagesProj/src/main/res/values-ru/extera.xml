@@ -1472,6 +1472,22 @@
     <string name="TosGhostDisable">Выключить режим призрака</string>
 
     <!-- Custom font -->
+    <string name="FontSettingsTitle">Шрифт</string>
+    <string name="FontSettingsHeader">Шрифт приложения</string>
+    <string name="FontSystem">Системный</string>
+    <string name="FontRoboto">Roboto</string>
+    <string name="FontInter">Inter</string>
+    <string name="FontOnest">Onest</string>
+    <string name="FontManrope">Manrope</string>
+    <string name="FontRubik">Rubik</string>
+    <string name="FontNunito">Nunito</string>
+    <string name="FontAdd">Добавить шрифт</string>
+    <string name="FontInfo">Меняет шрифт во всём приложении. Свой удаляется долгим нажатием.</string>
+    <string name="FontAdded">Шрифт добавлен</string>
+    <string name="FontDeleted">Шрифт удалён</string>
+    <string name="FontDeleteTitle">Удалить шрифт?</string>
+    <string name="FontDeleteInfo">Шрифт «%1$s» удалится с устройства.</string>
+    <string name="FontRestartAction">Перезапустить</string>
     <string name="CustomFont">Свой шрифт</string>
     <string name="CustomFontInfo">Использовать файл шрифта с устройства во всём приложении.</string>
     <string name="CustomFontPick">Выбрать файл шрифта</string>

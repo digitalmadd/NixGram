@@ -1518,6 +1518,22 @@
     <string name="TosGhostDisable">Disable ghost mode</string>
 
     <!-- Custom font -->
+    <string name="FontSettingsTitle">Font</string>
+    <string name="FontSettingsHeader">App font</string>
+    <string name="FontSystem">System</string>
+    <string name="FontRoboto">Roboto</string>
+    <string name="FontInter">Inter</string>
+    <string name="FontOnest">Onest</string>
+    <string name="FontManrope">Manrope</string>
+    <string name="FontRubik">Rubik</string>
+    <string name="FontNunito">Nunito</string>
+    <string name="FontAdd">Add font</string>
+    <string name="FontInfo">Changes the font across the whole app. Your own font is removed with a long press.</string>
+    <string name="FontAdded">Font added</string>
+    <string name="FontDeleted">Font deleted</string>
+    <string name="FontDeleteTitle">Delete font?</string>
+    <string name="FontDeleteInfo">The font «%1$s» will be deleted from this device.</string>
+    <string name="FontRestartAction">Restart</string>
     <string name="CustomFont">Custom font</string>
     <string name="CustomFontInfo">Use a font file from your device across the whole app.</string>
     <string name="CustomFontPick">Choose font file</string>
