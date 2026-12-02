@@ -44,6 +44,30 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      # The signing key is not in the repository. When the four secrets are set,
+      # the release key is restored for this run; without them the debug build
+      # falls back to the standard debug key and still succeeds.
+      - name: Restore signing key
+        env:
+          KEY_B64: ${{ secrets.SIGNING_KEY_STORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.SIGNING_KEY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEY_B64" ]; then
+            echo "No signing key in secrets, debug key will be used"
+            exit 0
+          fi
+          KEYSTORE="$RUNNER_TEMP/snowgram.jks"
+          printf '%s' "$KEY_B64" | base64 -d > "$KEYSTORE"
+          {
+            echo "SIGNING_KEY_STORE=$KEYSTORE"
+            echo "SIGNING_KEY_STORE_PASSWORD=$STORE_PASSWORD"
+            echo "SIGNING_KEY_ALIAS=$KEY_ALIAS"
+            echo "SIGNING_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> local.properties
+          echo "Release key restored"
+
       - name: Install Android SDK
         run: |
           set -e

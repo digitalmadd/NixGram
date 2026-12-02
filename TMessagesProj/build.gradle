@@ -165,13 +165,18 @@ android {
         }
     }
 
+    def releaseKeyStore = file(localProperties.getProperty("SIGNING_KEY_STORE", "config/exteraGram.jks"))
+    def hasReleaseKey = releaseKeyStore.exists()
+
     signingConfigs {
         release {
             // The key never lives in the repository: point SIGNING_KEY_STORE at it.
-            storeFile file(localProperties.getProperty("SIGNING_KEY_STORE", "config/exteraGram.jks"))
-            storePassword localProperties.getProperty("SIGNING_KEY_STORE_PASSWORD")
-            keyAlias localProperties.getProperty("SIGNING_KEY_ALIAS")
-            keyPassword localProperties.getProperty("SIGNING_KEY_PASSWORD")
+            if (hasReleaseKey) {
+                storeFile releaseKeyStore
+                storePassword localProperties.getProperty("SIGNING_KEY_STORE_PASSWORD")
+                keyAlias localProperties.getProperty("SIGNING_KEY_ALIAS")
+                keyPassword localProperties.getProperty("SIGNING_KEY_PASSWORD")
+            }
         }
     }
 
@@ -189,7 +194,7 @@ android {
         debug {
             debuggable false
             jniDebuggable false
-            signingConfig signingConfigs.release
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
             minifyEnabled false
             shrinkResources false
             multiDexEnabled true
