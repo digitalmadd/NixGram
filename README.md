@@ -112,6 +112,18 @@ them to GitHub Releases. The signing key is stored in the repository Actions sec
 (`SIGNING_KEY_STORE_BASE64`, `SIGNING_KEY_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`,
 `SIGNING_KEY_PASSWORD`) and is never committed.
 
+### Releasing
+
+1. Bump `APP_VERSION_NAME` and `APP_VERSION_CODE` in `gradle.properties`. A fork-only update adds a
+   fourth number to the version name (`13.2.2.1`).
+2. Commit, then tag and push:
+   ```bash
+   git tag -a v13.2.2.1-snowgram -m "SnowGram 13.2.2.1"
+   git push origin main --follow-tags
+   ```
+3. The `Release` workflow builds, signs and publishes the APKs. The in-app updater picks up the
+   latest release by its tag.
+
 ## Community and upstream
 
 SnowGram is a fork, not a replacement. The exteraGram community, its channel and its translations
