@@ -105,7 +105,7 @@ import com.exteragram.messenger.pillstack.core.PillStackConfig;
 import com.exteragram.messenger.pillstack.core.PillType;
 import com.exteragram.messenger.plugins.PluginsConstants;
 import com.exteragram.messenger.plugins.PluginsController;
-import com.exteragram.messenger.updater.UpdaterUtils;
+import com.exteragram.messenger.updater.GitHubUpdater;
 import com.exteragram.messenger.utils.IntentsController;
 import com.exteragram.messenger.utils.ui.MonetUtils;
 import com.exteragram.messenger.utils.ui.predictiveback.PredictiveBackAnimationHelper;
@@ -6332,58 +6332,73 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
         SharedConfig.lastUpdateCheckTime = System.currentTimeMillis();
         SharedConfig.saveConfig();
-        final int accountNum = currentAccount;
-        UpdaterUtils.getAppUpdate((response, error) -> {
-            if (response != null) {
-                final TLRPC.TL_help_appUpdate res = response;
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (SharedConfig.pendingAppUpdate != null && SharedConfig.pendingAppUpdate.version.equals(res.version) && !force && !res.can_not_skip) {
-                        return;
-                    }
-                    final boolean newVersionAvailable = SharedConfig.setNewAppVersionAvailable(res);
-
-                    if (newVersionAvailable) {
-                        if (res.can_not_skip) {
-                            showUpdateActivity(accountNum, res, false);
-                        } else {
-                            ApplicationLoader.applicationLoaderInstance.showUpdateAppPopup(LaunchActivity.this, res, accountNum);
-                            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.appUpdateAvailable);
-                        }
-                    } else {
-                        BaseFragment fragment = getLastFragment();
-
-                        if (SharedConfig.pendingAppUpdate != null) {
-                            SharedConfig.pendingAppUpdate = null;
-                            SharedConfig.saveConfig();
-                            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.appUpdateAvailable);
-                        }
-
-                        if (progress != null) {
-                            progress.end();
-                        }
-
-                        if (fragment != null && force) {
-                            BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.YourVersionIsLatest)).show();
-                        }
-                    }
-                });
-            } else if (error != null) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (progress != null) {
-                        progress.end();
-                    }
-                    if (BuildVars.DEBUG_PRIVATE_VERSION) {
-                        BaseFragment fragment = getLastFragment();
-                        if (fragment != null) {
-                            BulletinFactory.of(fragment).showForError(error);
-                        }
-                    }
-                });
-            }
-        });
         if (progress != null) {
             progress.init();
         }
+        GitHubUpdater.check((release, error) -> AndroidUtilities.runOnUIThread(() -> {
+            if (progress != null) {
+                progress.end();
+            }
+            if (release == null) {
+                if (force) {
+                    BaseFragment fragment = getLastFragment();
+                    if (fragment != null) {
+                        BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.SnowGramUpdateCheckFailed)).show();
+                    }
+                }
+                return;
+            }
+            if (GitHubUpdater.isNewer(release)) {
+                showGitHubUpdateDialog(release);
+            } else if (force) {
+                BaseFragment fragment = getLastFragment();
+                if (fragment != null) {
+                    BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.YourVersionIsLatest)).show();
+                }
+            }
+        }));
+    }
+
+    private void showGitHubUpdateDialog(GitHubUpdater.Release release) {
+        if (isFinishing()) {
+            return;
+        }
+        String version = LocaleController.formatString(R.string.SnowGramUpdateVersion, release.tagName);
+        StringBuilder message = new StringBuilder(version);
+        String changelog = cleanMarkdown(release.body);
+        if (!changelog.isEmpty()) {
+            message.append("\n\n").append(changelog);
+        }
+        String url = release.apkUrl != null ? release.apkUrl : release.pageUrl;
+        String button = LocaleController.getString(release.apkUrl != null ? R.string.SnowGramUpdateDownload : R.string.SnowGramUpdateOpenPage);
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(LocaleController.getString(R.string.SnowGramUpdateTitle));
+        builder.setMessage(message);
+        builder.setPositiveButton(button, (dialog, which) -> Browser.openUrl(LaunchActivity.this, url));
+        builder.setNegativeButton(LocaleController.getString(R.string.SnowGramUpdateLater), null);
+        builder.show();
+    }
+
+    private static String cleanMarkdown(String body) {
+        if (body == null) {
+            return "";
+        }
+        String[] lines = body.trim().split("\n");
+        StringBuilder result = new StringBuilder();
+        for (String raw : lines) {
+            String line = raw.trim();
+            if (line.startsWith("#")) {
+                line = line.replaceFirst("^#+\\s*", "");
+            } else if (line.startsWith("- ") || line.startsWith("* ")) {
+                line = "• " + line.substring(2);
+            }
+            line = line.replace("**", "").replace("`", "");
+            if (result.length() > 0) {
+                result.append('\n');
+            }
+            result.append(line);
+        }
+        return result.toString().trim();
     }
 
     public void checkAppUpdateOld(boolean force, Browser.Progress progress) {
