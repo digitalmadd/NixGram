@@ -27,6 +27,7 @@ import com.exteragram.messenger.preferences.appearance.components.FontPreviewCel
 import com.exteragram.messenger.utils.ui.CustomFont
 import com.exteragram.messenger.utils.ui.CustomFontViews
 import org.telegram.messenger.FileLog
+import org.telegram.messenger.LocaleController.formatString
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.Theme
@@ -184,7 +185,7 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
         val fontName = CustomFont.getFontName()
         val dialog = AlertDialog.Builder(context)
             .setTitle(getString(R.string.FontDeleteTitle))
-            .setMessage(getString(R.string.FontDeleteInfo, fontName))
+            .setMessage(formatString(R.string.FontDeleteInfo, fontName))
             .setPositiveButton(getString(R.string.Delete)) { _, _ ->
                 CustomFont.getFontFile()?.delete()
                 customFontEnabled = false
