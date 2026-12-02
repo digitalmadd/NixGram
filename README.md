@@ -128,7 +128,7 @@ features (snow, ghost mode, fonts, in-app notifications, the updater) belong in
 ## Thanks
 
 - [Telegram for Android](https://github.com/DrKLO/Telegram)
-- [exteraGram](https://github.com/exteraSquad/exteraGram) and the extera-snow build
+- [exteraGram](https://github.com/exteraSquad/exteraGram)
 - [Catogram](https://github.com/Catogram/Catogram)
 - [Nekogram](https://gitlab.com/Nekogram/Nekogram)
 - [OwlGram](https://github.com/OwlGramDev/OwlGram)
