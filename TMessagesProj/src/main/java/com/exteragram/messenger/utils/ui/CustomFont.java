@@ -211,10 +211,10 @@ public class CustomFont {
                 enabledCache = Boolean.FALSE;
                 return;
             }
-            regular = load(file, 0, false);
-            bold = load(file, 600, false);
-            italic = load(file, 0, true);
-            boldItalic = load(file, 600, true);
+            regular = load(0, false);
+            bold = load(600, false);
+            italic = load(0, true);
+            boldItalic = load(600, true);
         } else {
             enabledCache = Boolean.FALSE;
             return;
@@ -235,12 +235,12 @@ public class CustomFont {
             }
             Typeface result = builder.build();
             if (useItalic) {
-                Typeface regularItalicBuilder = new Typeface.Builder(assets, "fonts/ritalic.ttf");
+                Typeface.Builder regularItalicBuilder = new Typeface.Builder(assets, "fonts/ritalic.ttf");
                 regularItalicBuilder.setWeight(400);
                 regularItalicBuilder.setItalic(true);
                 italic = regularItalicBuilder.build();
                 if (bold) {
-                    Typeface boldItalicBuilder = new Typeface.Builder(assets, "fonts/rmediumitalic.ttf");
+                    Typeface.Builder boldItalicBuilder = new Typeface.Builder(assets, "fonts/rmediumitalic.ttf");
                     boldItalicBuilder.setWeight(700);
                     boldItalicBuilder.setItalic(true);
                     boldItalic = boldItalicBuilder.build();
