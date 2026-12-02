@@ -22273,6 +22273,9 @@ public class MessagesController extends BaseController implements NotificationCe
             }
         }
         getNotificationCenter().postNotificationName(NotificationCenter.didReceiveNewMessages, dialogId, messages, scheduled, mode);
+        if (!scheduled) {
+            org.telegram.ui.Components.InAppNotificationsController.getInstance(currentAccount).onNewMessages(dialogId, messages, mode);
+        }
 
         if (lastMessage == null || scheduled) {
             return false;

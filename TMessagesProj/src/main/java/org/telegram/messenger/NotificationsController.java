@@ -5096,9 +5096,10 @@ public class NotificationsController extends BaseController implements Notificat
             String name;
             TLRPC.User user;
             TLRPC.Chat chat;
+            MessageObject lastMessageObject;
             NotificationCompat.Builder notification;
 
-            NotificationHolder(int i, long li, boolean story, long topicId, String n, TLRPC.User u, TLRPC.Chat c, NotificationCompat.Builder builder) {
+            NotificationHolder(int i, long li, boolean story, long topicId, String n, TLRPC.User u, TLRPC.Chat c, MessageObject messageObject, NotificationCompat.Builder builder) {
                 id = i;
                 name = n;
                 user = u;
@@ -5107,6 +5108,7 @@ public class NotificationsController extends BaseController implements Notificat
                 dialogId = li;
                 this.story = story;
                 this.topicId = topicId;
+                lastMessageObject = messageObject;
             }
 
             void call() {
@@ -5114,7 +5116,11 @@ public class NotificationsController extends BaseController implements Notificat
                     FileLog.w("show dialog notification with id " + id + " " + dialogId +  " user=" + user + " chat=" + chat);
                 }
                 try {
-                    notificationManager.notify(id, notification.build());
+                    if (org.telegram.ui.Components.InAppNotificationsController.getInstance(currentAccount).shouldSuppressNotification(dialogId, topicId, story, lastMessageObject)) {
+                        notificationManager.cancel(id);
+                    } else {
+                        notificationManager.notify(id, notification.build());
+                    }
                 } catch (SecurityException e) {
                     FileLog.e(e);
                     resetNotificationSound(notification, dialogId, lastTopicId, chatName, vibrationPattern, ledColor, sound, importance, isDefault, isInApp, isSilent, chatType);
@@ -5923,7 +5929,7 @@ public class NotificationsController extends BaseController implements Notificat
                 }
             }
             FileLog.d("showExtraNotifications: holders.add " + dialogId);
-            holders.add(new NotificationHolder(internalId, dialogId, dialogKey.story, topicId, name, user, chat, builder));
+            holders.add(new NotificationHolder(internalId, dialogId, dialogKey.story, topicId, name, user, chat, lastMessageObject, builder));
             wearNotificationsIds.put(dialogId, internalId);
         }
 
@@ -5937,7 +5943,19 @@ public class NotificationsController extends BaseController implements Notificat
                 mainNotification = notificationBuilder.build();
             }
             try {
-                notificationManager.notify(notificationId, mainNotification);
+                boolean allSuppressed = !holders.isEmpty();
+                for (int i = 0; i < holders.size(); i++) {
+                    NotificationHolder holder = holders.get(i);
+                    if (!org.telegram.ui.Components.InAppNotificationsController.getInstance(currentAccount).shouldSuppressNotification(holder.dialogId, holder.topicId, holder.story, holder.lastMessageObject)) {
+                        allSuppressed = false;
+                        break;
+                    }
+                }
+                if (allSuppressed) {
+                    notificationManager.cancel(notificationId);
+                } else {
+                    notificationManager.notify(notificationId, mainNotification);
+                }
             } catch (SecurityException e) {
                 FileLog.e(e);
                 resetNotificationSound(notificationBuilder, lastDialogId, lastTopicId, chatName, vibrationPattern, ledColor, sound, importance, isDefault, isInApp, isSilent, chatType);
