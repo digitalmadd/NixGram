@@ -5,8 +5,8 @@
 <h1 align="center">SnowGram</h1>
 
 <p align="center">
-  An exteraGram fork for Android with its own snow engine, ghost mode,
-  custom fonts and in-app notifications.
+  An exteraGram fork for Android with some new cool features, like
+  custom fonts, custom snow and in-app notifications.
 </p>
 
 <p align="center">
