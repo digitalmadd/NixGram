@@ -106,7 +106,7 @@ analyzer from GitHub; the analyzer is cached in `Tools/temp` for offline builds.
 
 ### CI
 
-`.github/workflows/build.yml` builds a debug APK on every push to `main`. Release tags (`v*`) run
+`.github/workflows/build.yml` builds a debug APK on every push to `main`. Release tags (`v*-snowgram`) run
 `.github/workflows/release.yml`, which builds the signed `full` and `lite` arm64 APKs and publishes
 them to GitHub Releases. The signing key is stored in the repository Actions secrets
 (`SIGNING_KEY_STORE_BASE64`, `SIGNING_KEY_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`,
