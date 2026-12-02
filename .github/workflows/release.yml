@@ -1,0 +1,132 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          sudo docker system prune -af >/dev/null 2>&1 || true
+          df -h /
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # The full flavor compiles the Python plugin SDK and expects python3.11.
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # A release must be signed with the project key, so a missing secret is a
+      # hard error here instead of silently producing a debug-signed APK.
+      - name: Restore signing key
+        env:
+          KEY_B64: ${{ secrets.SIGNING_KEY_STORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.SIGNING_KEY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEY_B64" ]; then
+            echo "::error::SIGNING_KEY_STORE_BASE64 is not configured"
+            exit 1
+          fi
+          KEYSTORE="$RUNNER_TEMP/snowgram.jks"
+          printf '%s' "$KEY_B64" | base64 -d > "$KEYSTORE"
+          {
+            echo "SIGNING_KEY_STORE=$KEYSTORE"
+            echo "SIGNING_KEY_STORE_PASSWORD=$STORE_PASSWORD"
+            echo "SIGNING_KEY_ALIAS=$KEY_ALIAS"
+            echo "SIGNING_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> local.properties
+
+      - name: Install Android SDK
+        run: |
+          set -e
+          SDK_ROOT="$HOME/android-sdk"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          cd /tmp
+          curl -sSLo cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip
+          unzip -q cmdline-tools.zip
+          mv cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+          export ANDROID_HOME="$SDK_ROOT"
+          export ANDROID_SDK_ROOT="$SDK_ROOT"
+          export PATH="$SDK_ROOT/cmdline-tools/latest/bin:$PATH"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install \
+            "platform-tools" \
+            "build-tools;36.0.0" \
+            "platforms;android-36" \
+            "platforms;android-37.0" \
+            "ndk;29.0.14206865" \
+            "cmake;4.0.3" \
+            "cmake;3.22.1" > /dev/null
+          ln -sfn "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false
+
+      - name: Set up ccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: ${{ runner.os }}-ndk-29.0.14206865
+          max-size: 3G
+          verbose: 0
+
+      - name: Build
+        env:
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_NOHASHDIR: "true"
+          CCACHE_SLOPPINESS: "time_macros,include_file_mtime,include_file_ctime"
+          CCACHE_COMPRESS: "true"
+        run: >
+          ./gradlew assembleFullArm64Release assembleLiteArm64Release
+          --stacktrace --no-daemon --max-workers=2
+          -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
+          -Dkotlin.daemon.jvmargs="-Xmx1536m"
+          -Dorg.gradle.parallel=false
+          -Pccache
+
+      - name: Collect APK
+        run: |
+          mkdir -p artifacts
+          find TMessagesProj/build/outputs/apk -name "*.apk" -exec cp {} artifacts/ \;
+          ls -la artifacts
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SnowGram ${{ github.ref_name }}
+          generate_release_notes: true
+          files: artifacts/*.apk
+          fail_on_unmatched_files: true

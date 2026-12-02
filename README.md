@@ -1,36 +1,61 @@
 <p align="center">
-  <img src="TMessagesProj/src/main/res-appicons/mipmap-xxxhdpi/ic_launcher.webp" width="96" alt="exteraGram">
+  <img src="docs/icon.png" width="112" alt="SnowGram">
 </p>
 
 <h1 align="center">SnowGram</h1>
 
 <p align="center">
-  A third-party Telegram client for Android, built on the
-  <a href="https://github.com/DrKLO/Telegram">official sources</a>.
+  An exteraGram fork for Android with its own snow engine, ghost mode,
+  custom fonts and in-app notifications.
+</p>
+
+<p align="center">
+  <a href="https://github.com/digitalmadd/SnowGram/actions/workflows/build.yml"><img src="https://github.com/digitalmadd/SnowGram/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/digitalmadd/SnowGram/releases/latest"><img src="https://img.shields.io/github/v/release/digitalmadd/SnowGram?label=release" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-orange" alt="License"></a>
 </p>
 
 <p align="center">
   <a href="https://t.me/exteraGram"><img src="https://img.shields.io/badge/Channel-Telegram-blue.svg" alt="Channel"></a>
   <a href="https://t.me/exteraChat"><img src="https://img.shields.io/badge/Chat-Telegram-blue.svg" alt="Chat"></a>
-  <a href="https://t.me/exteraReleases"><img src="https://img.shields.io/badge/Download-Telegram-blue.svg" alt="Download"></a>
   <a href="https://crowdin.com/project/exteralocales"><img src="https://img.shields.io/badge/Translate-Crowdin-green.svg" alt="Crowdin"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-orange.svg" alt="License"></a>
 </p>
 
-## What it adds
+## What it is
 
-- Plugins written in Python that can hook into the app, with their own settings and an SDK
-  ([`plugins-pysdk`](plugins-pysdk/README.md)).
-- Material You themes, icon packs and alternative app icons.
-- A long list of interface and chat options that the official client does not have.
+SnowGram is built on the [exteraGram](https://github.com/exteraSquad/exteraGram) sources, which are
+themselves built on the official [Telegram for Android](https://github.com/DrKLO/Telegram) client.
+Everything exteraGram can do, SnowGram can do too: Python plugins with the plugin SDK, Material You
+themes, icon packs, the long list of chat and interface settings, and the same translations.
 
-Releases are published in [@exteraReleases](https://t.me/exteraReleases).
+On top of that, SnowGram carries the features that used to live in the separate
+`extera-snow` build:
+
+- **Own snow engine** — particles are drawn by the app itself instead of the exteraGram effect.
+  Speed, size, rotation, wind and the cycle speed are configurable.
+- **Ghost mode** — hides your online status, last seen, typing and read receipts. Every part can be
+  toggled separately, per account.
+- **Custom fonts** — pick any font file from the system file picker and the whole interface uses it,
+  including a real bold face when the file provides one.
+- **In-app notifications** — a banner over the current screen instead of a system notification, with
+  a reply/read action, transparency, liquid glass, per-chat sources and forum topic support.
+- **GitHub updates** — the update check reads
+  [GitHub Releases](https://github.com/digitalmadd/SnowGram/releases) instead of a Telegram channel,
+  so every build can be verified and downloaded from the repository.
+
+## Download
+
+The signed APKs are attached to [GitHub Releases](https://github.com/digitalmadd/SnowGram/releases).
+SnowGram is not on Google Play and never will be; install the APK manually.
+
+Each release contains an arm64 build. The app checks for a newer tag on its own and offers the APK
+from the latest release.
 
 ## Editions
 
-| Flavor | What is inside                                              | ABIs                                  |
-|--------|-------------------------------------------------------------|---------------------------------------|
-| `full` | Everything, including the Python runtime and plugins        | `armeabi-v7a`, `arm64-v8a`            |
+| Flavor | What is inside                                              | ABIs                                        |
+|--------|-------------------------------------------------------------|---------------------------------------------|
+| `full` | Everything, including the Python runtime and plugins        | `armeabi-v7a`, `arm64-v8a`                  |
 | `lite` | The same client without Python, plugins and method hooking  | `armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64` |
 
 The second flavor dimension picks the ABI: `armv7`, `arm64`, `x86`, `x64`, or `afat` for a universal
@@ -40,7 +65,7 @@ ARM build. `beta` is a universal ARM build with beta naming.
 
 ### Requirements
 
-- Android Studio with support for Android Gradle Plugin 9.1, or just JDK 17 and the command line
+- Android Studio with support for Android Gradle Plugin 9.1, or JDK 17 and the command line
 - Android SDK 36 and NDK 29.0.14206865
 - Python 3.11 for the `full` flavor, on `PATH` as `python3.11` or set as `python.build` in
   `local.properties`
@@ -49,28 +74,26 @@ ARM build. `beta` is a universal ARM build with beta naming.
 
 1. Clone the repository with its submodules:
    ```bash
-   git clone --recursive --shallow-submodules https://github.com/exteraSquad/exteraGram.git
+   git clone --recursive --shallow-submodules https://github.com/digitalmadd/SnowGram.git
    ```
    If you cloned without `--recursive`:
    ```bash
    git submodule update --init --recursive --depth=1
    ```
-2. Create a file named `API_KEYS` in the repository root:
+2. `API_KEYS` in the repository root already contains the public Telegram `APP_ID`, `APP_HASH` and
+   the Maps key used by the project. For your own builds replace them with your own values from
+   <https://core.telegram.org/api/obtaining_api_id> and the
+   [Google Cloud console](https://console.cloud.google.com/google/maps-apis/credentials).
+3. Generate a signing key and describe it in `local.properties` in the repository root
+   (the file is ignored by git):
+   ```properties
+   SIGNING_KEY_STORE=/absolute/path/to/snowgram-release.jks
+   SIGNING_KEY_STORE_PASSWORD=keystore-password
+   SIGNING_KEY_ALIAS=snowgram
+   SIGNING_KEY_PASSWORD=key-password
    ```
-   APP_ID = 123456
-   APP_HASH = "abcdef0123456789abcdef0123456789"
-   MAPS_V2_API = your-google-maps-key
-
-   SIGNING_KEY_PASSWORD = key-password
-   SIGNING_KEY_ALIAS = key-alias
-   SIGNING_KEY_STORE_PASSWORD = keystore-password
-   ```
-   Get your own `APP_ID` and `APP_HASH` at <https://core.telegram.org/api/obtaining_api_id> and a
-   Maps key in the [Google Cloud console](https://console.cloud.google.com/google/maps-apis/credentials).
-   Do not ship builds with someone else's keys.
-3. [Generate a signing key](https://developer.android.com/studio/publish/app-signing#generate-key)
-   and save the keystore as `TMessagesProj/config/exteraGram.jks`. Debug builds are signed with it
-   too.
+   Without these values debug builds use the standard debug key, and release builds cannot be
+   signed.
 4. Build:
    ```bash
    ./gradlew :TMessagesProj:assembleFullArm64Debug
@@ -81,15 +104,31 @@ ARM build. `beta` is a universal ARM build with beta naming.
 A `full` build compiles the plugins SDK from `plugins-pysdk/` and downloads a prebuilt plugin
 analyzer from GitHub; the analyzer is cached in `Tools/temp` for offline builds.
 
-## Translations
+### CI
 
-Telegram's own strings come from the
-[official translations](https://translations.telegram.org/en/android/). Strings that exist only in
-exteraGram are translated on [Crowdin](https://crowdin.com/project/exteralocales).
+`.github/workflows/build.yml` builds a debug APK on every push to `main`. Release tags (`v*`) run
+`.github/workflows/release.yml`, which builds the signed `full` and `lite` arm64 APKs and publishes
+them to GitHub Releases. The signing key is stored in the repository Actions secrets
+(`SIGNING_KEY_STORE_BASE64`, `SIGNING_KEY_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`,
+`SIGNING_KEY_PASSWORD`) and is never committed.
+
+## Community and upstream
+
+SnowGram is a fork, not a replacement. The exteraGram community, its channel and its translations
+stay the upstream home of the code:
+
+- Telegram channel: [@exteraGram](https://t.me/exteraGram)
+- Telegram chat: [@exteraChat](https://t.me/exteraChat)
+- Translations: [Crowdin](https://crowdin.com/project/exteralocales)
+
+Bug reports that also reproduce in exteraGram should go upstream. Reports about the SnowGram-only
+features (snow, ghost mode, fonts, in-app notifications, the updater) belong in
+[this repository's issues](https://github.com/digitalmadd/SnowGram/issues).
 
 ## Thanks
 
 - [Telegram for Android](https://github.com/DrKLO/Telegram)
+- [exteraGram](https://github.com/exteraSquad/exteraGram) and the extera-snow build
 - [Catogram](https://github.com/Catogram/Catogram)
 - [Nekogram](https://gitlab.com/Nekogram/Nekogram)
 - [OwlGram](https://github.com/OwlGramDev/OwlGram)
@@ -97,4 +136,5 @@ exteraGram are translated on [Crowdin](https://crowdin.com/project/exteralocales
 ## License
 
 [GNU General Public License v3.0 or later](LICENSE), with [additional terms](ADDITIONAL_TERMS.md)
-about attribution and the use of the exteraGram name and logo.
+about attribution and the use of the exteraGram name and logo. SnowGram is an independent fork and
+is not affiliated with the exteraGram team or Telegram.
