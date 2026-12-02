@@ -94,26 +94,31 @@ public class GitHubUpdater {
         release.pageUrl = object.optString("html_url", RELEASES_PAGE);
         JSONArray assets = object.optJSONArray("assets");
         if (assets != null) {
-            JSONObject fallback = null;
+            JSONObject best = null;
+            int bestScore = -1;
             for (int i = 0; i < assets.length(); i++) {
                 JSONObject asset = assets.optJSONObject(i);
                 if (asset == null) {
                     continue;
                 }
-                String name = asset.optString("name", "");
-                if (!name.toLowerCase().endsWith(".apk")) {
+                String name = asset.optString("name", "").toLowerCase();
+                if (!name.endsWith(".apk")) {
                     continue;
                 }
-                if (name.toLowerCase().contains("arm64")) {
-                    fillAsset(release, asset);
-                    return release;
+                int score = 0;
+                if (name.contains("arm64")) {
+                    score += 2;
                 }
-                if (fallback == null) {
-                    fallback = asset;
+                if (name.contains("full")) {
+                    score += 1;
+                }
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = asset;
                 }
             }
-            if (fallback != null) {
-                fillAsset(release, fallback);
+            if (best != null) {
+                fillAsset(release, best);
             }
         }
         if (release.tagName.isEmpty()) {

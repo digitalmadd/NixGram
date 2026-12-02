@@ -57,6 +57,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         CROWDIN,
         COMMUNITY,
         SOURCE_CODE,
+        UPSTREAM,
         TOS_CATEGORY;
 
         val id: Int = ordinal + 1
@@ -111,7 +112,8 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
                 .setLinkAlias("chat", this)
         )
         items.add(uButton(PreferenceItem.CROWDIN, getString(R.string.Crowdin), R.drawable.msg_translate, "Crowdin", linkAlias = "crowdin"))
-        items.add(uButton(PreferenceItem.SOURCE_CODE, getString(R.string.SourceCode), R.drawable.msg_delete, "GitHub", showDivider = false, linkAlias = "sourceCode"))
+        items.add(uButton(PreferenceItem.SOURCE_CODE, getString(R.string.SourceCode), R.drawable.msg_delete, "GitHub", linkAlias = "sourceCode"))
+        items.add(uButton(PreferenceItem.UPSTREAM, getString(R.string.BasedOnExteraGram), R.drawable.msg_info, "exteraGram", showDivider = false, linkAlias = "upstream"))
         items.add(UItem.asShadow())
     }
 
@@ -138,6 +140,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
             }
             PreferenceItem.CROWDIN -> Browser.openUrl(parentActivity, "https://crowdin.com/project/exteralocales")
             PreferenceItem.SOURCE_CODE -> Browser.openUrl(parentActivity, "https://github.com/digitalmadd/SnowGram")
+            PreferenceItem.UPSTREAM -> Browser.openUrl(parentActivity, "https://github.com/exteraSquad/exteraGram")
         }
     }
 

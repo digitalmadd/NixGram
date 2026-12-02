@@ -1564,4 +1564,5 @@
     <string name="SnowGramUpdateOpenPage">Открыть страницу релиза</string>
     <string name="SnowGramUpdateLater">Позже</string>
     <string name="SnowGramUpdateCheckFailed">Не удалось проверить обновления</string>
+    <string name="BasedOnExteraGram">Основано на exteraGram</string>
 </resources>
