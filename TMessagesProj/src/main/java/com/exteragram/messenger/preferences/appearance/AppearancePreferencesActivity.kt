@@ -35,6 +35,7 @@ import com.exteragram.messenger.utils.addIf
 import com.exteragram.messenger.utils.folders.FolderCounters
 import com.exteragram.messenger.utils.network.RemoteUtils
 import com.exteragram.messenger.utils.text.LocaleUtils
+import com.exteragram.messenger.utils.ui.CustomFont
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.LocaleController.getString
@@ -95,7 +96,8 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
         NEW_NAVIGATION_BAR_STYLE,
         NEW_FAB_STYLE,
         NEW_PROFILE_ACTIONS_STYLE,
-        NEW_PLAYER_STYLE;
+        NEW_PLAYER_STYLE,
+        CUSTOM_FONT;
 
         val id: Int = ordinal + 1
     }
@@ -213,6 +215,7 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
         )
         items.add(uButton(AppearanceItem.ICON_PACKS, getString(R.string.IconPacks), R.drawable.msg_sticker, subtext = getString(R.string.IconPacksInfo), linkAlias = "iconPacks"))
         items.add(uButton(AppearanceItem.PILL_STACK, getString(R.string.PillStackPills), R.drawable.outline_header_search, subtext = getString(R.string.PillStackPillsInfo), linkAlias = "pillStack"))
+        items.add(uButton(AppearanceItem.CUSTOM_FONT, getString(R.string.CustomFont), R.drawable.msg_text_outlined, subtext = CustomFont.getFontName().takeIf { it.isNotEmpty() } ?: getString(R.string.CustomFontNotSelected), linkAlias = "customFont"))
         items.add(UItem.asShadow())
 
         items.add(UItem.asHeader(getString(R.string.Appearance)))
@@ -254,6 +257,7 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
                     handleActionBarTitleClick()
                 }
             AppearanceItem.PILL_STACK -> presentFragment(PillStackPreferencesActivity())
+            AppearanceItem.CUSTOM_FONT -> presentFragment(CustomFontPreferencesActivity())
             AppearanceItem.HIDE_STORIES -> {
                 toggleBooleanSettingAndRefresh(item) { hideStories = it }
                 notificationCenter.postNotificationName(NotificationCenter.storiesEnabledUpdate)

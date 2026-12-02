@@ -1516,4 +1516,15 @@
     <string name="TosPinHint">Hold an option to pin its value: the master switch will not change it anymore.</string>
     <string name="TosGhostEnable">Enable ghost mode</string>
     <string name="TosGhostDisable">Disable ghost mode</string>
+
+    <!-- Custom font -->
+    <string name="CustomFont">Custom font</string>
+    <string name="CustomFontInfo">Use a font file from your device across the whole app.</string>
+    <string name="CustomFontPick">Choose font file</string>
+    <string name="CustomFontNotSelected">Not selected</string>
+    <string name="CustomFontLoaded">Font applied</string>
+    <string name="CustomFontLoadError">Could not load this file as a font</string>
+    <string name="CustomFontDelete">Remove font file</string>
+    <string name="CustomFontDeleteInfo">The file is deleted and the app returns to its own fonts.</string>
+    <string name="CustomFontRestart">The app will apply it right away; some screens may need reopening.</string>
 </resources>

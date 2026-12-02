@@ -690,6 +690,8 @@ public abstract class BaseFragment {
         if (actionBar != null) {
             actionBar.onResume();
         }
+        // exteraGram: keep the user font applied to every screen
+        com.exteragram.messenger.utils.ui.CustomFontViews.applyToTree(fragmentView);
         if (getLastStoryViewer() != null) {
             getLastStoryViewer().onResume();
             getLastStoryViewer().updatePlayingMode();

@@ -87,6 +87,9 @@ public class FontUtils {
     }
 
     public static boolean isMediumWeightSupported() {
+        if (CustomFont.isEnabled()) {
+            return CustomFont.hasRealBold();
+        }
         if (mediumWeightSupported == null) {
             synchronized (FontUtils.class) {
                 if (mediumWeightSupported == null) {
@@ -99,6 +102,9 @@ public class FontUtils {
     }
 
     public static boolean isItalicSupported() {
+        if (CustomFont.isEnabled()) {
+            return CustomFont.hasRealItalic();
+        }
         if (italicSupported == null) {
             synchronized (FontUtils.class) {
                 if (italicSupported == null) {
@@ -110,7 +116,7 @@ public class FontUtils {
         return italicSupported;
     }
 
-    private static boolean rendersDifferently(Typeface typeface1, Typeface typeface2) {
+    public static boolean rendersDifferently(Typeface typeface1, Typeface typeface2) {
         Canvas canvas = new Canvas();
 
         Bitmap bitmap1 = Bitmap.createBitmap(CANVAS_SIZE * 2, CANVAS_SIZE, Bitmap.Config.ARGB_8888);

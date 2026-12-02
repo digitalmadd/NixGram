@@ -1470,4 +1470,15 @@
     <string name="TosPinHint">Зажми пункт, чтобы зафиксировать значение: мастер-переключатель больше не будет его менять.</string>
     <string name="TosGhostEnable">Включить режим призрака</string>
     <string name="TosGhostDisable">Выключить режим призрака</string>
+
+    <!-- Custom font -->
+    <string name="CustomFont">Свой шрифт</string>
+    <string name="CustomFontInfo">Использовать файл шрифта с устройства во всём приложении.</string>
+    <string name="CustomFontPick">Выбрать файл шрифта</string>
+    <string name="CustomFontNotSelected">Не выбран</string>
+    <string name="CustomFontLoaded">Шрифт применён</string>
+    <string name="CustomFontLoadError">Не удалось загрузить этот файл как шрифт</string>
+    <string name="CustomFontDelete">Удалить файл шрифта</string>
+    <string name="CustomFontDeleteInfo">Файл будет удалён, приложение вернётся к своим шрифтам.</string>
+    <string name="CustomFontRestart">Шрифт применится сразу, часть экранов может потребовать переоткрытия.</string>
 </resources>

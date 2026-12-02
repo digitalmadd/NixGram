@@ -155,6 +155,7 @@ import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.pdf.ui.PdfViewerActivity;
 import com.exteragram.messenger.proxy.ProxyController;
 import com.exteragram.messenger.utils.ui.FontUtils;
+import com.exteragram.messenger.utils.ui.CustomFont;
 import com.exteragram.messenger.utils.ui.TabletSplitUiHelper;
 
 import org.telegram.PhoneFormat.PhoneFormat;
@@ -274,18 +275,30 @@ public class AndroidUtilities {
     public static ThreadLocal<byte[]> bufferLocal = new ThreadLocal<>();
 
     public static Typeface bold() {
+        Typeface custom = CustomFont.getTypeface(true, false);
+        return custom != null ? custom : bundledBold();
+    }
+
+    public static Typeface regular() {
+        Typeface custom = CustomFont.getRegular();
+        return custom != null ? custom : bundledRegular();
+    }
+
+    /** The bundled bold font, ignoring a user supplied font. */
+    public static Typeface bundledBold() {
         if (mediumTypeface == null) {
             if (SharedConfig.useSystemBoldFont && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 mediumTypeface = FontUtils.getSystemTypeface(TYPEFACE_ROBOTO_MEDIUM);
             } else {
-                mediumTypeface = getTypeface(TYPEFACE_ROBOTO_MEDIUM);
+                mediumTypeface = getBundledTypeface(TYPEFACE_ROBOTO_MEDIUM);
             }
         }
         return mediumTypeface;
     }
 
-    public static Typeface regular() {
-        return getTypeface(TYPEFACE_ROBOTO_REGULAR);
+    /** The bundled regular font, ignoring a user supplied font. */
+    public static Typeface bundledRegular() {
+        return getBundledTypeface(TYPEFACE_ROBOTO_REGULAR);
     }
 
     private static final ConcurrentHashMap<String, Typeface> typefaceCache = new ConcurrentHashMap<>();
@@ -2525,6 +2538,12 @@ public class AndroidUtilities {
     }
 
     public static Typeface getTypeface(String assetPath) {
+        Typeface custom = CustomFont.forAssetPath(assetPath);
+        return custom != null ? custom : getBundledTypeface(assetPath);
+    }
+
+    /** Loads one of the fonts shipped with the app, ignoring a user supplied font. */
+    public static Typeface getBundledTypeface(String assetPath) {
         return typefaceCache.computeIfAbsent(assetPath, path -> {
             try {
                 if (!ExteraConfig.getUseSystemFonts()) {

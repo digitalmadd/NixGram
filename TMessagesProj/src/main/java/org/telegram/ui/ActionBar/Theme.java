@@ -8053,6 +8053,100 @@ public class Theme {
         dialogs_countTextPaint2.setTextSize(dp(13));
     }
 
+    // exteraGram: user supplied font
+    private static final String[] CUSTOM_FONT_BOLD_PAINTS = new String[]{
+            "chat_actionTextPaint", "chat_audioTitlePaint", "chat_botButtonPaint", "chat_commentTextPaint",
+            "chat_contactNamePaint", "chat_contextResult_titleTextPaint", "chat_docNamePaint", "chat_gamePaint",
+            "chat_infoBoldPaint", "chat_instantViewPaint", "chat_locationTitlePaint", "chat_msgBotButtonPaint",
+            "chat_namePaint", "chat_replyNamePaint", "chat_stickerCommentCountPaint", "chat_topicTextPaint",
+            "chat_unlockExtendedMediaTextPaint", "dialogs_archiveTextPaint", "dialogs_archiveTextPaintSmall",
+            "dialogs_countTextPaint", "dialogs_countTextPaint2", "dialogs_messageNamePaint",
+            "dialogs_nameEncryptedPaint", "dialogs_namePaint", "dialogs_searchNameEncryptedPaint",
+            "dialogs_searchNamePaint", "dialogs_tagTextPaint", "dialogs_timePaintBold", "dialogs_timePaintBoldAccent"
+    };
+
+    private static java.util.HashSet<String> customFontBoldSet;
+    private static java.lang.reflect.Field[] customFontPaintFields;
+
+    private static java.lang.reflect.Field[] customFontPaintFields() {
+        if (customFontPaintFields == null) {
+            java.util.ArrayList<java.lang.reflect.Field> list = new java.util.ArrayList<>();
+            for (java.lang.reflect.Field field : Theme.class.getFields()) {
+                if (field.getType() == TextPaint.class && !field.getName().startsWith("chat_msgTextCode")) {
+                    list.add(field);
+                }
+            }
+            customFontPaintFields = list.toArray(new java.lang.reflect.Field[0]);
+        }
+        return customFontPaintFields;
+    }
+
+    private static boolean isCustomFontBoldPaint(String name) {
+        if (customFontBoldSet == null) {
+            customFontBoldSet = new java.util.HashSet<>(java.util.Arrays.asList(CUSTOM_FONT_BOLD_PAINTS));
+        }
+        return customFontBoldSet.contains(name);
+    }
+
+    /**
+     * Applies the user font to every text paint the client renders with, and reverts to the
+     * bundled fonts once the user font is turned off. Monospace paints are left alone.
+     */
+    private static int appliedFontStamp = Integer.MIN_VALUE;
+
+    public static void applyCustomFontTypefaces() {
+        final int stamp = com.exteragram.messenger.utils.ui.CustomFont.getStamp();
+        if (stamp == appliedFontStamp) {
+            // Called from message layout code on every rebuild: nothing changed, skip the pass.
+            return;
+        }
+        appliedFontStamp = stamp;
+        boolean customEnabled = com.exteragram.messenger.utils.ui.CustomFont.isEnabled();
+        Typeface regular = com.exteragram.messenger.utils.ui.CustomFont.getRegular();
+        Typeface bold = com.exteragram.messenger.utils.ui.CustomFont.getTypeface(true, false);
+        Typeface defaultRegular = AndroidUtilities.bundledRegular();
+        Typeface defaultBold = AndroidUtilities.bundledBold();
+        synchronized (sync) {
+            for (java.lang.reflect.Field field : customFontPaintFields()) {
+                String name = field.getName();
+                try {
+                    Object value = field.get(null);
+                    if (!(value instanceof TextPaint)) {
+                        continue;
+                    }
+                    TextPaint paint = (TextPaint) value;
+                    boolean wantBold = isCustomFontBoldPaint(name);
+                    Typeface replacement = wantBold ? bold : regular;
+                    if (replacement == null) {
+                        replacement = wantBold ? defaultBold : defaultRegular;
+                    }
+                    if (replacement != null) {
+                        paint.setTypeface(replacement);
+                    }
+                    boolean fakeBold = customEnabled && wantBold && !com.exteragram.messenger.utils.ui.CustomFont.hasRealBold();
+                    paint.setFakeBoldText(fakeBold);
+                } catch (Exception ignore) {
+                }
+            }
+            for (int a = 0; a < 2; a++) {
+                if (dialogs_namePaint != null && dialogs_namePaint[a] != null) {
+                    dialogs_namePaint[a].setTypeface(bold != null ? bold : defaultBold);
+                    dialogs_namePaint[a].setFakeBoldText(customEnabled && !com.exteragram.messenger.utils.ui.CustomFont.hasRealBold());
+                }
+                if (dialogs_nameEncryptedPaint != null && dialogs_nameEncryptedPaint[a] != null) {
+                    dialogs_nameEncryptedPaint[a].setTypeface(bold != null ? bold : defaultBold);
+                    dialogs_nameEncryptedPaint[a].setFakeBoldText(customEnabled && !com.exteragram.messenger.utils.ui.CustomFont.hasRealBold());
+                }
+                if (dialogs_messagePaint != null && dialogs_messagePaint[a] != null) {
+                    dialogs_messagePaint[a].setTypeface(regular != null ? regular : defaultRegular);
+                }
+                if (dialogs_messagePrintingPaint != null && dialogs_messagePrintingPaint[a] != null) {
+                    dialogs_messagePrintingPaint[a].setTypeface(regular != null ? regular : defaultRegular);
+                }
+            }
+        }
+    }
+
     public static void createDialogsResources(Context context) {
         createCommonResources(context);
         createCommonDialogResources(context);
@@ -8232,6 +8326,7 @@ public class Theme {
 
     public static void reloadAllResources(Context context) {
         destroyResources();
+        com.exteragram.messenger.utils.ui.CustomFont.reload();
         if (chat_msgInDrawable != null) {
             chat_msgInDrawable = null;
             currentColor = 0;
@@ -8246,6 +8341,7 @@ public class Theme {
             profile_verifiedDrawable = null;
             createProfileResources(context);
         }
+        applyCustomFontTypefaces();
     }
 
     public static void createCommonMessageResources() {
@@ -8308,6 +8404,7 @@ public class Theme {
             chat_msgTextCode2Paint.setTextSize(dp(Math.max(Math.min(10, SharedConfig.fontSize - 2), SharedConfig.fontSize - 3)));
             chat_msgTextCode3Paint.setTextSize(dp(Math.max(Math.min(10, SharedConfig.fontSize - 2), SharedConfig.fontSize - 5)));
         }
+        applyCustomFontTypefaces();
     }
 
     public static void createCommonChatResources() {
@@ -8416,6 +8513,7 @@ public class Theme {
             addChatPaint(key_paint_chatComposeBackground, chat_composeBackgroundPaint, key_chat_messagePanelBackground);
             addChatPaint(key_paint_chatTimeBackground, chat_timeBackgroundPaint, key_chat_mediaTimeBackground);
         }
+        applyCustomFontTypefaces();
     }
 
     public static void createChatResources(Context context, boolean fontsOnly) {

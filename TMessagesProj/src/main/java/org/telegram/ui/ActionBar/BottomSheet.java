@@ -1921,6 +1921,9 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
             super.show();
             SensitiveRequestConfirmation.onDialogShown(this);
         }
+        if (getWindow() != null) {
+            com.exteragram.messenger.utils.ui.CustomFontViews.applyToTree(getWindow().getDecorView());
+        }
         setShowing(true);
         if (focusable) {
             getWindow().setSoftInputMode(focusableSoftInputMode);

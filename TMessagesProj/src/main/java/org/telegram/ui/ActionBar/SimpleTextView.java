@@ -149,6 +149,11 @@ public class SimpleTextView extends View implements Drawable.Callback {
     public SimpleTextView(Context context) {
         super(context);
         textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        // exteraGram: the user font must also reach views that never set a typeface
+        Typeface customFont = com.exteragram.messenger.utils.ui.CustomFont.getRegular();
+        if (customFont != null) {
+            textPaint.setTypeface(customFont);
+        }
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
     }
 
