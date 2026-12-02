@@ -87,7 +87,7 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
-        if (item.id <= FontItem.SYSTEM.id || item.id > FontItem.ADD.id) return
+        if (item.id < FontItem.SYSTEM.id || item.id > FontItem.ADD.id) return
         val clicked = FontItem.entries.firstOrNull { it.id == item.id } ?: return
         when (clicked) {
             FontItem.CUSTOM -> confirmDelete()
@@ -206,14 +206,13 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
         customFontId = id
         CustomFont.reload()
         Theme.createCommonMessageResources()
-        parentLayout?.rebuildFragments(0)
         CustomFontViews.refreshAll(parentActivity)
         listView.adapter?.update(true)
     }
 
     private fun restartNow() {
-        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)
-        val mainIntent = Intent.makeRestartActivityTask(intent?.component)
+        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
+        val mainIntent = Intent.makeRestartActivityTask(intent.component)
         mainIntent.setPackage(context.packageName)
         context.startActivity(mainIntent)
         Runtime.getRuntime().exit(0)

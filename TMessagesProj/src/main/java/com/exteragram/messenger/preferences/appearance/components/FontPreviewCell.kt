@@ -18,8 +18,10 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
-import android.graphics.TextPaint
 import android.graphics.Typeface
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextPaint
 import android.view.View
 
 import com.exteragram.messenger.utils.ui.CustomFont
@@ -45,11 +47,11 @@ class FontPreviewCell(context: Context) : View(context) {
     private val bubbleRadius = 18f * density
     private val senderGap = 6f * density
 
-    private val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { isAntiAlias = true }
-    private val timePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { isAntiAlias = true }
-    private val senderPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { isAntiAlias = true }
+    private val textPaint = TextPaint().apply { flags = Paint.ANTI_ALIAS_FLAG }
+    private val timePaint = TextPaint().apply { flags = Paint.ANTI_ALIAS_FLAG }
+    private val senderPaint = TextPaint().apply { flags = Paint.ANTI_ALIAS_FLAG }
 
-    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int): Int {
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = View.MeasureSpec.getSize(widthMeasureSpec)
         val height = if (View.MeasureSpec.getMode(heightMeasureSpec) == View.MeasureSpec.EXACTLY) {
             View.MeasureSpec.getSize(heightMeasureSpec)
@@ -57,7 +59,6 @@ class FontPreviewCell(context: Context) : View(context) {
             (196 * density).toInt()
         }
         setMeasuredDimension(width, height)
-        return width
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -82,10 +83,6 @@ class FontPreviewCell(context: Context) : View(context) {
         val bubbleOut = Theme.getColor(Theme.key_chat_outBubble)
         val timeIn = Theme.getColor(Theme.key_chat_inTimeText)
         val timeOut = Theme.getColor(Theme.key_chat_outTimeText)
-        val textPaintIn = textPaint.apply { color = textColorIn }
-        val textPaintOut = textPaint.apply { color = textColorOut }
-        val timePaintIn = timePaint.apply { color = timeIn }
-        val timePaintOut = timePaint.apply { color = timeOut }
 
         val horizontalPadding = 14f * density
         val topPadding = 14f * density
@@ -104,32 +101,31 @@ class FontPreviewCell(context: Context) : View(context) {
             senderPaint.apply { color = textColorIn }
         )
         y += senderTextHeight + senderGap
-        val incomingHeight = bubbleHeight(incomingText, textPaintIn, bubbleMaxWidth)
-        drawBubble(canvas, incomingText, horizontalPadding, y, bubbleMaxWidth, bubbleIn, textPaintIn, incomingTime, timePaintIn, timeIn)
+        val incomingHeight = bubbleHeight(incomingText, textPaint, bubbleMaxWidth)
+        drawBubble(canvas, incomingText, horizontalPadding, y, bubbleMaxWidth, bubbleIn, textPaint, textColorIn, incomingTime, timePaint, timeIn)
         y += incomingHeight + 10f * density
 
         // Outgoing bubble.
         val outgoingText = "В Токио утро 😎"
         val outgoingTime = "12:43"
-        val outgoingHeight = bubbleHeight(outgoingText, textPaintOut, bubbleMaxWidth)
-        val outgoingWidth = bubbleWidth(outgoingText, textPaintOut, bubbleMaxWidth)
+        val outgoingHeight = bubbleHeight(outgoingText, textPaint, bubbleMaxWidth)
+        val outgoingWidth = bubbleWidth(outgoingText, textPaint, bubbleMaxWidth)
         drawBubble(
             canvas, outgoingText,
             width - horizontalPadding - outgoingWidth,
             y,
             bubbleMaxWidth,
-            bubbleOut, textPaintOut,
-            outgoingTime, timePaintOut, timeOut,
-            outgoing = true
+            bubbleOut, textPaint, textColorOut,
+            outgoingTime, timePaint, timeOut
         )
     }
 
-    private fun bubbleHeight(text: CharSequence, paint: Paint, maxWidth: Float): Float {
-        val layout = android.text.StaticLayout(
+    private fun bubbleHeight(text: CharSequence, paint: TextPaint, maxWidth: Float): Float {
+        val layout = StaticLayout(
             text,
             paint,
             maxWidth.toInt(),
-            android.text.StaticLayout.Alignment.ALIGN_NORMAL,
+            Layout.Alignment.ALIGN_NORMAL,
             0f,
             lineHeight,
             true
@@ -137,12 +133,12 @@ class FontPreviewCell(context: Context) : View(context) {
         return layout.getHeight().toFloat() + bubblePadding * 2 + timeLineHeight * 0.9f
     }
 
-    private fun bubbleWidth(text: CharSequence, paint: Paint, maxWidth: Float): Float {
-        val layout = android.text.StaticLayout(
+    private fun bubbleWidth(text: CharSequence, paint: TextPaint, maxWidth: Float): Float {
+        val layout = StaticLayout(
             text,
             paint,
             maxWidth.toInt(),
-            android.text.StaticLayout.Alignment.ALIGN_NORMAL,
+            Layout.Alignment.ALIGN_NORMAL,
             0f,
             lineHeight,
             true
@@ -157,19 +153,21 @@ class FontPreviewCell(context: Context) : View(context) {
         y: Float,
         maxWidth: Float,
         bubbleColor: Int,
-        textPaint: Paint,
+        textPaint: TextPaint,
+        textColor: Int,
         time: String,
-        timePaint: Paint,
+        timePaint: TextPaint,
         timeColor: Int,
-        outgoing: Boolean = false,
     ) {
         val height = bubbleHeight(text, textPaint, maxWidth)
         val width = bubbleWidth(text, textPaint, maxWidth).coerceAtMost(maxWidth)
         val bounds = RectF(x, y, x + width, y + height)
         val bubblePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = bubbleColor }
         canvas.drawRoundRect(bounds, bubbleRadius, bubbleRadius, bubblePaint)
-        canvas.drawText(text, x + bubblePadding, y + bubblePadding + textPaint.textSize * 0.85f, textPaint)
-        val timeX = (x + width - bubblePadding - timePaint.measureText(time, 0f, time.length.toFloat())).coerceAtLeast(x + bubblePadding)
+        textPaint.color = textColor
+        timePaint.color = timeColor
+        canvas.drawText(text.toString(), x + bubblePadding, y + bubblePadding + textPaint.textSize * 0.85f, textPaint)
+        val timeX = (x + width - bubblePadding - timePaint.measureText(time, 0, time.length)).coerceAtLeast(x + bubblePadding)
         canvas.drawText(time, timeX, y + height - bubblePadding - timePaint.textSize * 0.85f, timePaint)
     }
 }
