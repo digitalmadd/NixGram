@@ -17,9 +17,11 @@ package com.exteragram.messenger.preferences
 import android.content.Context
 import android.view.View
 import com.exteragram.messenger.*
+import com.exteragram.messenger.preferences.appearance.CustomFontPreferencesActivity
 import com.exteragram.messenger.preferences.appearance.CustomSnowPreferencesActivity
 import com.exteragram.messenger.preferences.components.HeaderSettingsCell
 import com.exteragram.messenger.utils.addIf
+import com.exteragram.messenger.utils.ui.CustomFont
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.ui.Components.UItem
@@ -31,7 +33,8 @@ class SnowGramPreferencesActivity : BasePreferencesActivity() {
     enum class SnowGramItem {
         HEADER_CELL,
         FORCE_SNOW,
-        CUSTOM_SNOW_SETTINGS;
+        CUSTOM_SNOW_SETTINGS,
+        CUSTOM_FONT;
 
         val id: Int = ordinal + 1
     }
@@ -52,6 +55,7 @@ class SnowGramPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asHeader(getString(R.string.Categories)))
         items.add(uCheck(SnowGramItem.FORCE_SNOW, getString(R.string.ForceSnow), forceSnow, subtext = getString(R.string.ForceSnowInfo), linkAlias = "forceSnow"))
         items.addIf(forceSnow, uButton(SnowGramItem.CUSTOM_SNOW_SETTINGS, getString(R.string.CustomSnowSettings), R.drawable.ic_snowflake, linkAlias = "customSnowSettings"))
+        items.add(uButton(SnowGramItem.CUSTOM_FONT, getString(R.string.CustomFont), R.drawable.msg_text_outlined, subtext = CustomFont.getFontName().takeIf { it.isNotEmpty() } ?: getString(R.string.CustomFontNotSelected), linkAlias = "customFont"))
         items.add(UItem.asShadow())
     }
 
@@ -60,6 +64,7 @@ class SnowGramPreferencesActivity : BasePreferencesActivity() {
         when (SnowGramItem.entries[item.id - 1]) {
             SnowGramItem.FORCE_SNOW -> toggleBooleanSettingAndRefresh(item) { forceSnow = it }
             SnowGramItem.CUSTOM_SNOW_SETTINGS -> presentFragment(CustomSnowPreferencesActivity())
+            SnowGramItem.CUSTOM_FONT -> presentFragment(CustomFontPreferencesActivity())
             SnowGramItem.HEADER_CELL -> {}
         }
     }
