@@ -27,7 +27,7 @@ SnowGram is built on the [exteraGram](https://github.com/exteraSquad/exteraGram)
 themselves built on the official [Telegram for Android](https://github.com/DrKLO/Telegram) client.
 Basically, SnowGram just adds exteraGram plugins features natively.
 
-Features:
+## Features:
 - **Snow customization** — now particles, their quantity, size, speed of falling, speed of rotation and opacity — all are configurable. Also added wind and parallax effect.
 This idea was taken from plugin **"Custom Snow"**, made by [@mraniv](https://t.me/mraniv).
 - **Custom fonts** — pick any .ttf/.otf font file, and the whole interface uses it.
@@ -35,7 +35,6 @@ This idea was taken from plugin **"Global Fonts"**, made by [@swagnonher](https:
 - **In-app notifications** — a notification banner on top over the screen, instead of a system notification, with a reaction/reply/read action, transparency, blur, and option to select specific chats/channels/forums (and its topics) to receive notifications from.
 
 ## Editions
-
 | Flavor | What is inside                                              | ABIs                                        |
 |--------|-------------------------------------------------------------|---------------------------------------------|
 | `full` | Everything, including the Python runtime and plugins        | `armeabi-v7a`, `arm64-v8a`                  |
@@ -47,14 +46,12 @@ ARM build. `beta` is a universal ARM build with beta naming.
 ## Building
 
 ### Requirements
-
 - Android Studio with support for Android Gradle Plugin 9.1, or JDK 17 and the command line
 - Android SDK 36 and NDK 29.0.14206865
 - Python 3.11 for the `full` flavor, on `PATH` as `python3.11` or set as `python.build` in
   `local.properties`
 
 ### Steps
-
 1. Clone the repository with its submodules:
    ```bash
    git clone --recursive --shallow-submodules https://github.com/digitalmadd/SnowGram.git
@@ -88,7 +85,6 @@ A `full` build compiles the plugins SDK from `plugins-pysdk/` and downloads a pr
 analyzer from GitHub; the analyzer is cached in `Tools/temp` for offline builds.
 
 ### CI
-
 `.github/workflows/build.yml` builds a debug APK on every push to `main`. Release tags (`v*-snowgram`) run
 `.github/workflows/release.yml`, which builds the signed `full` and `lite` arm64 APKs and publishes
 them to GitHub Releases. The signing key is stored in the repository Actions secrets
@@ -96,7 +92,6 @@ them to GitHub Releases. The signing key is stored in the repository Actions sec
 `SIGNING_KEY_PASSWORD`) and is never committed.
 
 ### Releasing
-
 1. Bump `APP_VERSION_NAME` and `APP_VERSION_CODE` in `gradle.properties`. A fork-only update adds a
    fourth number to the version name (`13.2.2.1`).
 2. Commit, then tag and push:
@@ -108,7 +103,6 @@ them to GitHub Releases. The signing key is stored in the repository Actions sec
    latest release by its tag.
 
 ## Community and upstream
-
 SnowGram is a fork, not a replacement. The exteraGram community, its channel and its translations
 stay the upstream home of the code:
 
@@ -122,9 +116,9 @@ features (snow, ghost mode, fonts, in-app notifications, the updater) belong in
 
 ## Thanks to
 - [exteraGram](https://github.com/exteraSquad/exteraGram)
+- exteraGram community, for plugins, whose ideas were implemented natively in the client.
 
 ## License
-
 [GNU General Public License v3.0 or later](LICENSE), with [additional terms](ADDITIONAL_TERMS.md)
 about attribution and the use of the exteraGram name and logo. SnowGram is an independent fork and
 is not affiliated with the exteraGram team or Telegram.
