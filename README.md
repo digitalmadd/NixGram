@@ -25,31 +25,14 @@
 
 SnowGram is built on the [exteraGram](https://github.com/exteraSquad/exteraGram) sources, which are
 themselves built on the official [Telegram for Android](https://github.com/DrKLO/Telegram) client.
-Everything exteraGram can do, SnowGram can do too: Python plugins with the plugin SDK, Material You
-themes, icon packs, the long list of chat and interface settings, and the same translations.
+Basically, SnowGram just adds exteraGram plugins features natively.
 
-On top of that, SnowGram carries the features that used to live in the separate
-`extera-snow` build:
-
-- **Own snow engine** — particles are drawn by the app itself instead of the exteraGram effect.
-  Speed, size, rotation, wind and the cycle speed are configurable.
-- **Ghost mode** — hides your online status, last seen, typing and read receipts. Every part can be
-  toggled separately, per account.
-- **Custom fonts** — pick any font file from the system file picker and the whole interface uses it,
-  including a real bold face when the file provides one.
-- **In-app notifications** — a banner over the current screen instead of a system notification, with
-  a reply/read action, transparency, liquid glass, per-chat sources and forum topic support.
-- **GitHub updates** — the update check reads
-  [GitHub Releases](https://github.com/digitalmadd/SnowGram/releases) instead of a Telegram channel,
-  so every build can be verified and downloaded from the repository.
-
-## Download
-
-The signed APKs are attached to [GitHub Releases](https://github.com/digitalmadd/SnowGram/releases).
-SnowGram is not on Google Play and never will be; install the APK manually.
-
-Each release contains an arm64 build. The app checks for a newer tag on its own and offers the APK
-from the latest release.
+Features: 
+- **Snow customization** — now particles, their quantity, size, speed of falling, speed of rotation and opacity — all are configurable. Also added wind and parallax effect.
+This idea was taken from plugin **"Custom Snow"**, made by [@mraniv](https://t.me/mraniv).
+- **Custom fonts** — pick any .ttf/.otf font file, and the whole interface uses it.
+This idea was taken from plugin **"Global Fonts"**, made by [@swagnonher](https://t.me/swagnonher) & [@KangelPlugins](https://t.me/KangelPlugins)
+- **In-app notifications** — a notification banner on top over the screen, instead of a system notification, with a reaction/reply/read action, transparency, blur, and option to select specific chats/channels/forums (and its topics) to receive notifications from.
 
 ## Editions
 
