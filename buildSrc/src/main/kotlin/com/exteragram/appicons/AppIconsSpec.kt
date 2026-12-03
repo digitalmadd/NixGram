@@ -5,9 +5,15 @@ import org.gradle.api.GradleException
 import java.io.File
 
 internal class IconsFile {
+    var defaultIcon: String? = null
     var defaultMonochrome: String? = null
     var icons: List<IconJson> = emptyList()
 }
+
+internal class AppIcons(
+    val icons: List<Icon>,
+    val defaultId: String
+)
 
 internal class IconJson {
     var id: String? = null
@@ -85,7 +91,7 @@ internal object AppIconsSpec {
     private val LAYER_FILES = listOf("svg", "png", "webp")
     private val AVAILABILITY = listOf("always", "winter", "monet")
 
-    fun parse(sourceDir: File): List<Icon> {
+    fun parse(sourceDir: File): AppIcons {
         val file = File(sourceDir, "icons.json")
         if (!file.isFile) {
             throw GradleException("${file.absolutePath} not found")
@@ -105,7 +111,20 @@ internal object AppIconsSpec {
         icons.groupBy { it.resource }.forEach { (resource, list) ->
             if (list.size > 1) throw GradleException("duplicate resource name \"$resource\"")
         }
-        return icons
+
+        val declaredDefault = spec.defaultIcon?.trim().takeUnless { it.isNullOrEmpty() }
+        val default = if (declaredDefault != null) {
+            icons.firstOrNull { it.id == declaredDefault }
+                ?: throw GradleException("\"defaultIcon\": \"$declaredDefault\" does not match any icon id")
+        } else {
+            icons.firstOrNull { !it.assetsOnly }
+                ?: throw GradleException("no icon can be shown by default, every icon is assetsOnly")
+        }
+        if (default.assetsOnly) {
+            throw GradleException("\"defaultIcon\": \"${default.id}\" cannot be shown by default, the icon is assetsOnly")
+        }
+
+        return AppIcons(icons, default.id)
     }
 
     private fun resolve(sourceDir: File, json: IconJson, defaultMonochrome: String?): Icon {

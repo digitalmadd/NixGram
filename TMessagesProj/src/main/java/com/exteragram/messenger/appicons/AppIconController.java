@@ -74,17 +74,34 @@ public final class AppIconController {
 
     public static AppIcon getSelectedIcon() {
         if (selectedIcon == null) {
-            for (AppIcon icon : getAllIcons()) {
-                if (isEnabled(icon)) {
-                    selectedIcon = icon;
-                    break;
+            Context context = ApplicationLoader.applicationContext;
+            AppIcon icon = findExplicitlyEnabled(context);
+            if (icon == null) {
+                for (AppIcon candidate : getAllIcons()) {
+                    if (isEnabled(candidate)) {
+                        icon = candidate;
+                        break;
+                    }
                 }
             }
-            if (selectedIcon == null) {
-                selectedIcon = getDefaultIcon();
-            }
+            selectedIcon = icon != null ? icon : getDefaultIcon();
         }
         return selectedIcon;
+    }
+
+    /**
+     * The alias the user has picked. Aliases in the manifest's default state are not reported here,
+     * even when the manifest declares them enabled.
+     */
+    private static AppIcon findExplicitlyEnabled(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        for (AppIcon icon : getAllIcons()) {
+            if (packageManager.getComponentEnabledSetting(icon.getComponentName(context))
+                    == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
+                return icon;
+            }
+        }
+        return null;
     }
 
     public static void setIcon(AppIcon icon) {
@@ -111,15 +128,22 @@ public final class AppIconController {
         final List<AppIcon> all = getAllIcons();
         final AppIcon fallback = getDefaultIcon();
         Utilities.globalQueue.postRunnable(() -> {
-            for (AppIcon icon : all) {
-                if (isEnabled(icon)) {
-                    AndroidUtilities.runOnUIThread(() -> selectedIcon = icon);
-                    if (icon.isMonet()) {
-                        applyIcon(fallback, all);
-                        applyIcon(icon, all);
-                    }
-                    return;
+            final Context context = ApplicationLoader.applicationContext;
+            final PackageManager packageManager = context.getPackageManager();
+            final AppIcon explicitlyEnabled = findExplicitlyEnabled(context);
+            if (explicitlyEnabled != null) {
+                AndroidUtilities.runOnUIThread(() -> selectedIcon = explicitlyEnabled);
+                if (explicitlyEnabled.isMonet()) {
+                    applyIcon(fallback, all);
+                    applyIcon(explicitlyEnabled, all);
+                } else if (!explicitlyEnabled.isDefault()) {
+                    // An alias that is only declared enabled in the manifest stays visible to the
+                    // launcher until it is disabled, so the default icon has to be turned off by
+                    // hand once the user has picked another one. Otherwise two icons show up.
+                    packageManager.setComponentEnabledSetting(fallback.getComponentName(context),
+                            PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
                 }
+                return;
             }
             AndroidUtilities.runOnUIThread(() -> selectedIcon = fallback);
             applyIcon(fallback, all);

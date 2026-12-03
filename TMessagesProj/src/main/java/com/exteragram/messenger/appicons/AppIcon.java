@@ -26,7 +26,9 @@ import org.telegram.messenger.R;
 
 public final class AppIcon {
 
-    public static final String DEFAULT_ID = "default";
+    public static final String DEFAULT_ID = GeneratedAppIcons.DEFAULT_ID;
+
+    private static final String BETA_ARTWORK_ID = "default";
 
     private static final String AVAILABILITY_WINTER = "winter";
     private static final String AVAILABILITY_MONET = "monet";
@@ -87,6 +89,14 @@ public final class AppIcon {
         return DEFAULT_ID.equals(id);
     }
 
+    /**
+     * Beta builds ship their own artwork for the stock icon. The icon that is shown by default
+     * must keep its own layers, otherwise the default artwork would turn into the beta one.
+     */
+    private boolean usesBetaArtwork() {
+        return BETA_ARTWORK_ID.equals(id) && BuildVars.isBetaApp();
+    }
+
     public boolean isMonet() {
         return AVAILABILITY_MONET.equals(availability);
     }
@@ -102,15 +112,15 @@ public final class AppIcon {
     }
 
     public int getBackground() {
-        return isDefault() && BuildVars.isBetaApp() ? R.mipmap.ic_launcher_beta_background : background;
+        return usesBetaArtwork() ? R.mipmap.ic_launcher_beta_background : background;
     }
 
     public boolean isBackgroundColor() {
-        return backgroundIsColor && !(isDefault() && BuildVars.isBetaApp());
+        return backgroundIsColor && !usesBetaArtwork();
     }
 
     public int getForeground() {
-        return isDefault() && BuildVars.isBetaApp() ? R.mipmap.ic_launcher_beta_foreground : foreground;
+        return usesBetaArtwork() ? R.mipmap.ic_launcher_beta_foreground : foreground;
     }
 
     public CharSequence getTitle() {

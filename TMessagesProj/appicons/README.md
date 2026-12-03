@@ -29,6 +29,11 @@ Raster masters must be square and at least 432x432; SVG must use the 108x108 ada
 
 One entry per icon, in the order they appear on the icon screen.
 
+`"defaultIcon": "<id>"` names the icon the app shows until the user picks another one. Its alias is
+the only one declared enabled in the manifest and it carries no `android:icon` of its own, so it takes
+the icon of `<application>` from `config/debug` and `config/release` — keep those two pointing at the
+same `ic_launcher_<id>`. Without the field the first icon that is not `assetsOnly` is used.
+
 | field | meaning |
 |---|---|
 | `id` | required, `[a-z0-9_]`; drives `ic_launcher_<id>` resources and the source folder |
@@ -39,7 +44,7 @@ One entry per icon, in the order they appear on the icon screen.
 | `resource` | resource base name, defaults to `ic_launcher_<id>` |
 | `background`, `foreground`, `monochrome` | `#RRGGBB`, `@color/x`, `@drawable/x`, `@mipmap/x`, a file name, or `none`; omitted means "look for a file in the folder" |
 | `availability` | `always`, `winter` or `monet`; anything else is rejected |
-| `round` | also emit `<resource>_round`; only the default icon needs it |
+| `round` | also emit `<resource>_round` and point the alias at it; only icons with a round bitmap need it |
 | `legacy` | emit the pre-26 bitmap, `false` when the layers cannot be rasterized |
 | `description`, `descriptionRes` | one line under the name on the icon screen. A `descriptionRes` needs the string in both `values/extera.xml` and `values-ru/extera.xml`; a literal `description` is not translated. Icons without one show `@author` instead |
 | `color` | `#RRGGBB` behind the preview on the icon screen; taken from the artwork when missing |

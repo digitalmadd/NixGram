@@ -6,10 +6,8 @@
 
         <activity-alias
             android:name="com.exteragram.messenger.SnowGramIcon"
-            android:enabled="false"
+            android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_snowgram"
-            android:roundIcon="@mipmap/ic_launcher_snowgram"
             android:targetActivity="org.telegram.ui.LaunchActivity">
 
             <intent-filter>
@@ -26,8 +24,10 @@
 
         <activity-alias
             android:name="com.exteragram.messenger.DefaultIcon"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
             android:targetActivity="org.telegram.ui.LaunchActivity">
 
             <intent-filter>
