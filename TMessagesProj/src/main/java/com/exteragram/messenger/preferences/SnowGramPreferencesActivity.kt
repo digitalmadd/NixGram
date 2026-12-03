@@ -60,8 +60,8 @@ class SnowGramPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asCustomShadow(headerSettingsCell, 198).setId(SnowGramItem.HEADER_CELL.id))
 
         items.add(UItem.asHeader(getString(R.string.Categories)))
-        items.add(uCheck(SnowGramItem.FORCE_SNOW, getString(R.string.ForceSnow), forceSnow, subtext = getString(R.string.ForceSnowInfo), linkAlias = "forceSnow"))
-        items.addIf(forceSnow, uButton(SnowGramItem.CUSTOM_SNOW_SETTINGS, getString(R.string.CustomSnowSettings), R.drawable.ic_snowflake, linkAlias = "customSnowSettings"))
+        items.add(uCheck(SnowGramItem.FORCE_SNOW, getString(R.string.ForceSnow), forceSnow, subtext = getString(R.string.ForceSnowInfo), linkAlias = "snowgramForceSnow"))
+        items.addIf(forceSnow, uButton(SnowGramItem.CUSTOM_SNOW_SETTINGS, getString(R.string.CustomSnowSettings), R.drawable.ic_snowflake, linkAlias = "snowgramCustomSnowSettings"))
         items.add(uButton(SnowGramItem.CUSTOM_FONT, getString(R.string.CustomFont), R.drawable.msg_text_outlined, subtext = CustomFont.getFontName().takeIf { it.isNotEmpty() } ?: getString(R.string.CustomFontNotSelected), linkAlias = "customFont"))
         items.add(uCheck(SnowGramItem.IN_APP_NOTIFICATIONS, getString(R.string.InAppNotifications), inAppNotifications, linkAlias = "inAppNotifications"))
         items.addIf(inAppNotifications, uButton(SnowGramItem.IN_APP_NOTIFICATION_SETTINGS, getString(R.string.InAppNotificationSettings), R.drawable.msg2_notifications, linkAlias = "inAppNotificationSettings"))
