@@ -1615,6 +1615,10 @@ public class LocaleController {
         if (res == R.string.AppUpdate || "AppUpdate".equals(key)) {
             value = value.replaceAll("Telegram", "exteraGram");
         }
+        if (res == R.string.Page2Message || res == R.string.Page3Message || res == R.string.Page4Message
+                || res == R.string.Page5Message || res == R.string.Page6Message) {
+            value = value.replace("Telegram", LocaleUtils.getAppName());
+        }
         return value;
     }
 
