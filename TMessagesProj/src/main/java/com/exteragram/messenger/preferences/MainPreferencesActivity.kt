@@ -23,7 +23,6 @@ import com.exteragram.messenger.preferences.appearance.AppearancePreferencesActi
 import com.exteragram.messenger.preferences.chats.ChatsPreferencesActivity
 import com.exteragram.messenger.preferences.components.CommunityCardCell
 import com.exteragram.messenger.preferences.components.HeaderSettingsCell
-import com.exteragram.messenger.tos.TosPreferencesActivity
 import com.exteragram.messenger.useSystemIconShape
 import com.exteragram.messenger.utils.addIf
 import com.exteragram.messenger.utils.system.VibratorUtils
@@ -57,8 +56,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         CROWDIN,
         COMMUNITY,
         SOURCE_CODE,
-        UPSTREAM,
-        TOS_CATEGORY;
+        UPSTREAM;
 
         val id: Int = ordinal + 1
     }
@@ -94,7 +92,6 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         items.add(uButton(PreferenceItem.GENERAL_CATEGORY, getString(R.string.General), R.drawable.msg_media, linkAlias = "general"))
         items.add(uButton(PreferenceItem.APPEARANCE_CATEGORY, getString(R.string.Appearance), R.drawable.msg_theme, linkAlias = "appearance"))
         items.add(uButton(PreferenceItem.CHATS_CATEGORY, getString(R.string.SearchAllChatsShort), R.drawable.msg_discussion, linkAlias = "chats"))
-        items.add(uButton(PreferenceItem.TOS_CATEGORY, getString(R.string.TosTitle), R.drawable.ic_tos_ghost, linkAlias = "tos"))
         items.addIf(PluginsController.isPluginEngineSupported(), uButton(PreferenceItem.PLUGINS_CATEGORY, getString(R.string.Plugins), R.drawable.msg_plugins, linkAlias = "plugins"))
         items.add(uButton(PreferenceItem.OTHER_CATEGORY, getString(R.string.LocalOther), R.drawable.msg_fave, linkAlias = "other"))
         items.add(UItem.asShadow())
@@ -127,7 +124,6 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
             PreferenceItem.CHATS_CATEGORY -> presentFragment(ChatsPreferencesActivity())
             PreferenceItem.PLUGINS_CATEGORY -> presentFragment(PluginsActivity())
             PreferenceItem.OTHER_CATEGORY -> presentFragment(OtherPreferencesActivity())
-            PreferenceItem.TOS_CATEGORY -> presentFragment(TosPreferencesActivity())
             PreferenceItem.CHANNEL -> messagesController.openByUserName(CHANNEL_USERNAME, this, 1)
             PreferenceItem.FORUM -> messagesController.openByUserName(FORUM_USERNAME, this, 1)
             PreferenceItem.COMMUNITY -> {
