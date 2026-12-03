@@ -27,7 +27,7 @@ SnowGram is built on the [exteraGram](https://github.com/exteraSquad/exteraGram)
 themselves built on the official [Telegram for Android](https://github.com/DrKLO/Telegram) client.
 Basically, SnowGram just adds exteraGram plugins features natively.
 
-Features: 
+Features:
 - **Snow customization** — now particles, their quantity, size, speed of falling, speed of rotation and opacity — all are configurable. Also added wind and parallax effect.
 This idea was taken from plugin **"Custom Snow"**, made by [@mraniv](https://t.me/mraniv).
 - **Custom fonts** — pick any .ttf/.otf font file, and the whole interface uses it.
