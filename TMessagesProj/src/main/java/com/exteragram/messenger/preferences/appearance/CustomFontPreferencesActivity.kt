@@ -208,10 +208,10 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
         fontPreviewCell?.refreshMessages()
         CustomFontViews.refreshAll(parentActivity)
         listView.adapter?.update(true)
-        showRestartBulletin()
+        showFontRestartBulletin()
     }
 
-    private fun showRestartBulletin() {
+    private fun showFontRestartBulletin() {
         BulletinFactory.of(this)
             .createSimpleBulletin(
                 R.raw.info,
