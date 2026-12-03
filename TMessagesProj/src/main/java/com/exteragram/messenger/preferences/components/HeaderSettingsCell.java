@@ -88,7 +88,7 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         titleTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
         titleTextView.setTypeface(AndroidUtilities.bold());
         titleTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 20);
-        titleTextView.setText(LocaleController.getString(R.string.exteraAppName));
+        titleTextView.setText(LocaleController.getString(R.string.exteraGramAppName));
         titleTextView.setLines(1);
         titleTextView.setMaxLines(1);
         titleTextView.setSingleLine(true);

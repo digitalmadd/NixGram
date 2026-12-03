@@ -13,7 +13,9 @@
 
 <resources>
     <string name="exteraAppName" translatable="false">SnowGram</string>
-    <string name="Preferences">SnowGram Preferences</string>
+    <string name="exteraGramAppName" translatable="false">exteraGram</string>
+    <string name="exteraPreferences">exteraGram Preferences</string>
+    <string name="snowgramPreferences">SnowGram Preferences</string>
 
     <!-- Main Menu -->
     <string name="Links">Links</string>

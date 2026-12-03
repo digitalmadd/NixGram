@@ -66,7 +66,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
     private lateinit var headerSettingsCell: HeaderSettingsCell
     private var communityRequested = false
 
-    override fun getTitle(): String = getString(R.string.Preferences)
+    override fun getTitle(): String = getString(R.string.exteraPreferences)
     override fun needHideTitle(): Boolean = true
 
     override fun onFragmentCreate(): Boolean {
