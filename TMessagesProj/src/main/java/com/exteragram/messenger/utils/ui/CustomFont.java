@@ -135,18 +135,27 @@ public class CustomFont {
     public static String getFontName() {
         String id = getEffectiveFontId();
         if (FONT_ID_CUSTOM.equals(id)) {
-            try {
-                String name = ExteraConfig.getCustomFontName();
-                if (name == null) {
-                    return "";
-                }
-                int dot = name.lastIndexOf('.');
-                return dot > 0 ? name.substring(0, dot) : name;
-            } catch (Throwable e) {
-                return "";
-            }
+            String name = getCustomFontName();
+            return name.isEmpty() ? LocaleController.getString(R.string.CustomFont) : name;
         }
         return getFontNameForId(id);
+    }
+
+    /**
+     * Display name of the saved custom font, no matter which font is applied right now.
+     * Empty when no name was stored.
+     */
+    public static String getCustomFontName() {
+        try {
+            String name = ExteraConfig.getCustomFontName();
+            if (name == null) {
+                return "";
+            }
+            int dot = name.lastIndexOf('.');
+            return dot > 0 ? name.substring(0, dot) : name;
+        } catch (Throwable e) {
+            return "";
+        }
     }
 
     /** Localized display name of a built-in font. */

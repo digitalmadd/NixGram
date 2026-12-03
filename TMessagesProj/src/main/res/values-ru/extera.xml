@@ -1487,6 +1487,7 @@
     <string name="FontDeleted">Шрифт удалён</string>
     <string name="FontDeleteTitle">Удалить шрифт?</string>
     <string name="FontDeleteInfo">Шрифт «%1$s» удалится с устройства.</string>
+    <string name="FontRestartInfo">Шрифт сменится после перезапуска</string>
     <string name="FontRestartAction">Перезапустить</string>
     <string name="CustomFont">Свой шрифт</string>
     <string name="CustomFontInfo">Использовать файл шрифта с устройства во всём приложении.</string>

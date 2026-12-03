@@ -23,7 +23,7 @@ import com.exteragram.messenger.customFontEnabled
 import com.exteragram.messenger.customFontId
 import com.exteragram.messenger.customFontName
 import com.exteragram.messenger.preferences.BasePreferencesActivity
-import com.exteragram.messenger.preferences.appearance.components.FontPreviewCell
+import com.exteragram.messenger.preferences.chats.components.MessagesPreviewCell
 import com.exteragram.messenger.utils.ui.CustomFont
 import com.exteragram.messenger.utils.ui.CustomFontViews
 import org.telegram.messenger.FileLog
@@ -53,12 +53,12 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
         ADD(9)
     }
 
-    private var fontPreviewCell: FontPreviewCell? = null
+    private var fontPreviewCell: MessagesPreviewCell? = null
 
     override fun getTitle(): String = getString(R.string.FontSettingsTitle)
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
-        val preview = fontPreviewCell ?: FontPreviewCell(context).also { fontPreviewCell = it }
+        val preview = fontPreviewCell ?: MessagesPreviewCell(context, parentLayout, MessagesPreviewCell.TYPE_SINGLE).also { fontPreviewCell = it }
         items.add(UItem.asCustom(0, preview))
         items.add(UItem.asHeader(getString(R.string.FontSettingsHeader)))
         val currentId = CustomFont.getEffectiveFontId()
@@ -68,7 +68,8 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
             items.add(UItem.asRadio(item.id, CustomFont.getFontNameForId(id)).setChecked(id == currentId))
         }
         if (CustomFont.hasFont()) {
-            items.add(UItem.asRadio(FontItem.CUSTOM.id, CustomFont.getFontName()).setChecked(CustomFont.FONT_ID_CUSTOM == currentId))
+            val customName = CustomFont.getCustomFontName().takeIf { it.isNotEmpty() } ?: getString(R.string.CustomFont)
+            items.add(UItem.asRadio(FontItem.CUSTOM.id, customName).setChecked(CustomFont.FONT_ID_CUSTOM == currentId))
         }
         items.add(uButton(FontItem.ADD.id, getString(R.string.FontAdd), R.drawable.msg_add, linkAlias = "customFontPick"))
         items.add(UItem.asShadow(getString(R.string.FontInfo)))
@@ -91,7 +92,7 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
         if (item.id < FontItem.SYSTEM.id || item.id > FontItem.ADD.id) return
         val clicked = FontItem.entries.firstOrNull { it.id == item.id } ?: return
         when (clicked) {
-            FontItem.CUSTOM -> confirmDelete()
+            FontItem.CUSTOM -> applyFontId(CustomFont.FONT_ID_CUSTOM)
             FontItem.ADD -> pickFontFile()
             else -> fontIdFor(clicked)?.let { applyFontId(it) }
         }
@@ -132,7 +133,6 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
             customFontEnabled = true
             customFontName = queryDisplayName(uri) ?: uri.lastPathSegment ?: CustomFont.getFontName()
             applyFontId(CustomFont.FONT_ID_CUSTOM)
-            BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.FontAdded), getString(R.string.FontRestartAction)) { restartNow() }.show()
         } else {
             BulletinFactory.of(this).createErrorBulletin(getString(R.string.CustomFontLoadError)).show()
         }
@@ -192,7 +192,6 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
                 customFontName = ""
                 customFontId = CustomFont.FONT_ID_SYSTEM
                 applyFontId(CustomFont.FONT_ID_SYSTEM)
-                BulletinFactory.of(this).createSimpleBulletin(R.raw.ic_delete, getString(R.string.FontDeleted)).show()
             }
             .setNegativeButton(getString(R.string.Cancel), null)
             .create()
@@ -203,12 +202,24 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
     private fun applyFontId(id: String) {
         val isCustom = CustomFont.FONT_ID_CUSTOM == id
         customFontEnabled = isCustom
-        customFontName = if (isCustom) customFontName else ""
         customFontId = id
         CustomFont.reload()
         Theme.createCommonMessageResources()
+        fontPreviewCell?.refreshMessages()
         CustomFontViews.refreshAll(parentActivity)
         listView.adapter?.update(true)
+        showRestartBulletin()
+    }
+
+    private fun showRestartBulletin() {
+        BulletinFactory.of(this)
+            .createSimpleBulletin(
+                R.raw.info,
+                getString(R.string.FontRestartInfo),
+                getString(R.string.FontRestartAction),
+                5000
+            ) { restartNow() }
+            .show()
     }
 
     private fun restartNow() {
