@@ -27,7 +27,7 @@ public final class GeneratedAppIcons {
     public static AppIcon[] create() {
         return new AppIcon[]{
             AppIcon.of("snowgram", "com.exteragram.messenger.SnowGramIcon", "always", 0, "SnowGram", 0, "Let it snow!", 0, "exteraGram", null, R.mipmap.ic_launcher_snowgram_background, false, R.mipmap.ic_launcher_snowgram_foreground, R.mipmap.ic_monochrome_snowgram),
-            AppIcon.of("default", "com.exteragram.messenger.DefaultIcon", "always", R.string.AppIconDefault, null, R.string.AppIconDefaultInfo, null, 0, "exteraGram", null, R.color.ic_background, true, R.mipmap.ic_launcher_foreground, R.drawable.ic_monochrome),
+            AppIcon.of("default", "com.exteragram.messenger.DefaultIcon", "always", 0, "exteraGram", R.string.AppIconDefaultInfo, null, 0, "exteraGram", null, R.color.ic_background, true, R.mipmap.ic_launcher_foreground, R.drawable.ic_monochrome),
             AppIcon.of("winter", "com.exteragram.messenger.WinterIcon", "winter", R.string.AppIconWinter, null, R.string.AppIconWinterInfo, null, 0, "exteraGram", null, R.mipmap.ic_launcher_winter_background, false, R.mipmap.ic_launcher_foreground, R.drawable.ic_monochrome),
             AppIcon.of("monet", "com.exteragram.messenger.MonetIcon", "monet", R.string.AppIconMonet, null, R.string.AppIconMonetInfo, null, 0, "exteraGram", null, R.color.ic_background_monet, true, R.drawable.ic_foreground_monet, 0),
             AppIcon.of("orbit", "com.exteragram.messenger.OrbitIcon", "always", R.string.AppIconOrbit, null, R.string.AppIconOrbitInfo, null, 0, "exteraGram", null, R.color.ic_background, true, R.mipmap.ic_launcher_orbit_foreground, R.drawable.ic_monochrome_orbit),
