@@ -24,10 +24,12 @@ import com.exteragram.messenger.preferences.notifications.InAppNotificationsPref
 import com.exteragram.messenger.tos.TosPreferencesActivity
 import com.exteragram.messenger.utils.addIf
 import com.exteragram.messenger.utils.ui.CustomFont
+import org.telegram.messenger.BuildVars
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
+import org.telegram.ui.LaunchActivity
 import java.util.ArrayList
 
 class SnowGramPreferencesActivity : BasePreferencesActivity() {
@@ -76,7 +78,7 @@ class SnowGramPreferencesActivity : BasePreferencesActivity() {
             SnowGramItem.IN_APP_NOTIFICATIONS -> toggleBooleanSettingAndRefresh(item) { inAppNotifications = it }
             SnowGramItem.IN_APP_NOTIFICATION_SETTINGS -> presentFragment(InAppNotificationsPreferencesActivity())
             SnowGramItem.TOS_CATEGORY -> presentFragment(TosPreferencesActivity())
-            SnowGramItem.HEADER_CELL -> {}
+            SnowGramItem.HEADER_CELL -> if (!BuildVars.PM_BUILD) (parentActivity as? LaunchActivity)?.checkAppUpdate(true)
         }
     }
 }
