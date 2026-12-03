@@ -1535,7 +1535,7 @@
     <string name="FontDeleteInfo">The font «%1$s» will be deleted from this device.</string>
     <string name="FontRestartInfo">The font will change after restart</string>
     <string name="FontRestartAction">Restart</string>
-    <string name="CustomFont">Custom font</string>
+    <string name="CustomFont">Font</string>
     <string name="CustomFontInfo">Use a font file from your device across the whole app.</string>
     <string name="CustomFontPick">Choose font file</string>
     <string name="CustomFontNotSelected">Not selected</string>

@@ -102,6 +102,9 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
         if (item.id == FontItem.CUSTOM.id && CustomFont.hasFont()) {
             ItemOptions.makeOptions(this, view).apply {
                 add(R.drawable.msg_delete, getString(R.string.CustomFontDelete), true) { confirmDelete() }
+                setScrimViewBackground(listView.getClipBackground(view))
+                setDismissOnMoveOutside(true)
+                show()
             }
             return true
         }
@@ -182,7 +185,7 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
     }
 
     private fun confirmDelete() {
-        val fontName = CustomFont.getFontName()
+        val fontName = CustomFont.getCustomFontName().takeIf { it.isNotEmpty() } ?: getString(R.string.CustomFont)
         val dialog = AlertDialog.Builder(context)
             .setTitle(getString(R.string.FontDeleteTitle))
             .setMessage(formatString(R.string.FontDeleteInfo, fontName))
@@ -205,7 +208,7 @@ class CustomFontPreferencesActivity : BasePreferencesActivity() {
         customFontId = id
         CustomFont.reload()
         Theme.createCommonMessageResources()
-        fontPreviewCell?.refreshMessages()
+        fontPreviewCell?.refreshMessages(true)
         CustomFontViews.refreshAll(parentActivity)
         listView.adapter?.update(true)
         showFontRestartBulletin()

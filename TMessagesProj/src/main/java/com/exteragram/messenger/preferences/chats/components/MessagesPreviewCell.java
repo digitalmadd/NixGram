@@ -260,13 +260,39 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
     }
 
     public void refreshMessages() {
+        refreshMessages(false);
+    }
+
+    /**
+     * Rebuilds the preview messages. The layout has to be reset explicitly: a font change
+     * keeps the same text size, so MessageObject.checkLayout() would otherwise reuse the
+     * cached text layout measured with the previous typeface and the text would overflow
+     * the bubble.
+     */
+    public void refreshMessages(boolean animate) {
         for (int a = 0; a < cells.length; a++) {
-            if (messageObjects[a] != null) {
-                messageObjects[a].forceUpdate = true;
+            MessageObject messageObject = messageObjects[a];
+            if (messageObject != null) {
+                messageObject.forceUpdate = true;
+                messageObject.resetLayout();
             }
-            cells[a].setMessageObject(messageObjects[a], null, false, false, false);
-            cells[a].invalidate();
+            ChatMessageCell cell = cells[a];
+            cell.animate().cancel();
+            cell.setMessageObject(messageObject, null, false, false, false);
+            cell.requestLayout();
+            if (animate) {
+                cell.setAlpha(0f);
+                cell.animate()
+                        .alpha(1f)
+                        .setDuration(180)
+                        .setInterpolator(AndroidUtilities.decelerateInterpolator)
+                        .start();
+            } else {
+                cell.setAlpha(1f);
+                cell.invalidate();
+            }
         }
+        requestLayout();
     }
 
     @Override
