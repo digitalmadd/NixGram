@@ -86,7 +86,7 @@ object IconManager {
         "chats_archive_box", "chats_archive_arrow", "chats_archive_muted",
         "chats_archive_pin", "chats_widget_preview", "circle_big",
         "contacts_widget_preview",
-        "etg_splash", "ev_minus", "ev_plus",
+        "snowgram_splash", "ev_minus", "ev_plus",
         "filled_chatlink_large", "field_carret_empty",
         "dino_pic", "circle", "widgets_light_badgebg",
         "greydivider", "greydivider_bottom", "greydivider_top",
