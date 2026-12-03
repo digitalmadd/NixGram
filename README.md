@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <a href="https://t.me/exteraGram"><img src="https://img.shields.io/badge/Channel-Telegram-blue.svg" alt="Channel"></a>
-  <a href="https://t.me/exteraChat"><img src="https://img.shields.io/badge/Chat-Telegram-blue.svg" alt="Chat"></a>
+  <a href="https://t.me/SnowGram_Channel"><img src="https://img.shields.io/badge/Channel-Telegram-blue.svg" alt="Channel"></a>
+  <a href="https://t.me/SnowGram_Chat"><img src="https://img.shields.io/badge/Chat-Telegram-blue.svg" alt="Chat"></a>
   <a href="https://crowdin.com/project/exteralocales"><img src="https://img.shields.io/badge/Translate-Crowdin-green.svg" alt="Crowdin"></a>
 </p>
 
