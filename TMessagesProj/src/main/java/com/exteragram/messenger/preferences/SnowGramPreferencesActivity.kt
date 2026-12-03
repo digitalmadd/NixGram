@@ -1,0 +1,66 @@
+/*
+
+ This is the source code of exteraGram for Android.
+
+ We do not and cannot prevent the use of our code,
+ but be respectful and credit the original author.
+
+ Copyright @exteraGram, 2022-2026
+
+ Licensed under the GNU GPL v. 3 or later, with the additional terms
+ in ADDITIONAL_TERMS.md at the root of the repository.
+
+*/
+
+package com.exteragram.messenger.preferences
+
+import android.content.Context
+import android.view.View
+import com.exteragram.messenger.*
+import com.exteragram.messenger.preferences.appearance.CustomSnowPreferencesActivity
+import com.exteragram.messenger.preferences.components.HeaderSettingsCell
+import com.exteragram.messenger.utils.addIf
+import org.telegram.messenger.LocaleController.getString
+import org.telegram.messenger.R
+import org.telegram.ui.Components.UItem
+import org.telegram.ui.Components.UniversalAdapter
+import java.util.ArrayList
+
+class SnowGramPreferencesActivity : BasePreferencesActivity() {
+
+    enum class SnowGramItem {
+        HEADER_CELL,
+        FORCE_SNOW,
+        CUSTOM_SNOW_SETTINGS;
+
+        val id: Int = ordinal + 1
+    }
+
+    private lateinit var headerSettingsCell: HeaderSettingsCell
+
+    override fun getTitle(): String = getString(R.string.snowgramPreferences)
+    override fun needHideTitle(): Boolean = true
+
+    override fun createView(context: Context): View {
+        headerSettingsCell = HeaderSettingsCell(context, true)
+        return super.createView(context)
+    }
+
+    override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
+        items.add(UItem.asCustomShadow(headerSettingsCell, 198).setId(SnowGramItem.HEADER_CELL.id))
+
+        items.add(UItem.asHeader(getString(R.string.Categories)))
+        items.add(uCheck(SnowGramItem.FORCE_SNOW, getString(R.string.ForceSnow), forceSnow, subtext = getString(R.string.ForceSnowInfo), linkAlias = "forceSnow"))
+        items.addIf(forceSnow, uButton(SnowGramItem.CUSTOM_SNOW_SETTINGS, getString(R.string.CustomSnowSettings), R.drawable.ic_snowflake, linkAlias = "customSnowSettings"))
+        items.add(UItem.asShadow())
+    }
+
+    override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
+        if (item.id <= 0 || item.id > SnowGramItem.entries.size) return
+        when (SnowGramItem.entries[item.id - 1]) {
+            SnowGramItem.FORCE_SNOW -> toggleBooleanSettingAndRefresh(item) { forceSnow = it }
+            SnowGramItem.CUSTOM_SNOW_SETTINGS -> presentFragment(CustomSnowPreferencesActivity())
+            SnowGramItem.HEADER_CELL -> {}
+        }
+    }
+}

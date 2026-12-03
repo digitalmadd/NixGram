@@ -55,19 +55,23 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
     private Path shapePath;
 
     public HeaderSettingsCell(Context context) {
+        this(context, false);
+    }
+
+    public HeaderSettingsCell(Context context, boolean snowgram) {
         super(context);
 
         setOrientation(VERTICAL);
         setGravity(Gravity.CENTER);
 
-        Drawable arrow = ContextCompat.getDrawable(context, R.drawable.ic_foreground).mutate();
+        Drawable icon = ContextCompat.getDrawable(context, snowgram ? R.drawable.ic_snowflake : R.drawable.ic_foreground).mutate();
         Theme.ThemeInfo theme = Theme.getActiveTheme();
-        int color = ContextCompat.getColor(context, R.color.ic_background);
+        int color = ContextCompat.getColor(context, snowgram ? R.color.snowgram_icon_background : R.color.ic_background);
 
         if (theme.isMonet() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             color = MonetUtils.getColor(theme.isDark() ? "a2_800" : "a1_100");
-            arrow = ContextCompat.getDrawable(context, R.drawable.ic_foreground_solid).mutate();
-            arrow.setColorFilter(new PorterDuffColorFilter(MonetUtils.getColor(theme.isDark() ? "a1_200" : "a1_700"), PorterDuff.Mode.MULTIPLY));
+            icon = ContextCompat.getDrawable(context, snowgram ? R.drawable.ic_snowflake_solid : R.drawable.ic_foreground_solid).mutate();
+            icon.setColorFilter(new PorterDuffColorFilter(MonetUtils.getColor(theme.isDark() ? "a1_200" : "a1_700"), PorterDuff.Mode.MULTIPLY));
         }
 
         imageView = new RLottieImageView(context) {
@@ -81,14 +85,14 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         };
         imageView.setBackgroundColor(color);
         imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        imageView.setImageDrawable(arrow);
+        imageView.setImageDrawable(icon);
         addView(imageView, LayoutHelper.createLinear(72, 72, Gravity.CENTER | Gravity.TOP, 0, 28, 0, 0));
 
         titleTextView = new TextView(context);
         titleTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
         titleTextView.setTypeface(AndroidUtilities.bold());
         titleTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 20);
-        titleTextView.setText(LocaleController.getString(R.string.exteraGramAppName));
+        titleTextView.setText(LocaleController.getString(snowgram ? R.string.exteraAppName : R.string.exteraGramAppName));
         titleTextView.setLines(1);
         titleTextView.setMaxLines(1);
         titleTextView.setSingleLine(true);
