@@ -120,13 +120,8 @@ Bug reports that also reproduce in exteraGram should go upstream. Reports about 
 features (snow, ghost mode, fonts, in-app notifications, the updater) belong in
 [this repository's issues](https://github.com/digitalmadd/SnowGram/issues).
 
-## Thanks
-
-- [Telegram for Android](https://github.com/DrKLO/Telegram)
+## Thanks to
 - [exteraGram](https://github.com/exteraSquad/exteraGram)
-- [Catogram](https://github.com/Catogram/Catogram)
-- [Nekogram](https://gitlab.com/Nekogram/Nekogram)
-- [OwlGram](https://github.com/OwlGramDev/OwlGram)
 
 ## License
 
