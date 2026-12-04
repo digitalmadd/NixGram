@@ -1,5 +1,7 @@
 # Telegram API credentials used by the build.
 # These are the published values of the open-source Android client, not secrets.
+# Telegram blocks new logins that use them (API_ID_PUBLISHED_FLOOD). Put your own
+# keys in API_KEYS.local (not committed) or let CI inject them from secrets.
 # Signing credentials belong in local.properties, which is not committed.
 APP_ID=17349
 APP_HASH="344583e45741c457fe1862106095a5eb"

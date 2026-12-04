@@ -68,6 +68,24 @@ jobs:
           } >> local.properties
           echo "Release key restored"
 
+      # Telegram rejects new logins with the published api_id from API_KEYS
+      # (API_ID_PUBLISHED_FLOOD). When these two secrets are set, the build uses
+      # your own credentials instead. Paste the hash without quotes.
+      - name: Inject Telegram API credentials
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          if [ -z "$API_ID" ] || [ -z "$API_HASH" ]; then
+            echo "::warning::TELEGRAM_API_ID or TELEGRAM_API_HASH is missing; the APK keeps the published API_ID and new logins will fail with API_ID_PUBLISHED_FLOOD"
+            exit 0
+          fi
+          {
+            echo "APP_ID=$API_ID"
+            echo "APP_HASH=\"$API_HASH\""
+          } >> local.properties
+          echo "Private Telegram API credentials injected"
+
       - name: Install Android SDK
         run: |
           set -e

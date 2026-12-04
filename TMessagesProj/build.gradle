@@ -94,6 +94,10 @@ android {
     if (project.rootProject.file('API_KEYS').exists()) {
         localProperties.load(project.rootProject.file('API_KEYS').newDataInputStream())
     }
+    // Private Telegram credentials override the published ones from API_KEYS.
+    if (project.rootProject.file('API_KEYS.local').exists()) {
+        localProperties.load(project.rootProject.file('API_KEYS.local').newDataInputStream())
+    }
     // Machine-local values (signing credentials, maps key) override the tracked ones.
     if (project.rootProject.file('local.properties').exists()) {
         localProperties.load(project.rootProject.file('local.properties').newDataInputStream())

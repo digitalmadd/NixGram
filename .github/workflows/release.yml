@@ -64,6 +64,22 @@ jobs:
             echo "SIGNING_KEY_PASSWORD=$KEY_PASSWORD"
           } >> local.properties
 
+      # A release must be able to log in, so the published api_id from API_KEYS
+      # is not acceptable here: Telegram answers API_ID_PUBLISHED_FLOOD.
+      - name: Inject Telegram API credentials
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          if [ -z "$API_ID" ] || [ -z "$API_HASH" ]; then
+            echo "::error::TELEGRAM_API_ID and TELEGRAM_API_HASH must be configured"
+            exit 1
+          fi
+          {
+            echo "APP_ID=$API_ID"
+            echo "APP_HASH=\"$API_HASH\""
+          } >> local.properties
+
       - name: Install Android SDK
         run: |
           set -e

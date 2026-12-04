@@ -59,9 +59,16 @@ ARM build. `beta` is a universal ARM build with beta naming.
    ```bash
    git submodule update --init --recursive --depth=1
    ```
-2. `API_KEYS` in the repository root already contains the public Telegram `APP_ID`, `APP_HASH` and
-   the Maps key used by the project. For your own builds replace them with your own values from
-   <https://core.telegram.org/api/obtaining_api_id> and the
+2. `API_KEYS` in the repository root contains the public Telegram `APP_ID` and `APP_HASH` used by
+   the project. Telegram rejects new logins with them (`API_ID_PUBLISHED_FLOOD`), so for a usable
+   build get your own credentials at <https://core.telegram.org/api/obtaining_api_id> and put
+   them in `API_KEYS.local` (ignored by git):
+   ```properties
+   APP_ID=123456
+   APP_HASH=0123456789abcdef0123456789abcdef
+   ```
+   CI builds read the same values from the `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` repository
+   secrets. The Maps key still comes from the
    [Google Cloud console](https://console.cloud.google.com/google/maps-apis/credentials).
 3. Generate a signing key and describe it in `local.properties` in the repository root
    (the file is ignored by git):
