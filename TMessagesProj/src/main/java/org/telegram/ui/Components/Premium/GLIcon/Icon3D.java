@@ -99,12 +99,16 @@ public class Icon3D {
     public static final int TYPE_DEAL = 3;
     public static final int TYPE_DIAMOND = 4;
     public static final int TYPE_EXTERA_ARROW = 5;
+    public static final int TYPE_SNOWFLAKE = 6;
 
     private static final String[] starModel = new String[] {
         "models/star.binobj"
     };
     private static final String[] exteraArrowModel = new String[] {
         "models/extera_arrow.binobj"
+    };
+    private static final String[] snowflakeModel = new String[] {
+        "models/snowflake.binobj"
     };
     private static final String[] coinModel = new String[] {
         "models/coin_outer.binobj",
@@ -141,6 +145,9 @@ public class Icon3D {
             modelPaths = exteraArrowModel;
             normalSpec = 0.04f;
             engraving = new SupporterArrowEngraving();
+        } else if (type == TYPE_SNOWFLAKE) {
+            modelPaths = snowflakeModel;
+            normalSpec = 0.04f;
         } else {
             modelPaths = new String[0];
         }
@@ -176,7 +183,7 @@ public class Icon3D {
         int[] linked = new int[1];
 
         String fragmentShaderSource;
-        if (type == TYPE_EXTERA_ARROW) {
+        if (type == TYPE_EXTERA_ARROW || type == TYPE_SNOWFLAKE) {
             fragmentShaderSource = "shaders/fragment_extera_arrow.glsl";
         } else if (type == TYPE_STAR || type == TYPE_GOLDEN_STAR) {
             fragmentShaderSource = "shaders/fragment4.glsl";
@@ -295,6 +302,9 @@ public class Icon3D {
         } else if (type == TYPE_DEAL) {
             bitmap = getBitmapFromAsset(context, "models/deal_border.png");
         } else if (type == TYPE_EXTERA_ARROW) {
+            bitmap = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888);
+            bitmap.eraseColor(Color.WHITE);
+        } else if (type == TYPE_SNOWFLAKE) {
             bitmap = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888);
             bitmap.eraseColor(Color.WHITE);
         }
