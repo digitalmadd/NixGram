@@ -22,9 +22,9 @@
 
 ## What it is
 
-SnowGram is built on the [exteraGram](https://github.com/exteraSquad/exteraGram) sources, which are
+NixGram is built on the [exteraGram](https://github.com/exteraSquad/exteraGram) sources, which are
 themselves built on the official [Telegram for Android](https://github.com/DrKLO/Telegram) client.
-Basically, SnowGram just adds exteraGram plugins features natively.
+Basically, NixGram just adds exteraGram plugins features natively.
 
 ## Features:
 - **Snow customization** — now particles, their quantity, size, speed of falling, speed of rotation and opacity — all are configurable. Also added wind and parallax effect.
@@ -109,16 +109,16 @@ them to GitHub Releases. The signing key is stored in the repository Actions sec
    latest release by its tag.
 
 ## Community and upstream
-SnowGram is a fork, not a replacement. The exteraGram community, its channel and its translations
+NixGram is a fork, not a replacement. The exteraGram community, its channel and its translations
 stay the upstream home of the code:
 
 - Telegram channel: [@exteraGram](https://t.me/exteraGram)
 - Telegram chat: [@exteraChat](https://t.me/exteraChat)
 - Translations: [Crowdin](https://crowdin.com/project/exteralocales)
 
-Bug reports that also reproduce in exteraGram should go upstream. Reports about the SnowGram-only
-features (snow, ghost mode, fonts, in-app notifications, the updater) belong in
-[this repository's issues](https://github.com/digitalmadd/SnowGram/issues).
+Bug reports that also reproduce in exteraGram should go upstream. Reports about the NixGram-only
+features belong in
+[this repository's issues](https://github.com/digitalmadd/NixGram/issues).
 
 ## Thanks to
 - [exteraGram](https://github.com/exteraSquad/exteraGram)
