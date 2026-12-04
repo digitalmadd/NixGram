@@ -58,31 +58,44 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
 
     private Path shapePath;
 
+    private final int tileSize;
+    private final int tileRadius;
+    private final int iconTop;
+    private final int titleTop;
+    private final int subtitleBottom;
+
     public HeaderSettingsCell(Context context) {
         this(context, false);
     }
 
-    public HeaderSettingsCell(Context context, boolean snowgram) {
+    public HeaderSettingsCell(Context context, boolean nixgram) {
         super(context);
 
         setOrientation(VERTICAL);
         setGravity(Gravity.CENTER);
 
-        Drawable icon = ContextCompat.getDrawable(context, snowgram ? R.drawable.ic_snowflake : R.drawable.ic_foreground).mutate();
+        // NixGram gets a hero-sized 3D snowflake; the exteraGram header keeps its upstream size.
+        tileSize = nixgram ? 104 : 72;
+        tileRadius = nixgram ? 26 : 18;
+        iconTop = nixgram ? 30 : 28;
+        titleTop = nixgram ? 20 : 16;
+        subtitleBottom = nixgram ? 30 : 28;
+
+        Drawable icon = ContextCompat.getDrawable(context, nixgram ? R.drawable.ic_snowflake : R.drawable.ic_foreground).mutate();
         Theme.ThemeInfo theme = Theme.getActiveTheme();
-        int color = ContextCompat.getColor(context, snowgram ? R.color.snowgram_icon_background : R.color.ic_background);
+        int color = ContextCompat.getColor(context, nixgram ? R.color.nixgram_icon_background : R.color.ic_background);
         int iconColor = Color.WHITE;
 
         if (theme.isMonet() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             color = MonetUtils.getColor(theme.isDark() ? "a2_800" : "a1_100");
-            icon = ContextCompat.getDrawable(context, snowgram ? R.drawable.ic_snowflake_solid : R.drawable.ic_foreground_solid).mutate();
+            icon = ContextCompat.getDrawable(context, nixgram ? R.drawable.ic_snowflake_solid : R.drawable.ic_foreground_solid).mutate();
             iconColor = MonetUtils.getColor(theme.isDark() ? "a1_200" : "a1_700");
             icon.setColorFilter(new PorterDuffColorFilter(iconColor, PorterDuff.Mode.MULTIPLY));
         }
 
-        final boolean use3D = snowgram && SharedConfig.getDevicePerformanceClass() != SharedConfig.PERFORMANCE_CLASS_LOW;
+        final boolean use3D = nixgram && SharedConfig.getDevicePerformanceClass() != SharedConfig.PERFORMANCE_CLASS_LOW;
         if (use3D) {
-            // the 3D view and its snowflake particles draw slightly outside the 72dp icon slot
+            // the 3D view and its snowflake particles draw outside the icon tile
             setClipChildren(false);
         }
 
@@ -101,24 +114,24 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
 
         FrameLayout iconContainer = new FrameLayout(context);
         iconContainer.setClipChildren(false);
-        iconContainer.addView(imageView, LayoutHelper.createFrame(72, 72));
+        iconContainer.addView(imageView, LayoutHelper.createFrame(tileSize, tileSize));
         if (use3D) {
             SnowflakeIconView snowflakeView = new SnowflakeIconView(context, null, color, iconColor);
-            iconContainer.addView(snowflakeView, LayoutHelper.createFrame(92, 92, Gravity.CENTER));
+            iconContainer.addView(snowflakeView, LayoutHelper.createFrame(nixgram ? 144 : 92, nixgram ? 144 : 92, Gravity.CENTER));
         }
-        addView(iconContainer, LayoutHelper.createLinear(72, 72, Gravity.CENTER | Gravity.TOP, 0, 28, 0, 0));
+        addView(iconContainer, LayoutHelper.createLinear(tileSize, tileSize, Gravity.CENTER | Gravity.TOP, 0, iconTop, 0, 0));
 
         titleTextView = new TextView(context);
         titleTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
         titleTextView.setTypeface(AndroidUtilities.bold());
         titleTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 20);
-        titleTextView.setText(LocaleController.getString(snowgram ? R.string.exteraAppName : R.string.exteraGramAppName));
+        titleTextView.setText(LocaleController.getString(nixgram ? R.string.exteraAppName : R.string.exteraGramAppName));
         titleTextView.setLines(1);
         titleTextView.setMaxLines(1);
         titleTextView.setSingleLine(true);
         titleTextView.setPadding(0, 0, 0, 0);
         titleTextView.setGravity(Gravity.CENTER);
-        addView(titleTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER | Gravity.TOP, 50, 16, 50, 0));
+        addView(titleTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER | Gravity.TOP, 50, titleTop, 50, 0));
 
         subtitleTextView = new TextView(context);
         subtitleTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
@@ -141,12 +154,12 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         subtitleTextView.setMaxLines(0);
         subtitleTextView.setSingleLine(false);
         subtitleTextView.setPadding(0, 0, 0, 0);
-        addView(subtitleTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER | Gravity.TOP, 60, 2, 60, 28));
+        addView(subtitleTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER | Gravity.TOP, 60, 2, 60, subtitleBottom));
     }
 
     private Path getPath() {
         if (shapePath == null) {
-            shapePath = IconShapeHelper.INSTANCE.getFinalIconShapePath(72, 72, 18);
+            shapePath = IconShapeHelper.INSTANCE.getFinalIconShapePath(tileSize, tileSize, tileRadius);
         }
         return shapePath;
     }

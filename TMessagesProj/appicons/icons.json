@@ -1,12 +1,12 @@
 {
-  "defaultIcon": "snowgram",
+  "defaultIcon": "nixgram",
   "defaultMonochrome": "@drawable/ic_monochrome",
   "icons": [
     {
-      "id": "snowgram",
-      "title": "SnowGram",
+      "id": "nixgram",
+      "title": "NixGram",
       "description": "Let it snow!",
-      "component": "SnowGramIcon",
+      "component": "NixGramIcon",
       "author": "exteraGram"
     },
     {

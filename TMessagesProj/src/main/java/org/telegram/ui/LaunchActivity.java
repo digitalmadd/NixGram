@@ -6343,7 +6343,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 if (force) {
                     BaseFragment fragment = getLastFragment();
                     if (fragment != null) {
-                        BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.SnowGramUpdateCheckFailed)).show();
+                        BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.NixGramUpdateCheckFailed)).show();
                     }
                 }
                 return;
@@ -6363,19 +6363,19 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         if (isFinishing()) {
             return;
         }
-        String version = LocaleController.formatString(R.string.SnowGramUpdateVersion, release.tagName);
+        String version = LocaleController.formatString(R.string.NixGramUpdateVersion, release.tagName);
         StringBuilder message = new StringBuilder(version);
         String changelog = cleanMarkdown(release.body);
         if (!changelog.isEmpty()) {
             message.append("\n\n").append(changelog);
         }
         String url = release.apkUrl != null ? release.apkUrl : release.pageUrl;
-        String button = LocaleController.getString(release.apkUrl != null ? R.string.SnowGramUpdateDownload : R.string.SnowGramUpdateOpenPage);
+        String button = LocaleController.getString(release.apkUrl != null ? R.string.NixGramUpdateDownload : R.string.NixGramUpdateOpenPage);
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle(LocaleController.getString(R.string.SnowGramUpdateTitle));
+        builder.setTitle(LocaleController.getString(R.string.NixGramUpdateTitle));
         builder.setMessage(message);
         builder.setPositiveButton(button, (dialog, which) -> Browser.openUrl(LaunchActivity.this, url));
-        builder.setNegativeButton(LocaleController.getString(R.string.SnowGramUpdateLater), null);
+        builder.setNegativeButton(LocaleController.getString(R.string.NixGramUpdateLater), null);
         builder.show();
     }
 

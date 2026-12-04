@@ -12,10 +12,10 @@
 -->
 
 <resources>
-    <string name="exteraAppName" translatable="false">SnowGram</string>
+    <string name="exteraAppName" translatable="false">NixGram</string>
     <string name="exteraGramAppName" translatable="false">exteraGram</string>
     <string name="exteraPreferences">Настройки exteraGram</string>
-    <string name="snowgramPreferences">Настройки SnowGram</string>
+    <string name="nixgramPreferences">Настройки NixGram</string>
 
     <!-- Главное меню -->
     <string name="Links">Ссылки</string>
@@ -47,7 +47,7 @@
     <string name="WeatherPill">Погода</string>
     <string name="WeatherSettingsInfo">Выберите способ определения местоположения для получения данных о погоде.</string>
     <string name="WeatherLocation">Определение местоположения</string>
-    <string name="WeatherLocationPermissionNo">Для отображения погоды SnowGram требуется доступ к вашей геопозиции.</string>
+    <string name="WeatherLocationPermissionNo">Для отображения погоды NixGram требуется доступ к вашей геопозиции.</string>
     <string name="WeatherLocationPermissionGrant">Предоставить доступ</string>
     <string name="WeatherLocationServicesEnable">Включить геолокацию</string>
     <string name="WeatherPillTopInfo">Настройки виджета погоды для Pill Stack.</string>
@@ -342,7 +342,7 @@
     <string name="ForceSnow">Принудительный снег</string>
     <string name="ForceSnowInfo">Частицы появятся в верхней панели, боковом меню и на фоне чатов.</string>
 
-    <!-- SnowGram: настраиваемый снег -->
+    <!-- NixGram: настраиваемый снег -->
     <string name="CustomSnowSettings">Настройки снега</string>
     <string name="SnowType">Вид частиц</string>
     <string name="SnowTypeSnowflakes">Снежинки</string>
@@ -634,7 +634,7 @@
     <string name="UnmuteWithVolumeButtonsInfo">Нажатие кнопки громкости будет включать звук в видео вместо изменения системной громкости.</string>
 
     <!-- Плагины -->
-    <string name="PluginsNotSupported">Установка плагинов доступна только в **Full**-версии **SnowGram**.</string>
+    <string name="PluginsNotSupported">Установка плагинов доступна только в **Full**-версии **NixGram**.</string>
     <string name="Plugins">Плагины</string>
     <string name="PluginsEngine">Система плагинов</string>
     <string name="EnablePluginsEngine">Включить систему плагинов</string>
@@ -656,7 +656,7 @@
     <string name="PluginCatalogGitRepository">Git-репозиторий</string>
     <string name="PluginCatalogGitLinkHint">github.com/user/repo</string>
     <string name="PluginCatalogGitLoadFailed">Не удалось загрузить репозиторий. Проверьте ссылку и попробуйте ещё раз.</string>
-    <string name="PluginCatalogGitUnsupported">Для этого репозитория нужна более новая версия SnowGram.</string>
+    <string name="PluginCatalogGitUnsupported">Для этого репозитория нужна более новая версия NixGram.</string>
     <string name="PluginCatalogOpenRepository">Открыть репозиторий</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** добавлен в репозитории.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** удалён из репозиториев.</string>
@@ -993,8 +993,8 @@
     <string name="AnalyticsInfo">Когда эти опции включены, данные об устройстве собираются и отправляются в Google Analytics и Crashlytics, что позволяет нам вести статистику использования и отслеживать ошибки в приложении. \n\nОднако если опции выключены, сбор данных прекращается, а отправленные данные мгновенно удаляются.</string>
     <string name="DeleteAccount">Удалить аккаунт</string>
     <string name="ResetSettings">Сбросить настройки</string>
-    <string name="ResetPreferences">Настройки **SnowGram** были сброшены.</string>
-    <string name="ResetPreferencesInfo">Вы уверены, что хотите сбросить **все** настройки SnowGram до стандартных?</string>
+    <string name="ResetPreferences">Настройки **NixGram** были сброшены.</string>
+    <string name="ResetPreferencesInfo">Вы уверены, что хотите сбросить **все** настройки NixGram до стандартных?</string>
 
     <!-- Вход и QR -->
     <string name="LoginQrTitle">Вход по QR-коду</string>
@@ -1007,7 +1007,7 @@
 
     <!-- Блокировщик рекламы -->
     <string name="PageBlocked">Страница заблокирована</string>
-    <string name="PageBlockedDescription">SnowGram предотвратил загрузку следующей страницы:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NixGram предотвратил загрузку следующей страницы:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Назад</string>
     <string name="BlockAds">Блокировка рекламы</string>
     <string name="BlockedRequests_one">%1$d заблокировано</string>
@@ -1213,7 +1213,7 @@
     <string name="EmojiSavedHint">Эмодзи сохранён в галерею.</string>
     <string name="GifGallerySavedHint">GIF сохранена в галерею.</string>
     <string name="MutualContactInfo">Этот контакт является взаимным.</string>
-    <string name="LocalPremiumEmojiHint">У вас нет подписки **Telegram Premium**, поэтому этот эмодзи будут видеть только пользователи **SnowGram**.</string>
+    <string name="LocalPremiumEmojiHint">У вас нет подписки **Telegram Premium**, поэтому этот эмодзи будут видеть только пользователи **NixGram**.</string>
 
     <!-- Main Tabs -->
     <string name="HideContactsTab">Скрыть вкладку «Контакты»</string>
@@ -1577,11 +1577,11 @@
     <string name="InAppNotificationShowTopics">Отображать имя топика</string>
     <string name="InAppNotificationBlurAnimation">Блюр анимация</string>
     <!-- GitHub updater -->
-    <string name="SnowGramUpdateTitle">Обновление SnowGram</string>
-    <string name="SnowGramUpdateVersion">Версия %1$s</string>
-    <string name="SnowGramUpdateDownload">Скачать</string>
-    <string name="SnowGramUpdateOpenPage">Открыть страницу релиза</string>
-    <string name="SnowGramUpdateLater">Позже</string>
-    <string name="SnowGramUpdateCheckFailed">Не удалось проверить обновления</string>
+    <string name="NixGramUpdateTitle">Обновление NixGram</string>
+    <string name="NixGramUpdateVersion">Версия %1$s</string>
+    <string name="NixGramUpdateDownload">Скачать</string>
+    <string name="NixGramUpdateOpenPage">Открыть страницу релиза</string>
+    <string name="NixGramUpdateLater">Позже</string>
+    <string name="NixGramUpdateCheckFailed">Не удалось проверить обновления</string>
     <string name="BasedOnExteraGram">Основано на exteraGram</string>
 </resources>

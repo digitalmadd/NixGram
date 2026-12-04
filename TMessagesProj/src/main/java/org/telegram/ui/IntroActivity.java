@@ -794,7 +794,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             loadTexture(R.drawable.intro_etg_arrow, 21);
             loadTexture(v -> {
                 Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                paint.setColor(ContextCompat.getColor(ApplicationLoader.applicationContext, R.color.snowgram_icon_background));
+                paint.setColor(ContextCompat.getColor(ApplicationLoader.applicationContext, R.color.nixgram_icon_background));
                 int size = AndroidUtilities.dp(ICON_HEIGHT_DP);
                 Bitmap bm = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
                 Canvas c = new Canvas(bm);

@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - "v*-snowgram"
+      - "v*-nixgram"
 
 permissions:
   contents: write
@@ -55,7 +55,7 @@ jobs:
             echo "::error::SIGNING_KEY_STORE_BASE64 is not configured"
             exit 1
           fi
-          KEYSTORE="$RUNNER_TEMP/snowgram.jks"
+          KEYSTORE="$RUNNER_TEMP/nixgram.jks"
           printf '%s' "$KEY_B64" | base64 -d > "$KEYSTORE"
           {
             echo "SIGNING_KEY_STORE=$KEYSTORE"
@@ -142,7 +142,7 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          name: SnowGram ${{ github.ref_name }}
+          name: NixGram ${{ github.ref_name }}
           generate_release_notes: true
           files: artifacts/*.apk
           fail_on_unmatched_files: true

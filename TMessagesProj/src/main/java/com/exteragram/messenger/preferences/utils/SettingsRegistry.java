@@ -26,7 +26,7 @@ import com.exteragram.messenger.preferences.BasePreferencesActivity;
 import com.exteragram.messenger.preferences.GeneralPreferencesActivity;
 import com.exteragram.messenger.preferences.MainPreferencesActivity;
 import com.exteragram.messenger.preferences.OtherPreferencesActivity;
-import com.exteragram.messenger.preferences.SnowGramPreferencesActivity;
+import com.exteragram.messenger.preferences.NixGramPreferencesActivity;
 import com.exteragram.messenger.preferences.appearance.AppearancePreferencesActivity;
 import com.exteragram.messenger.preferences.appearance.AppNavigationPreferencesActivity;
 import com.exteragram.messenger.preferences.chats.ChatsPreferencesActivity;
@@ -62,7 +62,7 @@ public class SettingsRegistry {
     private final ConcurrentHashMap<Integer, String> primaryAliases = new ConcurrentHashMap<>();
     private static final Map<Class<? extends BaseFragment>, Integer> categoriesIcons = Map.ofEntries(
             Map.entry(MainPreferencesActivity.class, R.drawable.extera_outline),
-            Map.entry(SnowGramPreferencesActivity.class, R.drawable.ic_snowflake),
+            Map.entry(NixGramPreferencesActivity.class, R.drawable.ic_snowflake),
             Map.entry(GeneralPreferencesActivity.class, R.drawable.msg_media),
             Map.entry(AppearancePreferencesActivity.class, R.drawable.msg_theme),
             Map.entry(ChatsPreferencesActivity.class, R.drawable.msg_discussion),

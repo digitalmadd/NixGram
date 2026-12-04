@@ -1,9 +1,9 @@
 /*
- * This is the source code of SnowGram for Android.
+ * This is the source code of NixGram for Android.
  * It is licensed under GNU GPL v. 2 or later.
  * You should have received a copy of the license in this archive (see LICENSE).
  *
- * Copyright SnowGram, 2026.
+ * Copyright NixGram, 2026.
  */
 
 package com.exteragram.messenger.updater;
@@ -28,7 +28,7 @@ import java.nio.charset.StandardCharsets;
  */
 public class GitHubUpdater {
 
-    public static final String REPO = "digitalmadd/SnowGram";
+    public static final String REPO = "digitalmadd/NixGram";
     public static final String LATEST_RELEASE_API = "https://api.github.com/repos/" + REPO + "/releases/latest";
     public static final String RELEASES_PAGE = "https://github.com/" + REPO + "/releases";
 
@@ -65,7 +65,7 @@ public class GitHubUpdater {
         connection.setReadTimeout(READ_TIMEOUT);
         connection.setRequestMethod("GET");
         connection.setRequestProperty("Accept", "application/vnd.github+json");
-        connection.setRequestProperty("User-Agent", "SnowGram-Updater");
+        connection.setRequestProperty("User-Agent", "NixGram-Updater");
         try {
             int code = connection.getResponseCode();
             if (code != HttpURLConnection.HTTP_OK) {

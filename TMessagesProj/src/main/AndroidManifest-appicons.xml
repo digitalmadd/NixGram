@@ -5,7 +5,7 @@
     <application>
 
         <activity-alias
-            android:name="com.exteragram.messenger.SnowGramIcon"
+            android:name="com.exteragram.messenger.NixGramIcon"
             android:enabled="true"
             android:exported="true"
             android:targetActivity="org.telegram.ui.LaunchActivity">

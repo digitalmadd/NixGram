@@ -58,7 +58,7 @@ jobs:
             echo "No signing key in secrets, debug key will be used"
             exit 0
           fi
-          KEYSTORE="$RUNNER_TEMP/snowgram.jks"
+          KEYSTORE="$RUNNER_TEMP/nixgram.jks"
           printf '%s' "$KEY_B64" | base64 -d > "$KEYSTORE"
           {
             echo "SIGNING_KEY_STORE=$KEYSTORE"
@@ -181,7 +181,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SnowGram-apk
+          name: NixGram-apk
           path: artifacts/*.apk
           if-no-files-found: error
           retention-days: 30

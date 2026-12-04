@@ -1,6 +1,6 @@
 /*
 
- This is the source code of SnowGram for Android.
+ This is the source code of NixGram for Android.
 
  Licensed under the GNU GPL v. 3 or later.
 
@@ -57,9 +57,9 @@ public class SnowflakeParticlesView extends View {
         super(context);
         this.color = color;
         this.maxCount = switch (SharedConfig.getDevicePerformanceClass()) {
-            case SharedConfig.PERFORMANCE_CLASS_HIGH -> 24;
-            case SharedConfig.PERFORMANCE_CLASS_AVERAGE -> 16;
-            default -> 10;
+            case SharedConfig.PERFORMANCE_CLASS_HIGH -> 32;
+            case SharedConfig.PERFORMANCE_CLASS_AVERAGE -> 22;
+            default -> 12;
         };
     }
 

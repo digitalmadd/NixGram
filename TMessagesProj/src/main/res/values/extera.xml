@@ -12,10 +12,10 @@
 -->
 
 <resources>
-    <string name="exteraAppName" translatable="false">SnowGram</string>
+    <string name="exteraAppName" translatable="false">NixGram</string>
     <string name="exteraGramAppName" translatable="false">exteraGram</string>
     <string name="exteraPreferences">exteraGram Preferences</string>
-    <string name="snowgramPreferences">SnowGram Preferences</string>
+    <string name="nixgramPreferences">NixGram Preferences</string>
 
     <!-- Main Menu -->
     <string name="Links">Links</string>
@@ -47,7 +47,7 @@
     <string name="WeatherPill">Weather</string>
     <string name="WeatherSettingsInfo">Choose how to determine the location for the weather display in search.</string>
     <string name="WeatherLocation">Location Detection</string>
-    <string name="WeatherLocationPermissionNo">SnowGram needs access to your location to display the current weather.</string>
+    <string name="WeatherLocationPermissionNo">NixGram needs access to your location to display the current weather.</string>
     <string name="WeatherLocationPermissionGrant">Grant Permission</string>
     <string name="WeatherLocationServicesEnable">Enable Location</string>
     <string name="WeatherPillTopInfo">Weather widget settings for Pill Stack.</string>
@@ -448,7 +448,7 @@
     <string name="ForceSnow">Force Snowflakes</string>
     <string name="ForceSnowInfo">Falling particles will appear in the action bar, side menu, and chat backgrounds.</string>
 
-    <!-- SnowGram: customizable snow -->
+    <!-- NixGram: customizable snow -->
     <string name="CustomSnowSettings">Snow Settings</string>
     <string name="SnowType">Particle Type</string>
     <string name="SnowTypeSnowflakes">Snowflakes</string>
@@ -757,7 +757,7 @@
     <string name="PauseOnMinimizeVideo">Video</string>
     <string name="PauseOnMinimizeVoice">Voice</string>
     <string name="PauseOnMinimizeRound">Round</string>
-    <string name="PauseOnMinimizeInfo">Pauses media playback when the device is locked or SnowGram is minimized.</string>
+    <string name="PauseOnMinimizeInfo">Pauses media playback when the device is locked or NixGram is minimized.</string>
     <string name="SwipeToPip">Swipe to PiP</string>
     <string name="UnmuteWithVolumeButtons">Unmute Videos with Volume Buttons</string>
     <string name="UnmuteWithVolumeButtonsInfo">Pressing a volume button will unmute the video instead of changing the system volume.</string>
@@ -881,8 +881,8 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Delete Account</string>
     <string name="ResetSettings">Reset Settings</string>
-    <string name="ResetPreferences">**SnowGram** preferences have been reset.</string>
-    <string name="ResetPreferencesInfo">Are you sure you want to reset **all** SnowGram preferences to their defaults?</string>
+    <string name="ResetPreferences">**NixGram** preferences have been reset.</string>
+    <string name="ResetPreferencesInfo">Are you sure you want to reset **all** NixGram preferences to their defaults?</string>
 
     <!-- Donates -->
     <string name="SupportDevelopment">Support Development</string>
@@ -946,7 +946,7 @@
     <string name="BoostyInfo2">Thank you for your support!</string>
 
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Plugin installation is available only in the **Full** version of **SnowGram**.</string>
+    <string name="PluginsNotSupported">Plugin installation is available only in the **Full** version of **NixGram**.</string>
     <string name="Plugins">Plugins</string>
     <string name="PluginsEngine">Plugins Engine</string>
     <string name="EnablePluginsEngine">Enable Plugins Engine</string>
@@ -968,7 +968,7 @@
     <string name="PluginCatalogGitRepository">Git Repository</string>
     <string name="PluginCatalogGitLinkHint">github.com/user/repo</string>
     <string name="PluginCatalogGitLoadFailed">Couldn\'t load the repository. Check the link and try again.</string>
-    <string name="PluginCatalogGitUnsupported">This repository needs a newer version of SnowGram.</string>
+    <string name="PluginCatalogGitUnsupported">This repository needs a newer version of NixGram.</string>
     <string name="PluginCatalogOpenRepository">Open Repository</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** added to repositories.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** removed from repositories.</string>
@@ -1218,7 +1218,7 @@
 
     <!-- AdBlock -->
     <string name="PageBlocked">Page blocked</string>
-    <string name="PageBlockedDescription">SnowGram has prevented the following page from loading:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NixGram has prevented the following page from loading:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Go back</string>
     <string name="BlockAds">Block Ads</string>
     <string name="BlockedRequests_one">%1$d blocked</string>
@@ -1258,7 +1258,7 @@
     <string name="EmojiSavedHint">Emoji saved to gallery.</string>
     <string name="GifGallerySavedHint">GIF saved to gallery.</string>
     <string name="MutualContactInfo">This contact is mutual.</string>
-    <string name="LocalPremiumEmojiHint">You do not have a **Telegram Premium** subscription, so only **SnowGram** users will be able to see this emoji.</string>
+    <string name="LocalPremiumEmojiHint">You do not have a **Telegram Premium** subscription, so only **NixGram** users will be able to see this emoji.</string>
 
     <!-- Main Tabs -->
     <string name="HideContactsTab">Hide Contacts Tab</string>
@@ -1622,11 +1622,11 @@
     <string name="InAppNotificationShowTopics">Show topic name</string>
     <string name="InAppNotificationBlurAnimation">Blur animation</string>
     <!-- GitHub updater -->
-    <string name="SnowGramUpdateTitle">SnowGram update</string>
-    <string name="SnowGramUpdateVersion">Version %1$s</string>
-    <string name="SnowGramUpdateDownload">Download</string>
-    <string name="SnowGramUpdateOpenPage">Open release page</string>
-    <string name="SnowGramUpdateLater">Later</string>
-    <string name="SnowGramUpdateCheckFailed">Couldn\'t check for updates</string>
+    <string name="NixGramUpdateTitle">NixGram update</string>
+    <string name="NixGramUpdateVersion">Version %1$s</string>
+    <string name="NixGramUpdateDownload">Download</string>
+    <string name="NixGramUpdateOpenPage">Open release page</string>
+    <string name="NixGramUpdateLater">Later</string>
+    <string name="NixGramUpdateCheckFailed">Couldn\'t check for updates</string>
     <string name="BasedOnExteraGram">Based on exteraGram</string>
 </resources>

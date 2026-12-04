@@ -246,7 +246,7 @@ var singleCornerRadius by BooleanPref(false)
 var dividerStyle by EnumPref(DividerStyle.LINE)
 var forceSnow by BooleanPref(false)
 
-// SnowGram: customizable forced snow (engine: org.telegram.ui.Components.SnowCustomEffect)
+// NixGram: customizable forced snow (engine: org.telegram.ui.Components.SnowCustomEffect)
 var snowMode by IntegerPref(0)
 var snowCount by IntegerPref(100)
 var snowSpeed by FloatPref(1.0f)

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.png" width="112" alt="SnowGram">
+  <img src="docs/icon.png" width="112" alt="NixGram">
 </p>
 
 <h1 align="center">NixGram</h1>
@@ -9,14 +9,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/digitalmadd/SnowGram/actions/workflows/build.yml"><img src="https://github.com/digitalmadd/SnowGram/actions/workflows/build.yml/badge.svg" alt="Build"></a>
-  <a href="https://github.com/digitalmadd/SnowGram/releases/latest"><img src="https://img.shields.io/github/v/release/digitalmadd/SnowGram?label=release" alt="Release"></a>
+  <a href="https://github.com/digitalmadd/NixGram/actions/workflows/build.yml"><img src="https://github.com/digitalmadd/NixGram/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/digitalmadd/NixGram/releases/latest"><img src="https://img.shields.io/github/v/release/digitalmadd/NixGram?label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-orange" alt="License"></a>
 </p>
 
 <p align="center">
-  <a href="https://t.me/SnowGram_Channel"><img src="https://img.shields.io/badge/Channel-Telegram-blue.svg" alt="Channel"></a>
-  <a href="https://t.me/SnowGram_Chat"><img src="https://img.shields.io/badge/Chat-Telegram-blue.svg" alt="Chat"></a>
+  <a href="https://t.me/NixGram_Channel"><img src="https://img.shields.io/badge/Channel-Telegram-blue.svg" alt="Channel"></a>
+  <a href="https://t.me/NixGram_Chat"><img src="https://img.shields.io/badge/Chat-Telegram-blue.svg" alt="Chat"></a>
   <a href="https://crowdin.com/project/exteralocales"><img src="https://img.shields.io/badge/Translate-Crowdin-green.svg" alt="Crowdin"></a>
 </p>
 
@@ -53,7 +53,7 @@ ARM build. `beta` is a universal ARM build with beta naming.
 ### Steps
 1. Clone the repository with its submodules:
    ```bash
-   git clone --recursive --shallow-submodules https://github.com/digitalmadd/SnowGram.git
+   git clone --recursive --shallow-submodules https://github.com/digitalmadd/NixGram.git
    ```
    If you cloned without `--recursive`:
    ```bash
@@ -73,9 +73,9 @@ ARM build. `beta` is a universal ARM build with beta naming.
 3. Generate a signing key and describe it in `local.properties` in the repository root
    (the file is ignored by git):
    ```properties
-   SIGNING_KEY_STORE=/absolute/path/to/snowgram-release.jks
+   SIGNING_KEY_STORE=/absolute/path/to/nixgram-release.jks
    SIGNING_KEY_STORE_PASSWORD=keystore-password
-   SIGNING_KEY_ALIAS=snowgram
+   SIGNING_KEY_ALIAS=nixgram
    SIGNING_KEY_PASSWORD=key-password
    ```
    Without these values debug builds use the standard debug key, and release builds cannot be
@@ -91,7 +91,7 @@ A `full` build compiles the plugins SDK from `plugins-pysdk/` and downloads a pr
 analyzer from GitHub; the analyzer is cached in `Tools/temp` for offline builds.
 
 ### CI
-`.github/workflows/build.yml` builds a debug APK on every push to `main`. Release tags (`v*-snowgram`) run
+`.github/workflows/build.yml` builds a debug APK on every push to `main`. Release tags (`v*-nixgram`) run
 `.github/workflows/release.yml`, which builds the signed `full` and `lite` arm64 APKs and publishes
 them to GitHub Releases. The signing key is stored in the repository Actions secrets
 (`SIGNING_KEY_STORE_BASE64`, `SIGNING_KEY_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`,
@@ -102,7 +102,7 @@ them to GitHub Releases. The signing key is stored in the repository Actions sec
    fourth number to the version name (`13.2.2.1`).
 2. Commit, then tag and push:
    ```bash
-   git tag -a v13.2.2.1-snowgram -m "SnowGram 13.2.2.1"
+   git tag -a v13.2.2.1-nixgram -m "NixGram 13.2.2.1"
    git push origin main --follow-tags
    ```
 3. The `Release` workflow builds, signs and publishes the APKs. The in-app updater picks up the
@@ -126,5 +126,5 @@ features belong in
 
 ## License
 [GNU General Public License v3.0 or later](LICENSE), with [additional terms](ADDITIONAL_TERMS.md)
-about attribution and the use of the exteraGram name and logo. SnowGram is an independent fork and
+about attribution and the use of the exteraGram name and logo. NixGram is an independent fork and
 is not affiliated with the exteraGram team or Telegram.
