@@ -2,7 +2,7 @@
   <img src="docs/icon.png" width="112" alt="SnowGram">
 </p>
 
-<h1 align="center">SnowGram</h1>
+<h1 align="center">NixGram</h1>
 
 <p align="center">
   An exteraGram fork with some new cool features.
