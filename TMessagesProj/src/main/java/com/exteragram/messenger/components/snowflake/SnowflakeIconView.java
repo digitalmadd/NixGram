@@ -10,6 +10,7 @@ package com.exteragram.messenger.components.snowflake;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.widget.FrameLayout;
