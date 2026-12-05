@@ -55,6 +55,8 @@ public class SnowCustomEffect {
 
     private final int viewType;
     private int zone;
+    private int forcedMode = -1;
+    private boolean ignoreZone;
     private boolean preview;
     private int themeColor = 0xFFFFFFFF;
     private int topInset;
@@ -78,6 +80,16 @@ public class SnowCustomEffect {
 
     public void setZone(int zone) {
         this.zone = zone;
+    }
+
+    /** Overrides the user's particle type, e.g. the NixGram page always wants snowflakes. */
+    public void setForcedMode(int mode) {
+        this.forcedMode = mode;
+    }
+
+    /** Keeps decorative snow running even when the matching zone toggle is off. */
+    public void setIgnoreZone(boolean ignoreZone) {
+        this.ignoreZone = ignoreZone;
     }
 
     public void setPreview(boolean preview) {
@@ -122,12 +134,12 @@ public class SnowCustomEffect {
             return;
         }
         if (!preview) {
-            if (!isZoneEnabled(zone) || !LiteMode.isEnabled(LiteMode.FLAG_CHAT_BACKGROUND)) {
+            if ((!ignoreZone && !isZoneEnabled(zone)) || !LiteMode.isEnabled(LiteMode.FLAG_CHAT_BACKGROUND)) {
                 return;
             }
         }
 
-        final int mode = clampMode(ExteraConfig.getSnowMode());
+        final int mode = clampMode(forcedMode >= 0 ? forcedMode : ExteraConfig.getSnowMode());
         final float fallSpeed = Utilities.clamp(ExteraConfig.getSnowSpeed(), 5f, 0.05f);
         final float rotationSpeed = Utilities.clamp(ExteraConfig.getSnowRotationSpeed(), 5f, 0.05f);
         final float alphaMultiplier = Utilities.clamp(ExteraConfig.getSnowAlpha() / 100f, 1f, 0f);

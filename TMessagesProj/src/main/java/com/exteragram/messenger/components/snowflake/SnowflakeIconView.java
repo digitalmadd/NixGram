@@ -15,7 +15,6 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -42,7 +41,6 @@ import org.telegram.ui.Components.Premium.GLIcon.Icon3D;
 public class SnowflakeIconView extends FrameLayout {
 
     public final GLIconTextureView iconView;
-    public final SnowflakeParticlesView particlesView;
 
     private float downX;
     private float downY;
@@ -104,15 +102,6 @@ public class SnowflakeIconView extends FrameLayout {
         background.eraseColor(tileColor);
         iconView.setBackgroundBitmap(background);
 
-        // Flakes have to read on the page background as well as on the tile:
-        // darker on a light settings page, light ice on a dark one.
-        final int pageBackground = Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider);
-        final boolean lightPage = ColorUtils.calculateLuminance(pageBackground) > 0.5f;
-        final int particleColor = lightPage
-                ? ColorUtils.blendARGB(accentColor, Color.BLACK, 0.28f)
-                : ColorUtils.blendARGB(Color.WHITE, accentColor, 0.22f);
-        particlesView = new SnowflakeParticlesView(context, particleColor);
-        addView(particlesView, LayoutHelper.createFrame(240, 140, Gravity.CENTER));
         addView(iconView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
     }
 
@@ -148,7 +137,9 @@ public class SnowflakeIconView extends FrameLayout {
                 }
                 if (rotating) {
                     final GLIconRenderer renderer = iconView.mRenderer;
-                    renderer.angleX += dx * 0.5f;
+                    // Finger travel is current minus previous, while the
+                    // Premium badge expects the opposite sign.
+                    renderer.angleX -= dx * 0.5f;
                     renderer.angleY -= dy * 0.08f;
                 }
                 lastX = x;
@@ -161,16 +152,13 @@ public class SnowflakeIconView extends FrameLayout {
                 if (rotating) {
                     cancelTouchAnimation();
                     iconView.startBackAnimation();
-                    particlesView.fling(gestureAmount);
                 } else if (longPressed) {
                     cancelTouchAnimation();
                     iconView.startBackAnimation();
-                    particlesView.fling(80f + gestureAmount);
                 } else if (gestureAmount < AndroidUtilities.touchSlop) {
                     // A tap pokes the snowflake exactly like the Premium badge:
                     // tilt towards the touch point, then spring back.
                     playTap(event.getX(), event.getY());
-                    particlesView.fling(70f);
                 } else {
                     iconView.scheduleIdleAnimation(2000);
                 }
@@ -183,7 +171,6 @@ public class SnowflakeIconView extends FrameLayout {
                 if (rotating || longPressed) {
                     cancelTouchAnimation();
                     iconView.startBackAnimation();
-                    particlesView.fling(gestureAmount);
                 } else {
                     iconView.scheduleIdleAnimation(2000);
                 }

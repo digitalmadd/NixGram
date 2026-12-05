@@ -64,6 +64,9 @@ public class Icon3D {
     public float spec1 = 2f;
     public float spec2 = 0.13f;
     public float diffuse = 1f;
+    // Softens view-dependent diffuse so a flat, rotating model does not dim.
+    // Only the snowflake enables it; all other models keep the original look.
+    public float twoSided = 0f;
     public int gradientColor1;
     public int gradientColor2;
     public float normalSpec = 0.2f;
@@ -74,6 +77,7 @@ public class Icon3D {
     int specHandleTop;
     int specHandleBottom;
     int diffuseHandle;
+    int twoSidedHandle;
     int gradientColor1Handle;
     int gradientColor2Handle;
     int normalSpecHandle;
@@ -148,6 +152,7 @@ public class Icon3D {
         } else if (type == TYPE_SNOWFLAKE) {
             modelPaths = snowflakeModel;
             normalSpec = 0.04f;
+            twoSided = 1f;
         } else {
             modelPaths = new String[0];
         }
@@ -227,6 +232,7 @@ public class Icon3D {
         specHandleTop = GLES20.glGetUniformLocation(mProgramObject, "spec1");
         specHandleBottom = GLES20.glGetUniformLocation(mProgramObject, "spec2");
         diffuseHandle = GLES20.glGetUniformLocation(mProgramObject, "u_diffuse");
+        twoSidedHandle = GLES20.glGetUniformLocation(mProgramObject, "u_twoside");
         gradientColor1Handle = GLES20.glGetUniformLocation(mProgramObject, "gradientColor1");
         gradientColor2Handle = GLES20.glGetUniformLocation(mProgramObject, "gradientColor2");
         normalSpecColorHandle = GLES20.glGetUniformLocation(mProgramObject, "normalSpecColor");
@@ -380,6 +386,7 @@ public class Icon3D {
         GLES20.glUniform1f(specHandleTop, spec1);
         GLES20.glUniform1f(specHandleBottom, spec2);
         GLES20.glUniform1f(diffuseHandle, diffuse);
+        GLES20.glUniform1f(twoSidedHandle, twoSided);
         GLES20.glUniform1f(normalSpecHandle, normalSpec);
 
         GLES20.glUniform3f(gradientColor1Handle, Color.red(gradientColor1) / 255f, Color.green(gradientColor1) / 255f, Color.blue(gradientColor1) / 255f);

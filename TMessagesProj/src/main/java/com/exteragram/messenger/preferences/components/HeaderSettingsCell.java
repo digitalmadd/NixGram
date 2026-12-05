@@ -95,7 +95,7 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
 
         final boolean use3D = nixgram && SharedConfig.getDevicePerformanceClass() != SharedConfig.PERFORMANCE_CLASS_LOW;
         if (use3D) {
-            // the 3D view and its snowflake particles draw outside the icon tile
+            // the 3D view draws slightly outside the icon tile
             setClipChildren(false);
         }
 
@@ -117,7 +117,7 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         iconContainer.addView(imageView, LayoutHelper.createFrame(tileSize, tileSize));
         if (use3D) {
             SnowflakeIconView snowflakeView = new SnowflakeIconView(context, null, color, iconColor);
-            iconContainer.addView(snowflakeView, LayoutHelper.createFrame(nixgram ? 144 : 92, nixgram ? 144 : 92, Gravity.CENTER));
+            iconContainer.addView(snowflakeView, LayoutHelper.createFrame(nixgram ? 176 : 92, nixgram ? 176 : 92, Gravity.CENTER));
         }
         addView(iconContainer, LayoutHelper.createLinear(tileSize, tileSize, Gravity.CENTER | Gravity.TOP, 0, iconTop, 0, 0));
 

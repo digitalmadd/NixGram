@@ -16,7 +16,9 @@ package com.exteragram.messenger.preferences
 
 import android.content.Context
 import android.view.View
+import android.widget.FrameLayout
 import com.exteragram.messenger.*
+import com.exteragram.messenger.components.snowflake.SnowfallBackgroundView
 import com.exteragram.messenger.preferences.appearance.CustomFontPreferencesActivity
 import com.exteragram.messenger.preferences.appearance.CustomSnowPreferencesActivity
 import com.exteragram.messenger.preferences.components.HeaderSettingsCell
@@ -27,6 +29,7 @@ import com.exteragram.messenger.utils.ui.CustomFont
 import org.telegram.messenger.BuildVars
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
+import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
 import org.telegram.ui.LaunchActivity
@@ -47,13 +50,35 @@ class NixGramPreferencesActivity : BasePreferencesActivity() {
     }
 
     private lateinit var headerSettingsCell: HeaderSettingsCell
+    private var snowfallView: SnowfallBackgroundView? = null
 
     override fun getTitle(): String = getString(R.string.nixgramPreferences)
     override fun needHideTitle(): Boolean = true
 
     override fun createView(context: Context): View {
         headerSettingsCell = HeaderSettingsCell(context, true)
-        return super.createView(context)
+        val view = super.createView(context)
+        // Behind the list: the section cards keep the rows clean, so the flakes
+        // are visible only on the page background. Not clickable: touches fall
+        // through to the rows.
+        snowfallView = SnowfallBackgroundView(context).also {
+            (view as FrameLayout).addView(
+                it,
+                0,
+                LayoutHelper.createFrameMatchParent()
+            )
+        }
+        return view
+    }
+
+    override fun onResume() {
+        super.onResume()
+        snowfallView?.setPaused(false)
+    }
+
+    override fun onPause() {
+        snowfallView?.setPaused(true)
+        super.onPause()
     }
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {

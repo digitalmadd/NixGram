@@ -16,6 +16,7 @@ varying vec3 modelViewVertex;
 uniform float spec1;
 uniform float spec2;
 uniform float u_diffuse;
+uniform float u_twoside;
 uniform float normalSpec;
 uniform vec3 gradientColor1;
 uniform vec3 gradientColor2;
@@ -47,6 +48,12 @@ vec4 arrow(vec3 normal) {
     specComp3 = pow(specComp3, max(1., 30.)) * spec2;
 
     float diffuse = max(dot(vNormalW, viewDirectionW), (1.0 - u_diffuse));
+    // The snowflake is a nearly flat disc, so view-dependent diffuse dims the
+    // whole face by cos(yaw) as it turns. Compress that curve (only for the
+    // flake; every other model keeps the original lighting bit for bit).
+    if (u_twoside > 0.5) {
+        diffuse = pow(max(diffuse, 0.0), 0.45);
+    }
 
     float mixValue = distance(vUV,vec2(1,0));
     vec4 gradientColorFinal = vec4(mix(gradientColor1, gradientColor2, mixValue), 1.0);
