@@ -75,8 +75,8 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         setGravity(Gravity.CENTER);
 
         // NixGram gets a hero-sized 3D snowflake; the exteraGram header keeps its upstream size.
-        tileSize = nixgram ? 104 : 72;
-        tileRadius = nixgram ? 26 : 18;
+        tileSize = nixgram ? 128 : 72;
+        tileRadius = nixgram ? 32 : 18;
         iconTop = nixgram ? 30 : 28;
         titleTop = nixgram ? 20 : 16;
         subtitleBottom = nixgram ? 30 : 28;
