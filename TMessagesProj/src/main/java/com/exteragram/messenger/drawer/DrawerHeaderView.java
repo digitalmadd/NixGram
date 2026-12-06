@@ -29,7 +29,7 @@ import android.widget.LinearLayout;
 
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.api.dto.BadgeDTO;
-import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nixbadges.NixBadgeResolver;
 
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.AndroidUtilities;
@@ -307,7 +307,7 @@ public class DrawerHeaderView extends FrameLayout {
         premiumStatusDrawable.setParticles(DialogObject.isEmojiStatusCollectible(user.emoji_status), true);
         premiumStatusDrawable.setColor(statusColor);
 
-        var badge = badgeOverride != null ? badgeOverride : BadgesController.INSTANCE.getBadge(user);
+        var badge = badgeOverride != null ? badgeOverride : NixBadgeResolver.getBadge(user);
         var badgeDrawable = updateBadgeDrawable(badge, true, true, statusColor);
         applyNameDrawables(emojiStatusId != 0 || isPremium ? premiumStatusDrawable : null, badgeDrawable);
         updateProxyStatus();

@@ -27,6 +27,7 @@ import com.exteragram.messenger.plugins.PluginsController
 import com.exteragram.messenger.pluginsEngine
 import com.exteragram.messenger.pluginsSafeMode
 import com.exteragram.messenger.preferences.MainPreferencesActivity
+import com.exteragram.messenger.preferences.NixGramPreferencesActivity
 import com.exteragram.messenger.preferences.OtherPreferencesActivity
 import com.exteragram.messenger.preferences.utils.SettingsRegistry
 import com.exteragram.messenger.utils.chats.ChatUtils
@@ -60,6 +61,11 @@ object IntentsController {
         "extera" to {
             AndroidUtilities.runOnUIThread {
                 LaunchActivity.instance.presentFragment(MainPreferencesActivity())
+            }
+        },
+        "nixgram" to {
+            AndroidUtilities.runOnUIThread {
+                LaunchActivity.instance.presentFragment(NixGramPreferencesActivity())
             }
         },
         "export" to {
@@ -186,12 +192,8 @@ object IntentsController {
         }
     )
     private val callbacks: Map<String, (Uri) -> Unit> = mapOf(
-        SettingsRegistry.deeplinkPrefix to { uri ->
-            SettingsRegistry.getInstance().handleLink(
-                uri.getQueryParameter(SettingsRegistry.deeplinkSettingQueryKey),
-                uri.getQueryParameter(SettingsRegistry.deeplinkPluginIdQueryKey)
-            )
-        },
+        SettingsRegistry.deeplinkPrefix to this::handleSettingsLink,
+        SettingsRegistry.nixgramDeeplinkPrefix to this::handleSettingsLink,
         PLUGIN_REPOSITORY_LINK to { uri ->
             val username = uri.getQueryParameter(PLUGIN_REPOSITORY_QUERY_KEY)
             val gitUrl = uri.getQueryParameter(PLUGIN_REPOSITORY_GIT_QUERY_KEY)
@@ -205,6 +207,12 @@ object IntentsController {
             }
         }
     )
+    private fun handleSettingsLink(uri: Uri) {
+        SettingsRegistry.getInstance().handleLink(
+            uri.getQueryParameter(SettingsRegistry.deeplinkSettingQueryKey),
+            uri.getQueryParameter(SettingsRegistry.deeplinkPluginIdQueryKey)
+        )
+    }
     private val actionCallbacks: Map<String, (Intent) -> Boolean> = mapOf(
         SAFE_MODE_INTENT to {
             pluginsSafeMode = true

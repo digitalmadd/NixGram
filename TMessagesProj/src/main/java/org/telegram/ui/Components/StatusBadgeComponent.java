@@ -3,7 +3,7 @@ package org.telegram.ui.Components;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 
-import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nixbadges.NixBadgeResolver;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DialogObject;
@@ -35,7 +35,7 @@ public class StatusBadgeComponent {
     }
 
     public Drawable updateDrawable(TLRPC.User user, TLRPC.Chat chat, int colorFilter, boolean animated) {
-        var badge = BadgesController.INSTANCE.getBadge(user == null ? chat : user);
+        var badge = NixBadgeResolver.getBadge(user == null ? chat : user);
         if (chat != null && chat.verified) {
             statusDrawable.set(verifiedDrawable = (verifiedDrawable == null ? new CombinedDrawable(Theme.dialogs_verifiedDrawable, Theme.dialogs_verifiedCheckDrawable) : verifiedDrawable), animated);
             statusDrawable.setColor(null);

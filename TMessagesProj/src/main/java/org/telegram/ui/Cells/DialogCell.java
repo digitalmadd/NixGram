@@ -151,7 +151,7 @@ import java.util.Stack;
 
 import com.exteragram.messenger.AvatarCornerType;
 import com.exteragram.messenger.ExteraConfig;
-import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nixbadges.NixBadgeResolver;
 import com.exteragram.messenger.utils.text.LocaleUtils;
 
 import me.vkryl.android.animator.BoolAnimator;
@@ -1570,7 +1570,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     boolean dialogBotVerificationIsBadge = false;
                     if (chat != null) {
                         dialogBotVerificationIcon = DialogObject.getBotVerificationIcon(chat);
-                        var badge = BadgesController.INSTANCE.getBadge(chat);
+                        var badge = NixBadgeResolver.getBadge(chat);
                         if (chat.scam) {
                             drawScam = 1;
                             Theme.dialogs_scamDrawable.checkText();
@@ -1605,8 +1605,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                             drawVerified = !forbidVerified && user.verified;
                             drawBotVerified = !forbidVerified && !UserObject.isUserSelf(user) && user.bot_verification_icon != 0;
                         }
-                        var badge = BadgesController.INSTANCE.getBadge(user);
-                        var secondaryBadge = BadgesController.INSTANCE.getSecondaryBadge(user);
+                        var badge = NixBadgeResolver.getBadge(user);
+                        var secondaryBadge = NixBadgeResolver.getSecondaryBadge(user);
                         boolean canShowBadge = badge != null && user != null && !UserObject.isUserSelf(user);
                         boolean rightStatusOccupied = drawScam != 0 || drawVerified;
                         drawBadge = false;
@@ -3624,8 +3624,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         user = MessagesController.getInstance(currentAccount).getUser(user.id);
                         if (user != null) {
                             nameLayoutEllipsizeByGradient = true;
-                            var badge = BadgesController.INSTANCE.getBadge(user);
-                            var secondaryBadge = BadgesController.INSTANCE.getSecondaryBadge(user);
+                            var badge = NixBadgeResolver.getBadge(user);
+                            var secondaryBadge = NixBadgeResolver.getSecondaryBadge(user);
                             boolean canShowBadge = badge != null && user != null && !UserObject.isUserSelf(user);
                             boolean rightStatusOccupied = !forbidVerified && user.verified || user.scam || user.fake;
                             if (DialogObject.getEmojiStatusDocumentId(user.emoji_status) != 0) {
@@ -3651,7 +3651,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     }
                     if (chat != null) {
                         chat = MessagesController.getInstance(currentAccount).getChat(chat.id);
-                        var badge = chat != null ? BadgesController.INSTANCE.getBadge(chat) : null;
+                        var badge = chat != null ? NixBadgeResolver.getBadge(chat) : null;
                         if (chat != null && DialogObject.getEmojiStatusDocumentId(chat.emoji_status) != 0)  {
                             nameLayoutEllipsizeByGradient = true;
                             emojiStatus.set(DialogObject.getEmojiStatusDocumentId(chat.emoji_status), animated);

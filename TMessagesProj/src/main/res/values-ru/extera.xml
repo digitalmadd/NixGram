@@ -343,6 +343,8 @@
     <string name="ForceSnowInfo">Частицы появятся в верхней панели, боковом меню и на фоне чатов.</string>
 
     <!-- NixGram: настраиваемый снег -->
+    <string name="NixGramSnow">Снег</string>
+    <string name="NixGramFonts">Шрифты</string>
     <string name="CustomSnowSettings">Настройки снега</string>
     <string name="SnowType">Вид частиц</string>
     <string name="SnowTypeSnowflakes">Снежинки</string>
@@ -1584,4 +1586,20 @@
     <string name="NixGramUpdateLater">Позже</string>
     <string name="NixGramUpdateCheckFailed">Не удалось проверить обновления</string>
     <string name="BasedOnExteraGram">Основано на exteraGram</string>
+    <!-- NixGram supporter -->
+    <string name="NixGramSupporter">NixGram Supporter</string>
+    <string name="NixGramSupporterSubtitle">Поддержи проект и получи снежинку</string>
+    <string name="NixGramSupporterActive">Ты NixGram-саппортер</string>
+    <string name="NixGramSupporterActiveNumber">Ты NixGram-саппортер %1$s</string>
+    <string name="NixGramSupporterOther">NixGram-саппортер</string>
+    <string name="NixGramSupporterOtherSubtitle">Поддерживает проект NixGram</string>
+    <string name="NixGramSupporterFooter">NixGram-саппортер %1$s</string>
+    <string name="NixGramSupporterSupport">Поддержать NixGram</string>
+    <string name="NixGramSupporterClose">Закрыть</string>
+    <string name="NixGramSupporterThanks">Спасибо за поддержку NixGram</string>
+    <string name="NixGramSupporterPerksTitle">Что даёт статус</string>
+    <string name="NixGramSupporterPerkBadge">Снежинка рядом с именем</string>
+    <string name="NixGramSupporterPerkNumber">Номер саппортера</string>
+    <string name="NixGramSupporterNoLink">Ссылка на поддержку появится позже</string>
+    <string name="NixGramSupporterManual">Статус выдаётся вручную</string>
 </resources>

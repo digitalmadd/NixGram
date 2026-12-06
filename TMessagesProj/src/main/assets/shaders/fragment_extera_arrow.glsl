@@ -56,6 +56,11 @@ vec4 arrow(vec3 normal) {
     }
 
     float mixValue = distance(vUV,vec2(1,0));
+    // The flake's outer vertices sit at distance 1.22 from the gradient
+    // origin, so without this the rim extrapolates past the dark stop.
+    if (u_twoside > 0.5) {
+        mixValue = min(mixValue, 1.0);
+    }
     vec4 gradientColorFinal = vec4(mix(gradientColor1, gradientColor2, mixValue), 1.0);
 
     angleW = normalize(viewDirectionW + vLightPositionNormal);
@@ -68,9 +73,21 @@ vec4 arrow(vec3 normal) {
 
     vec4 normalSpecFinal = vec4(normalSpecColor, 0.0) * (normalSpecComp + normalSpecComp2);
     vec4 specFinal = vec4(color, 0.0) * (specComp2 + specComp3);
+    // The flake's chamfered rim catches two very tight highlights that read
+    // as white notches when the flake is seen edge-on. Keep only the broad
+    // sheen there; the flat faces keep the full sparkle.
+    if (u_twoside > 0.5 && abs(normal.z) < 0.95) {
+        specFinal = vec4(color, 0.0) * specComp3;
+        normalSpecFinal = vec4(0.0);
+    }
 
     vec4 fragColor = gradientColorFinal + specFinal + normalSpecFinal;
     vec4 backgroundColor = texture2D(u_BackgroundTexture, vec2(gradientPosition.x + (gl_FragCoord.x / resolution.x) * gradientPosition.y, gradientPosition.z + (1.0 - (gl_FragCoord.y / resolution.y)) * gradientPosition.w));
+    if (u_twoside > 0.5) {
+        // The flake sits on the header tile; blending to that tile at grazing
+        // angles tinted the rim. Shade the flake's own colour instead.
+        return fragColor * (0.9 + 0.1 * diffuse) * f_alpha;
+    }
     return mix(backgroundColor, fragColor, diffuse) * f_alpha;
 }
 

@@ -19,6 +19,7 @@ package com.exteragram.messenger
 import com.exteragram.messenger.adblock.backend.AdBlockManager
 import com.exteragram.messenger.api.ApiController
 import com.exteragram.messenger.icons.IconManager
+import com.exteragram.messenger.nixbadges.NixBadgesController
 import com.exteragram.messenger.plugins.PluginsConstants
 import com.exteragram.messenger.plugins.PluginsController
 import com.exteragram.messenger.utils.network.RemoteUtils
@@ -30,6 +31,7 @@ private val servicesStarted = AtomicBoolean(false)
 internal fun startServices() {
     if (!servicesStarted.compareAndSet(false, true)) return
     ApiController.init()
+    NixBadgesController.ensureLoaded()
     RemoteUtils.init()
     PluginsController.getInstance().init(pluginsSafeMode) {
         PluginsController.getInstance().executeOnAppEvent(PluginsConstants.APP_START)

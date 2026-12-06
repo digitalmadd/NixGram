@@ -46,6 +46,9 @@ import androidx.dynamicanimation.animation.SpringForce;
 import com.exteragram.messenger.utils.ui.AccountsUiHelper;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nixbadges.NixBadgeResolver;
+import com.exteragram.messenger.nixbadges.NixBadgesController;
+import com.exteragram.messenger.nixbadges.NixSupporterSheet;
 import com.exteragram.messenger.components.supporter.SupporterBadgeEditSheet;
 import com.exteragram.messenger.utils.AppUtils;
 import org.telegram.messenger.AndroidUtilities;
@@ -360,8 +363,14 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
         }
         closeDrawer(true);
 
+        var currentUser = UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser();
+        if (currentUser != null && NixBadgesController.isSupporter(currentUser.id)) {
+            NixSupporterSheet.show(fragment, currentUser);
+            return;
+        }
+
         if (!BadgesController.INSTANCE.canChangeBadge()) {
-            BadgesController.INSTANCE.openProfileBadge(fragment, UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser(), fragment.getResourceProvider());
+            NixBadgeResolver.openProfileBadge(fragment, currentUser, fragment.getResourceProvider());
             return;
         }
 

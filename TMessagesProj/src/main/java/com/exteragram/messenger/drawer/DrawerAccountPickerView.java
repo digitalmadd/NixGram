@@ -44,7 +44,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.exteragram.messenger.utils.ui.AccountsUiHelper;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.api.dto.BadgeDTO;
-import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nixbadges.NixBadgeResolver;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ContactsController;
@@ -615,7 +615,7 @@ public class DrawerAccountPickerView extends FrameLayout {
             var statusColor = Theme.getColor(COLOR_KEY_STATUS);
             var emojiStatusId = DialogObject.getEmojiStatusDocumentId(user.emoji_status);
             var isPremium = MessagesController.getInstance(account).isPremiumUser(user);
-            var badge = badgeOverride != null ? badgeOverride : BadgesController.INSTANCE.getBadge(user);
+            var badge = badgeOverride != null ? badgeOverride : NixBadgeResolver.getBadge(user);
 
             Drawable primaryDrawable = null;
             Drawable secondaryDrawable = null;

@@ -143,6 +143,8 @@ import com.exteragram.messenger.api.ApiController;
 import com.exteragram.messenger.api.db.ExteraDatabase;
 import com.exteragram.messenger.api.dto.BadgeDTO;
 import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nixbadges.NixBadgeResolver;
+import com.exteragram.messenger.nixbadges.NixBadgesController;
 import com.exteragram.messenger.export.ui.ExportActivity;
 import com.exteragram.messenger.export.ui.ExportUiHelper;
 import com.exteragram.messenger.components.supporter.SupporterBadgeEditSheet;
@@ -5885,11 +5887,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (chat != null) {
                         if (ChatObject.getProfileEmojiId(chat) > 0)
                             inputSet.add(ChatUtils.getInstance().getSetFrom(chat));
-                        badge = BadgesController.INSTANCE.getBadge(chat);
+                        badge = NixBadgeResolver.getBadge(chat);
                     } else if (user != null) {
                         if (UserObject.getProfileEmojiId(user) > 0)
                             inputSet.add(ChatUtils.getInstance().getSetFrom(user));
-                        badge = BadgesController.INSTANCE.getBadge(user);
+                        badge = NixBadgeResolver.getBadge(user);
                     }
 
                     if (!inputSet.isEmpty() && inputSet.get(0) == null)
@@ -12249,7 +12251,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 ratingView.updateColors(peerColor);
             }
             setCollectibleGiftStatus(!SupporterBadgeHint.hasNumber(user) && user.emoji_status instanceof TLRPC.TL_emojiStatusCollectible ? (TLRPC.TL_emojiStatusCollectible) user.emoji_status : null);
-            supporterBadgeHint.set(avatarContainer2, currentAccount, user, () -> BadgesController.INSTANCE.openProfileBadge(ProfileActivity.this, user, getResourceProvider()));
+            supporterBadgeHint.set(avatarContainer2, currentAccount, user, () -> NixBadgeResolver.openProfileBadge(ProfileActivity.this, user, getResourceProvider()));
 
 
             final ImageLocation imageLocation = ImageLocation.getForUserOrChat(user, ImageLocation.TYPE_BIG);
@@ -12356,7 +12358,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } : null);
                 Drawable leftIcon = currentEncryptedChat != null ? getLockIconDrawable() : null;
                 boolean rightIconIsPremium = false, rightIconIsStatus = false;
-                var badge = BadgesController.INSTANCE.getBadge(user);
+                var badge = NixBadgeResolver.getBadge(user);
                 nameTextView.setRightDrawableOutside(false);
                 nameTextViewRightDrawableContentDescription = null;
                 nameTextViewRightDrawable2ContentDescription = null;
@@ -12498,11 +12500,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     final SimpleTextView badgeTextView = nameTextView;
                     final Drawable badgeTextDrawable = badgeDrawable;
                     Runnable onClick = () -> {
-                        if ((isSettings() || myProfile) && BadgesController.INSTANCE.canChangeBadge()) {
+                        if ((isSettings() || myProfile) && BadgesController.INSTANCE.canChangeBadge() && !NixBadgesController.isSupporter(user.id)) {
                             SupporterBadgeEditSheet.show(ProfileActivity.this, null);
                             return;
                         }
-                        BadgesController.INSTANCE.openProfileBadge(ProfileActivity.this, user, getResourceProvider(), SupporterEnterFrom.of(badgeTextView, badgeTextDrawable));
+                        NixBadgeResolver.openProfileBadge(ProfileActivity.this, user, getResourceProvider(), SupporterEnterFrom.of(badgeTextView, badgeTextDrawable));
                     };
                     if (rightDrawable1 == badgeDrawable) {
                         nameTextView.setRightDrawableOnClick(v -> onClick.run());
@@ -12689,7 +12691,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 Drawable rightDrawable1 = null;
                 Drawable rightDrawable2 = null;
 
-                var badge = BadgesController.INSTANCE.getBadge(chat);
+                var badge = NixBadgeResolver.getBadge(chat);
                 boolean hasStatus = DialogObject.getEmojiStatusDocumentId(chat.emoji_status) != 0;
 
                 ArrayList<Drawable> statusIcons = new ArrayList<>();

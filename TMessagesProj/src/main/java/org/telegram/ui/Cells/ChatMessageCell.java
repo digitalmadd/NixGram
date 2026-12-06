@@ -104,7 +104,7 @@ import androidx.core.math.MathUtils;
 import com.exteragram.messenger.DividerStyle;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.api.dto.BadgeDTO;
-import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nixbadges.NixBadgeResolver;
 import com.exteragram.messenger.components.BlendedReplyFileText;
 import com.exteragram.messenger.feed.FeedMessageUtils;
 import com.exteragram.messenger.icons.SvgDocumentPreview;
@@ -2528,7 +2528,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         } else if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
             if (event.getAction() == MotionEvent.ACTION_UP && nameBadgePressed) {
                 if (delegate != null) {
-                    delegate.didPressUserBadge(this, badgeUser, BadgesController.INSTANCE.getBadge(badgeUser));
+                    delegate.didPressUserBadge(this, badgeUser, NixBadgeResolver.getBadge(badgeUser));
                 }
             }
             nameBadgeSelector.setState(StateSet.NOTHING);
@@ -18294,7 +18294,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         TLRPC.User authorUser = getOnlineStatusUser();
         if (authorUser != null) {
             Long emojiStatusId = UserObject.getEmojiStatusDocumentId(authorUser);
-            var badge = BadgesController.INSTANCE.getBadge(authorUser);
+            var badge = NixBadgeResolver.getBadge(authorUser);
             if (emojiStatusId != null) {
                 if (authorUser.emoji_status instanceof TLRPC.TL_emojiStatusCollectible) {
                     nameStatusSlug = ((TLRPC.TL_emojiStatusCollectible) authorUser.emoji_status).slug;
@@ -18332,7 +18332,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private BadgeDTO getAuthorSecondaryBadge() {
-        return BadgesController.INSTANCE.getSecondaryBadge(getOnlineStatusUser());
+        return NixBadgeResolver.getSecondaryBadge(getOnlineStatusUser());
     }
 
     private long getAuthorBotVerificationId() {

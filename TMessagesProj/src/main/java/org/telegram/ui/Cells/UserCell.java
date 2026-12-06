@@ -68,7 +68,7 @@ import java.util.HashSet;
 import com.exteragram.messenger.AvatarCornerType;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.utils.folders.FolderRoles;
-import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nixbadges.NixBadgeResolver;
 
 import java.util.ArrayList;
 
@@ -720,7 +720,7 @@ public class UserCell extends FrameLayout implements NotificationCenter.Notifica
         }
 
         ArrayList<Drawable> rightIcons = new ArrayList<>();
-        var badge = BadgesController.INSTANCE.getBadge(currentUser);
+        var badge = NixBadgeResolver.getBadge(currentUser);
 
         if (badge != null) {
             emojiStatus2.set(badge.getDocumentId(), false);

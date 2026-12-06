@@ -449,6 +449,8 @@
     <string name="ForceSnowInfo">Falling particles will appear in the action bar, side menu, and chat backgrounds.</string>
 
     <!-- NixGram: customizable snow -->
+    <string name="NixGramSnow">Snow</string>
+    <string name="NixGramFonts">Fonts</string>
     <string name="CustomSnowSettings">Snow Settings</string>
     <string name="SnowType">Particle Type</string>
     <string name="SnowTypeSnowflakes">Snowflakes</string>
@@ -1629,4 +1631,20 @@
     <string name="NixGramUpdateLater">Later</string>
     <string name="NixGramUpdateCheckFailed">Couldn\'t check for updates</string>
     <string name="BasedOnExteraGram">Based on exteraGram</string>
+    <!-- NixGram supporter -->
+    <string name="NixGramSupporter">NixGram Supporter</string>
+    <string name="NixGramSupporterSubtitle">Support the project and get a snowflake badge</string>
+    <string name="NixGramSupporterActive">You are a NixGram supporter</string>
+    <string name="NixGramSupporterActiveNumber">You are NixGram supporter %1$s</string>
+    <string name="NixGramSupporterOther">NixGram supporter</string>
+    <string name="NixGramSupporterOtherSubtitle">Supports the NixGram project</string>
+    <string name="NixGramSupporterFooter">NixGram supporter %1$s</string>
+    <string name="NixGramSupporterSupport">Support NixGram</string>
+    <string name="NixGramSupporterClose">Close</string>
+    <string name="NixGramSupporterThanks">Thank you for supporting NixGram</string>
+    <string name="NixGramSupporterPerksTitle">Supporter perks</string>
+    <string name="NixGramSupporterPerkBadge">Snowflake badge next to your name</string>
+    <string name="NixGramSupporterPerkNumber">Supporter number</string>
+    <string name="NixGramSupporterNoLink">The support link will appear later</string>
+    <string name="NixGramSupporterManual">Supporter status is granted manually</string>
 </resources>

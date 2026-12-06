@@ -22,6 +22,7 @@ import android.view.View;
 import androidx.annotation.NonNull;
 
 import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nixbadges.NixBadgesController;
 import com.exteragram.messenger.regdate.RegDateController;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -209,7 +210,25 @@ public class UserInfoCell extends View implements NotificationCenter.Notificatio
 
         rowsWidth = rowsKeysWidth + dp(7.66f) + rowsValuesWidth;
         if (user != null && !user.verified && !UserObject.isService(user.id)) {
-            if (BadgesController.INSTANCE.isDeveloper(user)) {
+            if (NixBadgesController.isSupporter(user.id)) {
+                final Integer number = NixBadgesController.getNumber(user.id);
+                final String label = number != null
+                        ? LocaleController.formatString(R.string.NixGramSupporterFooter, NixBadgesController.formatNumber(number))
+                        : LocaleController.getString(R.string.NixGramSupporter);
+                final SpannableStringBuilder sb = new SpannableStringBuilder("i  ");
+                footer = new Text(sb, 12);
+                final var badge = NixBadgesController.getBadge(user.id);
+                if (badge != null) {
+                    sb.setSpan(new AnimatedEmojiSpan(badge.getDocumentId(), footer.getFontMetricsInt()), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                } else {
+                    final ColoredImageSpan span = new ColoredImageSpan(R.drawable.ic_snowflake);
+                    span.setScale(0.7f, -0.7f);
+                    sb.setSpan(span, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                }
+                sb.append(label);
+                footer = new Text(sb, 12).align(Layout.Alignment.ALIGN_CENTER).multiline(5).setMaxWidth(Math.min(AndroidUtilities.displaySize.x, AndroidUtilities.displaySize.y) * .5f).supportAnimatedEmojis(this);
+                height += dp(12) + footer.getHeight() + dp(15.33f);
+            } else if (BadgesController.INSTANCE.isDeveloper(user)) {
                 var badge = BadgesController.INSTANCE.getBadge(user);
                 if (badge != null) {
                     final SpannableStringBuilder sb = new SpannableStringBuilder("i  ");

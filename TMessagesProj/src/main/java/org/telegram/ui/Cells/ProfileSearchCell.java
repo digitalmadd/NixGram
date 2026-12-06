@@ -77,7 +77,7 @@ import java.util.HashSet;
 import com.exteragram.messenger.AvatarCornerType;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.api.dto.BadgeDTO;
-import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nixbadges.NixBadgeResolver;
 
 public class ProfileSearchCell extends BaseCell implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -460,7 +460,7 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
             } else {
                 nameLeft = dp(11);
             }
-            updateStatus(drawCheck, BadgesController.INSTANCE.getBadge(chat), null, chat, false);
+            updateStatus(drawCheck, NixBadgeResolver.getBadge(chat), null, chat, false);
         } else if (user != null) {
             dialog_id = user.id;
             if (!LocaleController.isRTL) {
@@ -471,7 +471,7 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
             nameLockTop = dp(21);
             drawCheck = user.verified;
             drawPremium = !savedMessages && MessagesController.getInstance(currentAccount).isPremiumUser(user);
-            updateStatus(drawCheck, BadgesController.INSTANCE.getBadge(user), user, null, false);
+            updateStatus(drawCheck, NixBadgeResolver.getBadge(user), user, null, false);
         } else if (contact != null) {
             dialog_id = 0;
             if (!LocaleController.isRTL) {
@@ -907,7 +907,7 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
                 }
             }
             if (!continueUpdate && (mask & MessagesController.UPDATE_MASK_EMOJI_STATUS) != 0 && (user != null || chat != null)) {
-                updateStatus(user != null ? user.verified : chat.verified, BadgesController.INSTANCE.getBadge(user != null ? user : chat), user, chat, true);
+                updateStatus(user != null ? user.verified : chat.verified, NixBadgeResolver.getBadge(user != null ? user : chat), user, chat, true);
             }
             if (!continueUpdate && ((mask & MessagesController.UPDATE_MASK_NAME) != 0 && user != null) || (mask & MessagesController.UPDATE_MASK_CHAT_NAME) != 0 && chat != null) {
                 String newName;
