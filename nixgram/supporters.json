@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796555104,
+  "updatedAt": 1796559648,
   "badgeDocumentId": 5235897349544392274,
   "donationUrl": "",
   "supporters": [
@@ -20,6 +20,15 @@
       "badgeDocumentId": 0,
       "badgeText": null,
       "since": 1796550672,
+      "until": 0
+    },
+    {
+      "id": 8644087359,
+      "role": "supporter",
+      "number": 2,
+      "badgeDocumentId": 0,
+      "badgeText": null,
+      "since": 1796559648,
       "until": 0
     }
   ]
