@@ -61,7 +61,7 @@ class NixGramPreferencesActivity : BasePreferencesActivity(), NotificationCenter
     }
 
     override fun onFragmentDestroy() {
-        notificationCenter.removeObserver(this)
+        notificationCenter.removeObserver(this, NotificationCenter.updateInterfaces)
         super.onFragmentDestroy()
     }
 
