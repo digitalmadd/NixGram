@@ -36,7 +36,7 @@ import org.telegram.ui.Components.UniversalAdapter
 import org.telegram.ui.LaunchActivity
 import java.util.ArrayList
 
-class NixGramPreferencesActivity : BasePreferencesActivity() {
+class NixGramPreferencesActivity : BasePreferencesActivity(), NotificationCenter.NotificationCenterDelegate {
 
     enum class NixGramItem {
         APPEARANCE_CATEGORY,
