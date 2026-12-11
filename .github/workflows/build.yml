@@ -1,0 +1,175 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Gradle task"
+        required: false
+        default: ":TMessagesProj:assembleFullArm64Debug"
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - "**.md"
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      # The runner images carry tooling we never use; dropping it frees ~30 GB,
+      # which the native build needs.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          sudo docker system prune -af >/dev/null 2>&1 || true
+          df -h /
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # The full flavor compiles the Python plugin SDK and expects python3.11.
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Telegram rejects new logins made with the published api_id
+      # (API_ID_PUBLISHED_FLOOD), so the build needs its own credentials.
+      # Signing passwords travel in the same file: build.gradle reads them from it.
+      - name: Write API_KEYS
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          MAPS_KEY: ${{ secrets.MAPS_V2_API }}
+          STORE_PASSWORD: ${{ secrets.SIGNING_KEY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          if [ -z "$API_ID" ] || [ -z "$API_HASH" ]; then
+            echo "::error::TELEGRAM_API_ID and TELEGRAM_API_HASH must be set in repository secrets"
+            exit 1
+          fi
+          {
+            echo "APP_ID=$API_ID"
+            echo "APP_HASH=\"$API_HASH\""
+            echo "MAPS_V2_API=${MAPS_KEY:-}"
+            echo "SIGNING_KEY_STORE_PASSWORD=$STORE_PASSWORD"
+            echo "SIGNING_KEY_ALIAS=${KEY_ALIAS:-nixgram}"
+            echo "SIGNING_KEY_PASSWORD=$KEY_PASSWORD"
+          } > API_KEYS
+          echo "API_KEYS written"
+
+      - name: Restore signing key
+        env:
+          KEY_B64: ${{ secrets.SIGNING_KEY_STORE_BASE64 }}
+        run: |
+          if [ -z "$KEY_B64" ]; then
+            echo "::warning::SIGNING_KEY_STORE_BASE64 is missing, the APK will not be signed with the project key"
+            exit 0
+          fi
+          printf '%s' "$KEY_B64" | base64 -d > TMessagesProj/config/nixgram.jks
+          echo "Release keystore restored"
+
+      - name: Install Android SDK
+        run: |
+          set -e
+          SDK_ROOT="$HOME/android-sdk"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          cd /tmp
+          curl -sSLo cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip
+          unzip -q cmdline-tools.zip
+          mv cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+          export ANDROID_HOME="$SDK_ROOT"
+          export ANDROID_SDK_ROOT="$SDK_ROOT"
+          export PATH="$SDK_ROOT/cmdline-tools/latest/bin:$PATH"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install \
+            "platform-tools" \
+            "build-tools;36.0.0" \
+            "platforms;android-36" \
+            "platforms;android-37.0" \
+            "ndk;29.0.14206865" \
+            "cmake;4.0.3" \
+            "cmake;3.22.1" > /dev/null
+          ln -sfn "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
+          df -h /
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false
+
+      # ffmpeg, boringssl, tgcalls and friends dominate a cold build. ccache keeps
+      # their objects between runs, so only changed sources are compiled again.
+      - name: Set up ccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: ${{ runner.os }}-ndk-29.0.14206865
+          max-size: 3G
+          verbose: 0
+
+      - name: Build
+        env:
+          BUILD_PYTHON: /opt/hostedtoolcache/Python/3.11/x64/bin/python3.11
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_NOHASHDIR: "true"
+          CCACHE_SLOPPINESS: "time_macros,include_file_mtime,include_file_ctime"
+          CCACHE_COMPRESS: "true"
+        run: |
+          set -o pipefail
+          ./gradlew ${{ github.event.inputs.task || ':TMessagesProj:assembleFullArm64Debug' }} \
+            --stacktrace --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g" \
+            -Dkotlin.daemon.jvmargs="-Xmx1536m" \
+            -Dorg.gradle.parallel=false \
+            -Pccache 2>&1 | tee build.log
+
+      - name: Build log
+        if: failure() || cancelled()
+        run: |
+          {
+            echo '### Build output (last 400 lines)'
+            echo '```'
+            tail -n 400 build.log 2>/dev/null || echo 'no build.log'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+          ERRORS=$(grep -E "^e: |error: |^Caused by|What went wrong|^> |^FAILURE:|Execution failed" build.log 2>/dev/null | tail -n 40 || true)
+          if [ -z "$ERRORS" ]; then
+            ERRORS=$(tail -n 40 build.log 2>/dev/null || echo "no build.log")
+          fi
+          MSG=$(printf '%s' "$ERRORS" | sed 's/%/%25/g' | sed 's/\r//g' | sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')
+          echo "::error title=Build output::$MSG"
+
+      - name: Collect APK
+        run: |
+          mkdir -p artifacts
+          find TMessagesProj/build/outputs/apk -name "*.apk" -exec cp {} artifacts/ \;
+          ls -la artifacts
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NixGram-apk
+          path: artifacts/*.apk
+          if-no-files-found: error
+          retention-days: 30
