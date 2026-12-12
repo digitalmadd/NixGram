@@ -48,6 +48,12 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Resolve build python
+        run: |
+          BUILD_PYTHON="$(command -v python3.11 || command -v python3)"
+          echo "BUILD_PYTHON=$BUILD_PYTHON" >> "$GITHUB_ENV"
+          echo "using $BUILD_PYTHON"
+
       # Telegram rejects new logins made with the published api_id
       # (API_ID_PUBLISHED_FLOOD), so the build needs its own credentials.
       # Signing passwords travel in the same file: build.gradle reads them from it.
@@ -129,7 +135,6 @@ jobs:
 
       - name: Build
         env:
-          BUILD_PYTHON: /opt/hostedtoolcache/Python/3.11/x64/bin/python3.11
           CCACHE_BASEDIR: ${{ github.workspace }}
           CCACHE_NOHASHDIR: "true"
           CCACHE_SLOPPINESS: "time_macros,include_file_mtime,include_file_ctime"
